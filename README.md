@@ -23,7 +23,9 @@ The page never reminds anyone. After the first modification it offers two ways b
 date in the calendar, or a strip of tape with the finding on it (THE PHONE DID IT) and the
 page's address. When something goes down in February: say what got in the way, check
 whether the last modification is still there, read the finding, take one order or none.
-Nothing on the page counts days.
+Nothing on the page counts days. Every investigation contains one order marked THE FIRST DAY
+BACK: the smallest possible return to the actual resolution, set up tonight for tomorrow
+("Trainers on the doormat now, for one run to the first corner and back").
 
 ## What it is not
 
@@ -53,7 +55,10 @@ has tested whether this product changes anything by June.
 It handles sofas, not illnesses. Where a resolution involves addiction, an eating
 disorder, a low mood that stays or anyone's safety, a doctor or a helpline is the right
 investigator. The drinking and smoking paths carry one line each from the NHS and the
-World Health Organization, with links.
+World Health Organization, with links. A sentence about not wanting to live, or about being
+hurt, is never answered by the Bureau: a plain page with helplines appears, and nothing that
+was typed is kept. That detection is a word list and will miss some phrasings, so the same
+page is also one tap away without it.
 
 ## Files
 

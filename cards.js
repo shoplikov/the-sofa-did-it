@@ -9184,7 +9184,8 @@ window.BUREAU_CARDS = [
    "newpeople"
   ],
   "flags": [
-   "cond"
+   "cond",
+   "person"
   ],
   "causes": [
    "trip",
@@ -9331,7 +9332,9 @@ window.BUREAU_CARDS = [
   "fits": [
    "newpeople"
   ],
-  "flags": [],
+  "flags": [
+   "person"
+  ],
   "causes": [
    "dark",
    "sofa"
@@ -11241,7 +11244,7 @@ window.BUREAU_CARDS = [
   "low": true,
   "title": "The alcohol helpline's number in contacts, under a plain surname",
   "steps": [
-   "In the United Kingdom: Drinkline, 0300 123 1110, daytime only. Elsewhere: the health service's site, 'alcohol helpline'.",
+   "United Kingdom: Drinkline, 0300 123 1110, weekdays 9 to 8, weekends 11 to 4. Elsewhere: findahelpline.com.",
    "Open Contacts. Press + or New. Type the number in. Nothing is dialled.",
    "Name it as a plumber would be named: a plain surname. No company, no note. Press Save or Done."
   ],

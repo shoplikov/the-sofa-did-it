@@ -59,3 +59,5 @@
 /* the plain words are for the people who need them most: not the palest text on the form */
 .plain { color: #3A362F; font-size: 15px; }
 .btn.still { margin: 10px 0 4px; }
+
+.s-person .status { min-height: 14px; margin: 0 0 14px; }

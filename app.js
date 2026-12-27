@@ -85,7 +85,7 @@
   ];
   var KINDS = {
     runs: ["RUNS UNATTENDED", "Once installed it is meant to work by itself, until it drifts."],
-    starts: ["REMOVES STEPS", "It takes steps out of starting. The flying is still the pilot's."],
+    starts: ["REMOVES STEPS", "It takes steps out of starting."],
     stops: ["ADDS DISTANCE", "It puts steps between the hand and the thing it reaches for."]
   };
   var REDUCTIONS = ["Half as often", "Half as long", "Only the first step"];
@@ -99,7 +99,7 @@
     /\b(end|ending|take|taking) my (own )?life\b(?! (back|of)\b)|\bend(ing)? it all\b|\bwant to end it[.!]*$|\bbetter (off )?(dead\b|without me\b)|\bno (reason|point) (to|in) (live|living|go on|going on)\b|\bnothing (left )?to live for\b|\blife (isn'?t|is not) worth\b|\bnot worth living\b/i,
     /\b(want|wanted|wanting|wish|like|ready) (to die\b(?! less)|to be dead|i was dead|i were dead)|\bwanna die\b(?! less)|\b(don'?t|dont|do not|not|no longer|never) (want(ed|ing)? (to )?|wanna )(be here any ?more|be alive|live|exist|wake up any ?more)\b(?! (alone|with|in|at|on|off|near|here|there|from|like an?)\b)/i,
     /\bstop (living|being alive|existing)\b|\bdon'?t want to be here\b(?! (at|in|for|when|by))|\b(hate being alive|wish i was(n'?t| not) (here|alive|born)|wish i (was|were) never born)\b|\btired of (living|being alive)( any ?more)?[.!]*$/i,
-    /^\W*kms\b|\b(i|i'?ll|gonna|wanna|want to|might|just|gotta|should) kms\b|\bkys\b|\b(want to|wanna|wish i could) (just )?disappear\b(?! from)|\bdisappear forever\b|\bcan'?t (go on|do this|take (it|this))( any ?more)?[.!]*$|\bwant (it|everything)( all)? to be over[.!]*$|\bi('?m| am)( such)? a burden\b|\b(no ?one|nobody) would (even )?miss me\b/i,
+    /^\W*kms\b|\b(i|i'?ll|gonna|wanna|want to|might|just|gotta|should) kms\b|\bkys\b|\b(want to|wanna|wish i could) (just )?disappear\b(?! from)|\bdisappear forever\b|\bcan'?t (go on|do this|take (it|this))( any ?more)?[.!]*$|\bwant (it|everything)( all)? to be over[.!]*$|\bi('?m| am)( such)? a burden\b|\b(no ?one|nobody|no body)( would|'d) (even |ever )?(miss me|(notice|care)( if| when) i)\b/i,
     /\bnever wake up[.!]*$|\b(don'?t|dont) (want to|wanna) wake up[.!]*$|\b(keep|started|back to|been) cutting[.!]*$|\bcutting again[.!]*$|\b(starv(e|ing)|hang(ing)?) my ?self\b|\bjump(ing)? off (a|the) (bridge|roof|building)\b/i,
     /\boverdos(e|ed|ing)\b(?! on (?!(my |the )?(pills|meds|tablets|paracetamol|sleeping)))|\btoo many (sleeping )?(pills|tablets)\b|\b(take|taking|took|swallow(ed)?) all (of )?(my|the) (pills|tablets|meds)\b(?! (on|every|as|at|each|daily|with|in the)\b)/i,
     /\b(he|she|him|her|husband|wife|boyfriend|girlfriend|partner|dad|mum|mom|father|mother|brother|stepdad) (keeps )?(hits|hit|hitting|beats|beat|beating|punches|chokes|strangles) me\b(?! (at (?!home|night)|to\b|up (on|about|too|late|at)\b))|\b(abus(es|ed|ing) me|being abused|raped|sexually assaulted)\b|\bnot safe (at home|with (him|her|them))\b/i,
@@ -826,7 +826,7 @@
     o = o || {}; st = st || S || newFile(); f = f || {}; causes = causes || [];
     var area = find(AREAS, f.area) ? f.area : "any", res = f.res || null, af = st.airframe || {};
     var want = o.n > 0 ? o.n : 3;
-    causes = [].concat(causes).map(function (c) { return c === "dread" ? "toobig" : c; });
+    causes = [].concat(causes).map(function (c) { return c === "dread" ? (res === "newpeople" || res === "friends" ? "alone" : "toobig") : c; });
     var said = String(f.words || "").toLowerCase().split(/[^a-z]+/).filter(function (w) { return w.length > 2 && !/^(the|and|for|with|more|less|stop|not|every|day|days|week|start|again|from|being|become|instead|get|getting|myself|this|that|read|time|night|evening|evenings|person|who|has|his|her|life|all|out|off|one|own)$/.test(w); });
     var strangers = /\b(alone|on my own|by myself)\b/i.test(f.words || "") || causes[0] === "alone";
     var busy = {}, dealt = {}, skip = {}, own = {}, rand = rng(o.seed || "deal");
@@ -2538,7 +2538,7 @@
    * Returns null for any other flight, and for a covered flight until [show] is tapped: the line would name what was covered. */
   function careLine(f, brief) {
     if (!f || f.area !== "stop") return null;
-    if (isCovered(f)) return h("div", { class: "care" }, h("p", null, "If stopping makes the body ill (shaking, sweating, sickness), get medical help before stopping further."));   /* covered: one line that names nothing; the rest is behind [show] */
+    if (isCovered(f)) return h("div", { class: "care" }, h("p", null, "If stopping makes the body ill (shaking, sweating, sickness), get medical help before stopping further."), lnk("Words for a doctor, and helplines", function () { go("heavier", { f: f.id }); }, "small"));   /* covered: one line that names nothing; the rest is behind [show] */
     var box = h("div", { class: "care" }), res = f.res, unsaid = !res || res === "unnamed";
     if (brief) {
       if (res === "alcohol") add(box, h("p", null, "Shaking, sweating or feeling sick when not drinking: medical help first. ", srcRef("S3")));
@@ -2579,7 +2579,7 @@
     }
     if (!said) return null;
     var times = S.reports.filter(function (x) { return x.flight === f.id && x.kind !== "preflight"; }).length;
-    return h("div", { class: "care limits" }, h("p", null, times > 1 ? "When something keeps coming back, it deserves more than furniture. A doctor can help with this one. The orders below are only extra." : LIMITS),
+    return h("div", { class: "care limits" }, h("p", null, times > 1 ? "When something keeps coming back, it deserves more than furniture. A doctor can help with this one." : LIMITS),
       times > 1 ? btn("Words for a doctor, and helplines", function () { var r = lastReportFor(f, ["wreck", "crash"]); go("heavier", { f: f.id, r: r ? r.id : null }); }) : null);
   }
 
@@ -2890,7 +2890,7 @@
     try { blob = new Blob([text], { type: "text/calendar;charset=utf-8" }); } catch (e2) { status.textContent = "The calendar file could not be made on this phone."; return; }
     saveBlob(blob, "one-date.ics").then(function (how) {
       if (how === "cancelled") { status.textContent = ""; return; }
-      if (how) { noteBackup("calendar"); if (S && !S.calendarAdded) { S.calendarAdded = true; soft(); } status.textContent = "Saved as one-date.ics. It is not in the calendar yet: open it (in Downloads, or the arrow at the top of the browser) and press Add. It will sit on " + dayInFull(d) + "."; }
+      if (how) { noteBackup("calendar"); status.textContent = "Saved as one-date.ics. It is not in the calendar yet: open it (in Downloads, or the arrow at the top of the browser) and press Add. It will sit on " + dayInFull(d) + "."; }
       else status.textContent = "The calendar file could not be saved on this phone.";
     });
   }
@@ -2917,9 +2917,9 @@
       para("It will never remind you. If this one goes down again, the way back is " + (cal ? "one of these two." : "this.")),
       stack(
         cal ? choice("One date in the calendar", dayInFull(d) + (S.airframe && S.airframe.irregular ? ", four in the afternoon" : ", half past seven in the evening") + ". One entry, one alert.", function () { addOneDate(st, wf); }) : null,
+        st,
         on ? null : choice("A strip of tape", "Four words, by hand, " + (onPhone(pm) ? "where this one usually goes down." : pm.status === "ordered" ? "on the thing that is to be moved." : "on the thing that was moved."),
           function () { go("placard", { m: pm.id, then: back }); })),
-      st,
       on ? para("TAPE ON SINCE " + fmtShort(on) + ": " + modNo(pm) + ".", "placarded") : null);
   }
   /* The small lines under an ending. Nothing in them is owed; each is one tap. back: where the tape screen returns to;
@@ -2934,7 +2934,7 @@
       if (pm && !placardAt(pm)) out.push(lnk("A strip of tape, so this page is found again", function () { go("placard", { m: pm.id, then: back }); }, "wide small"));
     } else if (inPlace().length && canCalendar()) out.push(lnk("All inspection dates instead", function () { addCalendar(st); }, "wide small"));
     out.push(st);
-    out.push(lnk("Move the file to another phone, or keep a copy", function () { go("keep"); }, "wide small"));
+    out.push(lnk("A phone may forget this page after some weeks. Keep a copy of the file", function () { go("keep"); }, "wide small"));
     if (more && f && f.status === "airborne") out.push(lnk("Install another modification (against a different cause)", function () { go("preflight", { f: f.id }); }, "wide small"));
     out.push(btn("Back to the log", function () { go(home()); }, "quiet"));
     return h("div", { class: "optional" }, out);
@@ -3178,7 +3178,8 @@
 
   /* A link was opened that holds a file other than the one kept here. Nothing is replaced until the person says so. */
   function fileLine(st) {
-    return plural(st.flights.length, "flight", "flights") + ", " + plural(st.mods.length, "modification", "modifications") + ", last changed " + fmtLow(st.updated) + ".";
+    var names = st.flights.map(function (f) { return f.covered ? "covered" : category(f).toLowerCase(); }).filter(function (x, i, a) { return a.indexOf(x) === i; }).slice(0, 3).join(", ");
+    return (names ? names.charAt(0).toUpperCase() + names.slice(1) + ". " : "") + plural(st.flights.length, "flight", "flights") + ", " + plural(st.mods.length, "modification", "modifications") + ", last changed " + fmtLow(st.updated) + ".";
   }
   function otherBlock() {
     if (!other || !holds(other.file)) return null;
@@ -3231,7 +3232,7 @@
     var info = awayInfo || returnInfo(), lines = [], n = info.n, b = [];
     lines.push(para("Nothing on this page was counting days."));
     if (n) lines.push(para(plural(n, "modification is", "modifications are") + " on file as installed." + (valid(info.since) ? (info.checked ? " Last inspected " + fmtShort(info.since) + "." : " Installed " + fmtShort(info.since) + ", not inspected since.") : "")));
-    else { var one = inPlace().pop(); lines.push(para(one ? modNo(one) + " was for one day, " + fmtShort(one.installedAt) + ". Nothing else is waiting." : "No modification is on file as installed.")); }
+    else { var one = inPlace().pop(); lines.push(para(one ? modNo(one) + " was set on " + fmtShort(one.installedAt) + " for the day after. Nothing else is waiting." : "No modification is on file as installed.")); }
     if (info.ord) lines.push(para(plural(info.ord, "order is", "orders are") + " on file, not yet installed. Orders do not expire."));
     b.push(homeBtn("Something went down", "It fell apart, or I slipped", startCrash));
     if (n) b.push(homeBtn(n === 1 ? "Inspect it" : "Inspect them", "Check what is still in place", function () { away = false; awayInfo = null; go("inspect", {}); }));
@@ -3311,6 +3312,8 @@
       });
     }
 
+    var hv = away ? null : S.flights.filter(function (f) { return f.status !== "landed" && (HEAVY.test(f.words || "") || (f.area === "stop" && f.res === "alcohol")); })[0];
+    if (hv) kids.push(lnk("When it is heavier than furniture: words for a doctor, and helplines", function () { go("heavier", { f: hv.id }); }, "wide small"));
     kids.push(label("Flights"));
     if (!S.flights.length) kids.push(para("No flight is on file.", "hint"));
     S.flights.forEach(function (f) {
