@@ -756,9 +756,16 @@
     sh.rect(MG, y + 8, CW, 1.5, INK);
     return y + 9.5;
   }
-  function footer(sh, h) {
+  // The footer names the page when the caller says where it lives (opts.address, no scheme): that is how a person
+  // holding only the image finds the page again. Without one it prints as before.
+  function footerText(address) {
+    var a = typeof address === 'string' ? address.replace(/^[a-z]+:\/\//i, '').replace(/[?#].*$/, '').replace(/\s+/g, '').replace(/\/+$/, '') : '';
+    if (a.length > 60) a = '';              // too long to stay legible on one line of the sheet
+    return a ? a + ' \u00B7 the pilot is never the cause' : FOOTER;
+  }
+  function footer(sh, h, address) {
     sh.rect(MG, h - 112, CW, 2, RULE);
-    sh.text(FOOTER, W / 2, h - 62, ST.foot, 'center', CW);
+    sh.text(footerText(address), W / 2, h - 62, ST.foot, 'center', CW);
   }
   function faint(sh, y) { sh.rect(MG, y, CW, 2, RULE); }
 
@@ -813,7 +820,7 @@
     var covered = redact;
     var pre = !!(rep && rep.kind === 'preflight');
     var notmine = !!(rep && rep.cause === 'notmine' && !pre);
-    var d = { form: f.form === undefined ? 'FORM 7' : f.form, lines: [], redactAll: covered };
+    var d = { form: f.form === undefined ? 'FORM 7' : f.form, lines: [], redactAll: covered, address: f.address };
 
     var no = f.no != null ? String(f.no) : (rep ? String(rep.no || '') : '');
     d.heading = f.heading ? up(f.heading) : (/^\d{2}-\d{3,}$/.test(no) || !no ? (pre ? 'PRE-FLIGHT ORDER NO. ' : 'INVESTIGATION NO. ') + no : up(no));
@@ -882,7 +889,8 @@
     if (notmine) mod = null;
     d.modHead = f.modHead ? up(f.modHead) : (own || mod ? (rep && rep.bolt ? 'ONE MORE BOLT ORDERED' : 'MODIFICATION ORDERED') : (notmine ? 'ORDER' : 'MODIFICATION'));
     d.modNo = f.modNo != null ? up(f.modNo) : (!own && mod && mod.n != null ? modNo(mod) : '');
-    d.modTitle = own ? String(f.modTitle) : (mod ? modTitle(mod) : (notmine ? 'NO MODIFICATION ORDERED.' : (rep ? 'NONE ORDERED YET.' : '')));
+    // a modification of a flight that is covered on screen would name it: with the subject redacted, its title is not drawn
+    d.modTitle = own ? String(f.modTitle) : (mod ? (covered && isCovered(flight) ? 'COVERED' : modTitle(mod)) : (notmine ? 'NO MODIFICATION ORDERED.' : (rep ? 'NONE ORDERED YET.' : '')));
     var kind = f.kind != null ? f.kind : (own ? '' : modKind(mod));
     d.modNote = KINDS[kind] || up(kind || '');
     d.stamp = f.stamp !== undefined ? parseStamp(f.stamp) : (own ? null : (mod ? modStamp(mod) : (notmine ? { word: 'RELEASED WITH HONOUR', sub: rep ? fmtShort(rep.date) : '' } : null)));
@@ -922,7 +930,7 @@
       } else if (d.modNote) { sh.text(d.modNote, MG, noteY, ST.small, 'left', CW); y = noteY + 30; }
     }
     var h = Math.max(1350, Math.ceil(y + 150));
-    footer(sh, h);
+    footer(sh, h, d.address);
     return sh.render(h);
   }
 
@@ -936,7 +944,7 @@
   // --- the interim / final report --------------------------------------
   function logData(state, o) {
     o = o || {};
-    var d = { form: o.form || '', title: '', lines: [], mods: [] };
+    var d = { form: o.form || '', title: '', lines: [], mods: [], address: o.address };
     var now = new Date(), isFinal = now.getTime() >= new Date(2027, 5, 30).getTime();
     d.title = up(o.title || ((isFinal ? 'FINAL REPORT' : 'INTERIM REPORT') + ' AS OF ' + fmtDate(now)));
     var s = state || {}, mods = Array.isArray(s.mods) ? s.mods : [], reps = Array.isArray(s.reports) ? s.reports : [], fl = Array.isArray(s.flights) ? s.flights : [];
@@ -1020,7 +1028,7 @@
     }
     if (cut) { y += 20; sh.text('CONTINUED IN THE FILE.', MG, y, ST.small, 'left', CW); y += 30; }
     var h = Math.max(1080, Math.ceil(y + 150));
-    footer(sh, h);
+    footer(sh, h, d.address);
     return sh.render(h);
   }
 

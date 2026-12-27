@@ -1,0 +1,41 @@
+/* round 2 styles, part C */
+
+/* ---------- the covering bar says what it is ---------- */
+.bar {
+  height: auto; padding: 2px 7px 1px; vertical-align: 1px;
+  color: var(--paper); font: 600 11.5px/1.2 var(--cond); letter-spacing: .16em; text-transform: uppercase; white-space: nowrap;
+}
+.modrow-title .bar, .mod-title .bar { vertical-align: middle; }
+.mod-title .mini { font-weight: 400; margin-left: 8px; }
+.hand-covered { border: 1.5px dashed var(--ink); padding: 12px 12px 14px; margin: 4px 0 12px; }
+.hand-covered p { margin-bottom: 12px; }
+
+/* ---------- the dealt orders ---------- */
+.order-why { display: block; font-size: 15px; line-height: 1.38; margin-top: 6px; }
+.order .needs { font-size: 14px; color: var(--ink); }
+.order-open { display: block; margin-top: 9px; padding-top: 7px; border-top: 1px dotted var(--ink); text-align: right; font: 600 13.5px/1.2 var(--cond); letter-spacing: .1em; text-transform: uppercase; }
+.order-wrap { margin: 0 0 6px; }
+.order-wrap .order { margin-bottom: 0; }
+.link.swap { display: flex; width: 100%; justify-content: flex-end; text-align: right; }
+.hand-note { font-weight: 700; margin: 0 0 12px; padding: 6px 10px; border-left: 4px solid var(--ink); }
+.airframe-label .plain { margin: 2px 0 2px; }
+.btn .btn-in { display: block; }
+.btn .btn-in .plain { margin-top: 2px; font-size: 13px; }
+.after > .pair + .btn { margin-top: 10px; }
+
+/* ---------- the care line: body ink, never small or grey ---------- */
+.care { margin: 14px 0 4px; padding: 10px 0 10px 12px; border-left: 4px solid var(--ink); font-size: 16.5px; line-height: 1.45; color: var(--ink); }
+.care p + p { margin-top: 10px; }
+.care .fn-ref { font-size: 15.5px; }
+.care-link { display: inline-flex; align-items: center; min-height: 48px; margin: 0 0 -12px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.care-src .care-link { display: flex; width: 100%; }
+.s-own .care { margin-top: 2px; }
+
+/* ---------- the order sheet ---------- */
+.find-line { margin-top: 12px; font-size: 15px; }
+.s-card .gloss { color: var(--ink); }
+
+/* ---------- the questions ---------- */
+.q .plain { margin-top: 5px; }
+.field > .plain { margin-top: 8px; }
+.sheet .label + .plain { margin: -3px 0 7px; }

@@ -14,7 +14,7 @@
  */
 'use strict';
 
-const VERSION = '2026-12-27.3';                       // change on any release: old caches are deleted
+const VERSION = '2026-12-27.5';                       // change on any release: old caches are deleted
 const SCOPE = new URL('./', self.location.href);      // the folder this file is served from
 const PREFIX = 'sofa-did-it::' + SCOPE.pathname + '::';
 const CACHE = PREFIX + VERSION;
@@ -24,6 +24,9 @@ const SHELL = [
   './',
   'index.html',
   'style.css',
+  'r2-a.css',
+  'r2-b.css',
+  'r2-c.css',
   'app.js',
   'cards.js',
   'sources.js',

@@ -1,0 +1,36 @@
+/* round 2 styles, part A */
+
+/* a button that carries its plain-words line */
+.btn .plain { flex-basis: 100%; width: 100%; text-align: inherit; margin-top: 2px; }
+.btn:has(> .plain) { flex-wrap: wrap; }
+.stack.main { margin-top: 16px; }
+.closed-block .stack { margin-top: 14px; }
+
+/* headings with a plain-words line */
+.log-title .plain { margin-top: 6px; }
+.label .plain { margin: 2px 0 3px; }
+.q .plain { margin-top: 5px; }
+
+/* cover */
+.cover-plain { font-size: 15px; color: var(--ink); max-width: 24em; margin: 10px 0 4px; }
+.under-plain { text-align: center; margin-top: 7px; }
+.s-cover .under-plain + .link { margin-top: 12px; }
+.paste-lead { font-size: 14.5px; margin: 8px 0 10px; }
+
+/* notes beside the file */
+.keeps-nothing .link, .still-open .link { display: inline; min-height: 0; padding: 0; }
+.keeps-nothing .status { display: inline; margin: 0; }
+.stale-link { border-left: 4px solid var(--ink); padding: 3px 0 3px 10px; margin: 12px 0 4px; font-size: 15px; }
+.stale-link .btn { margin-top: 8px; }
+.ways .plain { margin-top: 6px; }
+
+/* the log */
+.flight-open { font-size: 14px; line-height: 1.4; margin-top: 4px; color: var(--dim); }
+.flight-open .link { display: inline; min-height: 0; padding: 0; margin: 0; }
+.placarded { font: 700 11.5px/1.2 var(--cond); letter-spacing: .12em; border: 1px solid var(--ink); padding: 2px 5px 1px; margin-left: auto; white-space: nowrap; }
+.index-row .index-k { text-align: left; }
+
+/* final report */
+.year-end { margin-top: 26px; padding-top: 12px; border-top: 3px double var(--ink); font-weight: 700; }
+.keeps-nothing .link, .still-open .link, .flight-open .link { display: inline-block; padding: 13px 0; margin: -13px 0; }
+.s-cover .link + .under-plain { text-align: left; margin-top: -4px; }

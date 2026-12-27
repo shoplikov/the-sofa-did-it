@@ -21,14 +21,20 @@ Open the page on a phone. Tap "Open an investigation". Answer three questions wi
 
 - Not a habit tracker. It counts nothing: no streaks, no missed days.
 - Not a reminder service. It sends no notifications of any kind.
-- Not an account. There is no server. The file lives on the phone and inside its own link.
+- Not an account. There is no server. The file lives in the browser's storage on the phone.
 
 ## Privacy
 
 Everything stays on the device. The page makes no network requests after it has loaded:
-no analytics, no fonts from elsewhere, no backend. The whole file can be carried in the
-page's link (the part after `#`, which browsers do not send to servers), saved as an
-image, or shredded.
+no analytics, no fonts from elsewhere, no backend. The page's address never contains the
+file, so sharing the address shares nothing. On request the page makes a link that
+carries the whole file (in the part after `#`, which browsers do not send to servers),
+for moving it to another phone or keeping a copy. A resolution can be covered on screen,
+a report can be saved as an image with the subject blacked out, and the file can be
+shredded.
+
+If the phone loses the file, only the paperwork is lost. The modifications are still
+wherever they were put.
 
 ## Honesty
 

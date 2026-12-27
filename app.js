@@ -48,7 +48,7 @@
     ["ill", "I got ill", "Or injured", "ILLNESS", "The aircraft was grounded for repairs, correctly. No procedure existed for the first day back. That absence is the finding."],
     ["trip", "A trip broke it", "A holiday, guests", "A TRIP", "The routine was left at home and was not there on return. Routines do not travel and do not wait."],
     ["phone", "The phone", "And then it was midnight", "THE PHONE, IN THE HAND", "The phone was within reach at every critical moment. Nothing else was."],
-    ["alone", "I was doing it alone", "Single-handed", "SINGLE-HANDED OPERATION", "The flight was operated single-handed. Aircraft of this size are usually certified for two. This is a certification matter, not a personal one."],
+    ["alone", "I was doing it alone", "Single-handed", "SINGLE-HANDED OPERATION", "The flight was operated single-handed, with nothing else on board sharing the load. That is a finding about the load, not about the pilot."],
     ["toobig", "The plan was too big", "Built for someone else", "AN OVERLOADED AIRCRAFT", "The aircraft was loaded for a different pilot: one with more hours in the day. The load is the finding."],
     ["money", "Money got tight", "", "A SHORTAGE OF FUNDS", "Funds ran short and the flight was the first cost cut. The plan depended on money the month did not contain."],
     ["chaos", "No two weeks alike", "Shifts, a baby, exams", "AN IRREGULAR TIMETABLE", "The plan required a regular week. No regular week was available at this address."],
@@ -69,8 +69,6 @@
   };
   var REDUCTIONS = ["Half as often", "Half as long", "Only the first step"];
   var INCOMPLETE = "The link is incomplete. Copy the whole link and open it again.";
-  var CRASH_TITLE = "Crash card, handwritten, placed where the flight is likeliest to go down";
-  var CRASH_LINES = ["The pilot is never the cause.", "Nothing is owed for days missed."];
   var STOP_LINE = "The Bureau handles furniture, routes and settings. Where stopping is hard in a way furniture does not explain, a doctor is the right investigator. That is not a pilot-error finding either.";
   var CANNOT = "It cannot make anyone open it in February. It cannot run, study or save for anyone: for moving and learning, a modification only makes starting easier. Modifications drift, and some stop being noticed. The Bureau handles sofas, not illnesses: if what went down involves addiction, an eating disorder or anyone's safety, a doctor or a helpline is the right investigator.";
   var FORM = {
@@ -128,12 +126,6 @@
     if (!valid(t)) return "on a date not recorded";
     var d = new Date(t), s = d.getDate() + " " + MONL[d.getMonth()];
     return d.getFullYear() === new Date().getFullYear() ? s : s + " " + d.getFullYear();
-  }
-  function span(from, to) {
-    if (!valid(from)) return "UNTIL " + fmtFull(to);
-    var a = new Date(from), b = new Date(to);
-    if (a.getFullYear() === b.getFullYear()) return "FROM " + a.getDate() + " " + MON[a.getMonth()] + " TO " + b.getDate() + " " + MON[b.getMonth()];
-    return "FROM " + fmtFull(from) + " TO " + fmtFull(to);
   }
   function pad3(n) { n = Math.max(0, Math.floor(Number(n) || 0)); return n > 999 ? String(n) : ("00" + n).slice(-3); }
   function modNo(m) { return "MOD " + pad3(m.n); }
@@ -268,6 +260,7 @@
           reinstalledAt: num(m.reinstalledAt, null), driftedAt: num(m.driftedAt, null), retiredAt: num(m.retiredAt, null),
           bolts: Math.max(0, Math.min(99, Math.floor(Number(m.bolts) || 0))),
           crash: !!m.crash,
+          placard: num(m.placard, null),
           checks: Array.isArray(m.checks) ? m.checks.filter(function (c) { return c && typeof c === "object"; }).slice(-40).map(function (c) { return { date: num(c.date, null), result: clip(String(c.result == null ? "" : c.result), 24) }; }) : []
         });
       });
@@ -345,10 +338,18 @@
 
   var lastRaw = null;        /* the stored text as this window last read or wrote it */
   var other = null;          /* { file, why }: a file found in a link that is not the one kept here; the person decides */
-  var holdLink = false;      /* the address bar still shows that other link: leave it until the person moves on */
   var leaving = false;       /* the page is being left for another: the entry left behind stays bare */
   var spareMem = null;       /* the spare, when the browser keeps nothing */
   var encFor = "", encOut = "";
+  var BACKUP_KEY = "sofa.backup.v1";   /* when the link was last copied, an image saved or the calendar file made: beside the file, never in it */
+  var OPEN_KEY = "sofa.open.v1";       /* the order being read, so that the log can offer it again the same day */
+  var TAB_KEY = "sofa.tab.v1";         /* this tab only: where the person was, and the answers not yet sent */
+  var backupMem = null;      /* the backup note, when the browser keeps nothing */
+  var awayInfo = null;       /* what the return block says: worked out once, on arrival */
+  var stillOpen = null;      /* the order that was being read when the page was last shut, if that was today */
+  var visitNo = 0, toldAt = {};   /* the keeps-nothing line is said once on the cover and once on the log */
+  var tabText = null;        /* what has been typed on the form on show: { at, vals } */
+  var tabFill = false;       /* the first form drawn after a reload gets its typed text back */
 
   /* The link: "#f=<code>". present says a link was there at all; file is null when it did not decode. */
   function linkCode(text) { var m = /[#&]f=([^&\s]*)/.exec(String(text || "")); return m ? m[1] : null; }
@@ -374,14 +375,14 @@
     if (j !== encFor) { encFor = j; encOut = encodeFile(S); }
     return encOut;
   }
-  function linkPath() { var enc = encoded(); return enc ? barePath() + "#f=" + enc : barePath(); }
-  /* The link lives on the entry on show and nowhere else in this tab's history. */
+  /* The address is the bare page address on every screen but one: Keep your file, while it is open, shows the link. */
   function mirror() {
-    if (holdLink || leaving) return;
+    if (leaving) return;
     try {
-      var enc = encoded();
-      window.history.replaceState(window.history.state, "", enc ? barePath() + "#f=" + enc : barePath());
-      linked = !!enc;
+      var enc = view.name === "keep" ? encoded() : "";
+      if (!enc) { strip(); return; }
+      window.history.replaceState(window.history.state, "", barePath() + "#f=" + enc);
+      linked = true;
     } catch (e) { /* the link is a convenience; the file is still in memory */ }
   }
   function strip() {
@@ -392,6 +393,7 @@
     var raw = "";
     try { raw = JSON.stringify(S); } catch (e) { return; }
     try { window.localStorage.setItem(KEY, raw); lastRaw = raw; } catch (e2) { storageOK = false; }
+    if (!storageOK) ssSet(KEY, raw);       /* the browser keeps nothing: the tab may still hold it until it is closed */
     mirror();
   }
   /* Something in the file changed. 'updated' moves here and nowhere else. */
@@ -432,7 +434,7 @@
       }
       notice = "This file was changed in another window. The newer copy is shown.";
     } else notice = "A file was opened in another window. It is the one shown now.";
-    S = st; made = {}; other = null; holdLink = false;
+    S = st; made = {}; other = null; stillOpen = null;
     return "swapped";
   }
   function settle(kind) {
@@ -477,7 +479,7 @@
     var was = S && hasFile() ? S : null;
     if (was) keepSpare(was);
     unmarkGone(st.created);
-    S = st; made = {}; other = null; holdLink = false; away = false;
+    S = st; made = {}; other = null; away = false; awayInfo = null; stillOpen = null;
     S.lastSeen = Date.now();
     notice = line || "";
     write();
@@ -487,9 +489,17 @@
   function seen() {
     if (!S || !hasFile()) return;
     var now = Date.now();
-    if (valid(S.lastSeen) && now - S.lastSeen >= 7 * DAY) away = true;
+    if (valid(S.lastSeen) && now - S.lastSeen >= 7 * DAY && !away) { away = true; awayInfo = returnInfo(); }
     S.lastSeen = now;
     write();
+  }
+  /* What the return block states. Read off the file once, when the person arrives, and not again during the visit. */
+  function returnInfo() {
+    var place = inPlace(), since = 0;
+    place.forEach(function (m) {
+      [m.installedAt, m.reinstalledAt].concat((m.checks || []).map(function (c) { return c.date; })).forEach(function (t) { if (valid(t) && t > since) since = t; });
+    });
+    return { n: place.length, since: since || null, ord: orders().length };
   }
 
   /* A file arrived in a link. The caller stores the outcome with seen(). how: "direct" (opened or pasted on purpose) or "history" (Back, Forward, reload). */
@@ -499,27 +509,25 @@
       /* shredded on this phone: history never restores it; opened on purpose, the person is asked first */
       if (how === "direct" && !(S && hasFile())) { other = { file: b, why: "gone" }; }
       else if (how === "direct") other = { file: b, why: "other" };
-      holdLink = false; strip();
       return;
     }
     if (!S || !hasFile()) {
       S = b; made = {};
-      if (storageOK) notice = atBoot ? "File recovered from its link." : "File opened from its link.";
+      notice = "File opened from its link, as it stood on " + fmtLow(b.updated) + ".";
       return;
     }
     if (b.created === S.created) {
       if (b.updated > S.updated) {
         S = b; made = {};
-        notice = "The link held a newer copy of this file. The newer copy is the one kept.";
+        notice = "The link held a newer copy of this file, from " + fmtLow(b.updated) + ". The newer copy is the one kept.";
       } else if (b.updated < S.updated && how === "direct") {
         var tag = b.created + "." + b.updated;
         if (lsGet(SEEN_KEY) !== tag) { lsSet(SEEN_KEY, tag); notice = "This phone holds a newer copy of this file than the link does. The newer copy is the one kept."; }
       }
       return;
     }
-    /* a different file: never replaced silently */
+    /* a different file: never replaced silently. The address is cleaned at once; the question stays on the page. */
     other = { file: b, why: "other" };
-    holdLink = true;
   }
 
   /* ---------- shredding ---------- */
@@ -549,11 +557,12 @@
     var sp = readSpare();
     if (S && valid(S.created)) markGone(S.created);
     if (sp && valid(sp.created)) markGone(sp.created);
-    S = null; made = {}; drafts = {}; away = false; notice = ""; other = null; holdLink = false; spareMem = null;
-    encFor = ""; encOut = "";
+    S = null; made = {}; drafts = {}; away = false; notice = ""; other = null; spareMem = null;
+    encFor = ""; encOut = ""; awayInfo = null; stillOpen = null; backupMem = null; tabText = null;
     SESSION = newSession();               /* older entries in this tab can no longer name a screen of the file */
     if (!elsewhere) { lsDel(KEY); lastRaw = null; }
-    lsDel(SPARE_KEY); lsDel(SEEN_KEY);
+    lsDel(SPARE_KEY); lsDel(SEEN_KEY); lsDel(BACKUP_KEY); lsDel(OPEN_KEY);
+    ssDel(KEY); ssDel(TAB_KEY);
     purgeCaches();
   }
   function shred() {
@@ -562,24 +571,99 @@
     purge();
   }
 
+  /* ---------- the backup note: when the link was last copied, an image saved or the calendar file made ---------- */
+  function backupRec() {
+    var o = null;
+    try { o = JSON.parse(lsGet(BACKUP_KEY) || "null"); } catch (e) { o = null; }
+    if (!o || typeof o !== "object") o = backupMem;
+    return o && S && o.created === S.created ? o : null;
+  }
+  /* what: "link", "image" or "calendar". Housekeeping: the file itself does not change. */
+  function noteBackup(what) {
+    if (!S || !hasFile()) return;
+    var o = backupRec() || { created: S.created }, ok = false;
+    o.at = Date.now(); o.what = what;
+    if (what === "link") { o.linkAt = o.at; o.linkUpdated = S.updated; }
+    try { ok = lsSet(BACKUP_KEY, JSON.stringify(o)); } catch (e) { ok = false; }
+    backupMem = ok ? null : o;
+  }
+  /* The date of the link last copied, when the file has changed since; otherwise null. */
+  function staleLinkAt() {
+    var o = backupRec();
+    return o && valid(o.linkAt) && valid(o.linkUpdated) && S.updated > o.linkUpdated ? o.linkAt : null;
+  }
+
+  /* ---------- the order being read: noted beside the file, so the log can offer it again the same day ---------- */
+  function openNote() {
+    var p = view.p || {}, m = null, rec = null, raw;
+    if (!S || !hasFile()) return;
+    if (view.name === "card" && typeof p.r === "string" && typeof p.c === "string") rec = { r: p.r, c: p.c };
+    else if (view.name === "mod" && (m = mod(p.id)) && m.status === "ordered") rec = { id: m.id };
+    if (rec) { rec.created = S.created; rec.at = Date.now(); try { lsSet(OPEN_KEY, JSON.stringify(rec)); } catch (e) { /* a courtesy */ } }
+    else if (lsGet(OPEN_KEY) != null) lsDel(OPEN_KEY);
+  }
+  function openRead() {
+    var o = null;
+    try { o = JSON.parse(lsGet(OPEN_KEY) || "null"); } catch (e) { o = null; }
+    return o && typeof o === "object" && S && o.created === S.created && valid(o.at) && fmtFull(o.at) === fmtFull(Date.now()) ? o : null;
+  }
+
+  /* ---------- this tab: where the person was and what was not yet sent, so a reload lands on the same form ---------- */
+  function tabSave() {
+    var keep = {}, keys = [], k, v;
+    try {
+      v = { name: view.name, p: pack(view.p || {}) };
+      for (k in drafts) if (Object.prototype.hasOwnProperty.call(drafts, k)) keys.push(k);
+      keys.slice(-8).forEach(function (x) { keep[x] = drafts[x]; });
+      ssSet(TAB_KEY, JSON.stringify({
+        s: SESSION, n: keyN, run: run, i: pos, v: v, created: S && hasFile() ? S.created : null,
+        drafts: keep, made: made, trail: trail, text: tabText, ret: away ? awayInfo : null
+      }));
+    } catch (e) { /* this tab forgets */ }
+  }
+  function tabLoad() {
+    var o = null;
+    try { o = JSON.parse(ssGet(TAB_KEY) || "null"); } catch (e) { o = null; }
+    return o && typeof o === "object" && typeof o.s === "string" && o.s && o.v && typeof o.v.name === "string" ? o : null;
+  }
+  /* Typed text and ticks on the form on show are noted as they are made. The pasted link is not: it holds a file. */
+  function tabNote(e) {
+    var el = e.target, id = el && el.id, at = pos + "/" + view.name;
+    if (!id || id === "paste" || !el.classList || !(el.classList.contains("line") || el.classList.contains("tick-in"))) return;
+    if (!tabText || tabText.at !== at) tabText = { at: at, vals: {} };
+    tabText.vals[id] = el.type === "checkbox" ? !!el.checked : String(el.value || "").slice(0, 400);
+    tabSave();
+  }
+  function tabRefill(root) {
+    var vals = tabText && tabText.at === pos + "/" + view.name ? tabText.vals : null, id, el, list, i;
+    if (!vals) { tabText = null; return; }
+    list = root.querySelectorAll("input");
+    for (i = 0; i < list.length; i++) {
+      el = list[i]; id = el.id;
+      if (!id || !Object.prototype.hasOwnProperty.call(vals, id)) continue;
+      try {
+        if (el.type === "checkbox") { if (el.checked !== !!vals[id]) { el.checked = !!vals[id]; el.dispatchEvent(new Event("change", { bubbles: true })); } }
+        else if (typeof vals[id] === "string" && el.value !== vals[id]) { el.value = vals[id]; el.dispatchEvent(new Event("input", { bubbles: true })); }
+      } catch (e) { /* the text is a courtesy */ }
+    }
+  }
+
   /* ------------------------------------------------------------------ *
    * Reading the file
    * ------------------------------------------------------------------ */
 
   function modCard(m) { return m && m.card ? cardById(m.card) : null; }
-  function modTitle(m) { if (m.custom) return m.custom.title; var c = modCard(m); return (c && c.title) || m.title || "Modification"; }
+  function modTitle(m) { if (hidMod(m)) return "COVERED"; if (m.custom) return m.custom.title; var c = modCard(m); return (c && c.title) || m.title || "Modification"; }
   function modKind(m) { if (m.custom) return m.custom.kind; var c = modCard(m); return (c && c.kind) || m.kind || "starts"; }
   function modSteps(m) { if (m.custom) return m.custom.steps || []; var c = modCard(m); return (c && c.steps) || []; }
   function modBolt(m) {
     var c = modCard(m);
     if (c && c.bolt) return c.bolt;
-    if (m.crash) return "Write a second slip and tape this one down.";
     return "Fasten it to something that does not move: tape, string, or a second one of the same.";
   }
   function inPlace() { return S ? S.mods.filter(function (m) { return m.status === "installed"; }) : []; }
   function orders() { return S ? S.mods.filter(function (m) { return m.status === "ordered"; }) : []; }
   function airborne() { return S ? S.flights.filter(function (f) { return f.status === "airborne"; }) : []; }
-  function crashCardMod() { if (!S) return null; for (var i = 0; i < S.mods.length; i++) if (S.mods[i].crash && S.mods[i].status !== "retired") return S.mods[i]; return null; }
   function flightNo(f) { return "FLIGHT " + (S ? S.flights.indexOf(f) + 1 : 1); }
   function category(f) {
     var r = f.res && f.res !== "unnamed" ? resLabel(f.area, f.res) : "";
@@ -707,18 +791,29 @@
     return pick.map(function (x) { return x.c; });
   }
 
-  /* Deal for a report. more=true means "three others": nothing already shown by this report comes back. */
+  /* Deal for a report. more=true means "three others": nothing already shown by this report comes back.
+   * more=false deals the hand on show again (a toggle, a new contributing factor); the other hands stay as they were. */
   function dealHand(r, more) {
     var f = flight(r.flight) || { area: "any", res: null };
     var cs = [r.cause]; if (r.cause2) cs.push(r.cause2);
-    var got = deal(f, cs, S, { exclude: more ? r.seen : [], own: r.seen, seed: r.id + "/" + (more ? r.deals : 0) });
-    if (!got.length) { r.out = true; return false; }
-    r.hand = got.map(function (c) { return c.id; });
-    r.deals = (r.deals || 0) + 1; r.out = false;
-    got.forEach(function (c) {
-      if (!has(r.seen, c.id)) r.seen.push(c.id);
-      if (!has(S.dealt, c.id)) S.dealt.push(c.id);
-    });
+    var list = handsOf(r), at = more ? list.length : Math.max(0, handAt(r, list)), old = list[at], skip = [];
+    list.forEach(function (x, i) { skip = skip.concat(i === at ? [] : x.hand, x.out, more ? x.was : []); });
+    var got = deal(f, cs, S, { exclude: skip, own: shownBy(r), seed: r.id + "/" + at });
+    /* "three others" made only of the general deck: nothing written for this resolution is left, and the hand is not shown */
+    if (more && !got.some(function (c) { return ownCard(c, f); })) got = [];
+    if (!got.length) {
+      r.out = true;
+      if (!more && old) { old.was = old.was.concat(old.hand); old.hand = []; r.hand = []; keepHands(r, list); }
+      return false;
+    }
+    var ids = got.map(function (c) { return c.id; });
+    list[at] = {
+      hand: ids, out: old ? old.out : [],
+      was: old ? old.hand.concat(old.was).filter(function (id, i, a) { return !has(ids, id) && a.indexOf(id) === i; }) : []
+    };
+    r.hand = ids.slice(); keepHands(r, list);
+    r.deals = (r.deals || 0) + 1; r.out = got.length < 3;   /* a short hand: the standard orders have run out */
+    got.forEach(function (c) { if (!has(S.dealt, c.id)) S.dealt.push(c.id); });
     return true;
   }
   function currentHand(r) {
@@ -727,6 +822,67 @@
     hand = (r.hand || []).map(cardById).filter(function (c) { return c && !busy[c.id]; });
     if (!hand.length && !r.out) { dealHand(r, false); save(); hand = (r.hand || []).map(cardById).filter(Boolean); }
     return hand;
+  }
+  /* Written for this flight's resolution or its area, not lent by the general deck. For "Something else" the general deck is the deck. */
+  function ownCard(c, f) {
+    var area = find(AREAS, f.area) ? f.area : "any";
+    return area === "any" || has(c.areas || [], area) || (!!f.res && has(c.fits || [], f.res));
+  }
+  /* The hands of a report are kept in r.seen, the one list a report record carries: card ids in the order shown,
+   * "/" between hands. "-id" was swapped out of the hand it follows and does not come back; "~id" left that hand
+   * when the airframe was re-fitted and may come back if it fits again. A list from before this was written
+   * (ids only) is read in threes. */
+  function handsOf(r) {
+    var list = [], cur = null;
+    (r.seen || []).forEach(function (x) {
+      if (x === "/") { cur = null; return; }
+      var mark = x.charAt(0), out = mark === "-", was = mark === "~";
+      if (!cur || (!out && !was && cur.hand.length >= 3)) { cur = { hand: [], out: [], was: [] }; list.push(cur); }
+      if (out) cur.out.push(x.slice(1)); else if (was) cur.was.push(x.slice(1)); else cur.hand.push(x);
+    });
+    return list;
+  }
+  function keepHands(r, list) {
+    var out = [];
+    list.forEach(function (x) {
+      if (!x.hand.length && !x.out.length && !x.was.length) return;
+      if (out.length) out.push("/");
+      out = out.concat(x.hand, x.out.map(function (id) { return "-" + id; }), x.was.map(function (id) { return "~" + id; }));
+    });
+    r.seen = out.slice(-200);
+  }
+  /* Every card this report has shown, in any hand. */
+  function shownBy(r) {
+    var out = [];
+    handsOf(r).forEach(function (x) { out = out.concat(x.hand, x.out, x.was); });
+    return out;
+  }
+  /* Which of its hands the report is showing: the one that matches r.hand, else the latest. */
+  function handAt(r, list) {
+    var key = (r.hand || []).join(" "), i;
+    list = list || handsOf(r);
+    if (key) for (i = list.length - 1; i >= 0; i--) if (list[i].hand.join(" ") === key) return i;
+    return list.length - 1;
+  }
+  function showHand(r, i) {
+    var list = handsOf(r);
+    if (!list[i]) return false;
+    r.hand = list[i].hand.slice();
+    return true;
+  }
+  /* "Does not fit": one card of the hand on show is replaced by the best card this report has not shown. */
+  function swapOne(r, id) {
+    var f = flight(r.flight) || { area: "any", res: null };
+    var cs = [r.cause]; if (r.cause2) cs.push(r.cause2);
+    var list = handsOf(r), x = list[handAt(r, list)], i = x ? x.hand.indexOf(id) : -1, all = shownBy(r);
+    if (i < 0) return false;
+    var got = deal(f, cs, S, { exclude: all, own: all, seed: r.id + "/swap/" + (r.deals || 0), n: 1 });
+    if (!got.length || !ownCard(got[0], f)) return false;
+    x.hand[i] = got[0].id; x.out.push(id);
+    r.hand = x.hand.slice(); keepHands(r, list);
+    r.deals = (r.deals || 0) + 1;
+    if (!has(S.dealt, got[0].id)) S.dealt.push(got[0].id);
+    return true;
   }
 
   /* ------------------------------------------------------------------ *
@@ -753,12 +909,32 @@
     var f = flight(r.flight);
     if (r.cause === "chaos") S.airframe.irregular = true;
     if (r.kind !== "preflight" && f) {
-      if (r.cause === "notmine") { f.status = "landed"; f.landedAt = r.date; f.released = r.id; }
-      else if (f.released === r.id) { f.status = "down"; f.landedAt = null; f.released = null; }
+      /* "It was never mine" releases the flight only after one confirming tap: see release() and the report screen */
+      if (r.cause !== "notmine" && f.released === r.id) { f.status = "down"; f.landedAt = null; f.released = null; }
     }
     if (r.cause2 === r.cause || r.cause === "notmine") r.cause2 = null;
     r.hand = []; r.seen = []; r.deals = 0; r.out = false;
     if (r.cause !== "notmine") dealHand(r, false);
+  }
+  function release(r) {
+    var f = flight(r.flight);
+    if (!f || r.cause !== "notmine" || r.kind === "preflight") return;
+    f.status = "landed"; f.landedAt = Date.now(); f.released = r.id; f.grounded = null;
+    save();
+  }
+  /* What the page knows about a tracked flight that is reported down: when it took off and when the report was made.
+   * It does not know when the flight went down, so it never prints a span. */
+  function downLine(from, to) {
+    var a = new Date(from), b = new Date(to), same = valid(from) && a.getFullYear() === b.getFullYear();
+    var day = function (d) { return d.getDate() + " " + MON[d.getMonth()] + (same ? "" : " " + d.getFullYear()); };
+    return (valid(from) ? "TOOK OFF " + day(a) + ". " : "") + "REPORTED DOWN " + day(b) + ".";
+  }
+  /* The airborne line as printed. Files written before round 2 hold "FROM x TO y": it is read as what it was. */
+  function airLine(text) {
+    var s = String(text || "NOT RECORDED").toUpperCase(), m = /^FROM (.+) TO (.+?)\.?$/.exec(s);
+    if (m) return "TOOK OFF " + m[1] + ". REPORTED DOWN " + m[2] + ".";
+    m = /^UNTIL (.+?)\.?$/.exec(s);
+    return m ? "REPORTED DOWN " + m[1] + "." : s;
   }
   function openReport(f, kind, cause, airborneText) {
     var st = file(), now = Date.now();
@@ -791,7 +967,7 @@
     if (r) { if (!r.mod) { r.cause = causeId; applyCause(r); save(); } return r; }
     var now = Date.now(), from = valid(f.resumedAt) ? f.resumedAt : f.started;
     f.status = "down"; f.downAt = now; f.grounded = null;
-    r = openReport(f, "crash", causeId, span(from, now));
+    r = openReport(f, "crash", causeId, downLine(from, now));
     made[k] = { fid: f.id, rid: r.id };
     save();
     return r;
@@ -825,9 +1001,47 @@
     m.checks.push({ date: now, result: "re-installed" });
     save(); buzz();
   }
-  function driftMod(m) { var now = Date.now(); m.status = "drifted"; m.driftedAt = now; m.checks.push({ date: now, result: "drifted" }); save(); }
+  function driftMod(m, at) { var now = at || Date.now(); m.status = "drifted"; m.driftedAt = now; m.checks.push({ date: now, result: "drifted" }); save(); }
   function retireMod(m) { var now = Date.now(); m.status = "retired"; m.retiredAt = now; m.checks.push({ date: now, result: "retired" }); save(); }
-  function confirmMod(m) { m.checks.push({ date: Date.now(), result: "in place" }); if (m.checks.length > 40) m.checks = m.checks.slice(-40); save(); }
+  function confirmMod(m, at) { m.checks.push({ date: at || Date.now(), result: "in place" }); if (m.checks.length > 40) m.checks = m.checks.slice(-40); save(); }
+  /* Still there, and no longer seen. It stays installed and is on file as eligible for replacement; its card is not dealt again. */
+  function unnoticeMod(m, at) {
+    m.checks.push({ date: at || Date.now(), result: UNNOTICED });
+    if (m.card && S && !has(S.dealt, m.card)) S.dealt.push(m.card);
+    save();
+  }
+  function unnoticed(m) {
+    for (var i = m.checks.length - 1; i >= 0; i--) {
+      if (m.checks[i].result === UNNOTICED) return true;
+      if (has(["in place", "re-installed", "drifted", "retired"], m.checks[i].result)) return false;
+    }
+    return false;
+  }
+  /* The placard: a date on the modification. The file's reader keeps a fixed set of keys on a modification, so the
+   * date is also written as a check, which it does keep. */
+  function placardAt(m) {
+    if (!m) return null;
+    if (valid(m.placard)) return m.placard;
+    for (var i = m.checks.length - 1; i >= 0; i--) if (m.checks[i].result === "placard" && valid(m.checks[i].date)) return m.checks[i].date;
+    return null;
+  }
+  function placardMod(m) { var now = Date.now(); m.placard = now; m.checks.push({ date: now, result: "placard" }); save(); }
+  /* The checks made before a finding carry the report's own date: that is how a report finds its results again. */
+  var UNNOTICED = "no longer noticed";
+  var PRE_WORDS = { "in place": "IN PLACE", "drifted": "DRIFTED", "no longer noticed": "IN PLACE, NO LONGER NOTICED" };
+  var preDone = {};   /* report id -> the check before the finding was made or skipped in this visit */
+  function flightMods(fid, status) { return S ? S.mods.filter(function (m) { return m.flight === fid && m.status === status; }) : []; }
+  function checksFor(r) {
+    var out = [];
+    if (!S || r.kind === "preflight") return out;
+    S.mods.forEach(function (m) {
+      if (m.flight !== r.flight) return;
+      for (var i = m.checks.length - 1; i >= 0; i--) {
+        if (m.checks[i].date === r.date && PRE_WORDS[m.checks[i].result]) { out.push({ m: m, result: m.checks[i].result }); return; }
+      }
+    });
+    return out;
+  }
   function withdraw(m) {
     if (!S || m.status !== "ordered") return;
     S.mods = S.mods.filter(function (x) { return x !== m; });
@@ -835,21 +1049,23 @@
     if (m.n === S.seq.mod) S.seq.mod--;
     save();
   }
+  /* Where a report's flow goes once the order is stamped, left as ordered, or declined. A crash runs on to the
+   * disposition and its closing screen; the first investigation and a pre-flight order end on the one ending screen. */
   function thenFor(r) {
-    if (r.kind === "preflight") return { n: "preflight-after", p: { r: r.id } };
-    if (r.kind === "crash") return { n: "disposition", p: { r: r.id } };
-    return { n: "takeoff", p: { r: r.id } };
+    var f = flight(r.flight);
+    if (r.kind === "crash") {
+      if (f && f.released === r.id) return { n: "closed", p: { r: r.id, f: f.id, d: "released" } };
+      return { n: "disposition", p: { r: r.id } };
+    }
+    return { n: "ending", p: { r: r.id } };
   }
-  function finish() {
-    if (S && !S.backupSeen && inPlace().length) go("keep", { first: true });
-    else go(home());
-  }
+  function finish() { go(home()); }
   function cont(then) {
     if (!then || then.n === "finish") return finish();
     go(then.n, then.p || {});
   }
-  /* The first investigation, from the cover, ends with the take-off question. Any later one is a crash and runs
-   * to its disposition and the closing screen, whether or not the flight was being tracked. */
+  /* The first investigation, from the cover, ends on the ending screen with its one question. Any later one is a
+   * crash and runs to its disposition and the closing screen, whether or not the flight was being tracked. */
   function downMode() { return hasFile() ? "crash" : "wreck"; }
   function startCrash() {
     var air = airborne();
@@ -865,13 +1081,10 @@
     go("q-flight", { mode: "pre" });
   }
   function afterCleared(f) {
-    if (S && !S.crashCardOffered && !crashCardMod()) return go("crashcard", { f: f ? f.id : null, then: { n: "finish" } });
-    finish();
+    if (f) go("ending", { f: f.id }); else finish();
   }
   function afterDisposition(r, f, d) {
-    var closed = { n: "closed", p: { r: r ? r.id : null, f: f ? f.id : null, d: d } };
-    if (f && f.status === "airborne" && S && !S.crashCardOffered && !crashCardMod()) return go("crashcard", { f: f.id, then: closed });
-    go(closed.n, closed.p);
+    go("closed", { r: r ? r.id : null, f: f ? f.id : null, d: d });
   }
 
   /* ------------------------------------------------------------------ *
@@ -921,20 +1134,20 @@
   function remember() {
     trail[pos] = view.name;
     try { window.history.replaceState(entry(), "", window.location.href); } catch (e) { /* history is optional */ }
+    tabSave();
   }
   function go(name, p, t) {
     if (halt) return;
     if (isHome(name)) return goHome();
     var k, pushed = false;
     stopTimers();
-    holdLink = false;
-    strip();                               /* the entry being left gives up the link before a new one is made */
+    strip();                               /* the entry being left (Keep your file) gives up the link before a new one is made */
     view = { name: name, p: p || {} };
     transient = t || {};
     pos++;
-    try { window.history.pushState(entry(), "", linkPath()); pushed = true; } catch (e) { pos--; }
+    try { window.history.pushState(entry(), "", barePath()); pushed = true; } catch (e) { pos--; }
     if (pushed) {
-      trail.length = pos; trail[pos] = name; ahead = false; linked = !!encoded();
+      trail.length = pos; trail[pos] = name; ahead = false; linked = false;
       for (k in stale) if (Number(k) >= pos) delete stale[k];
       noteHist();
     } else { remember(); mirror(); }
@@ -945,7 +1158,6 @@
     if (halt) return;
     var j = -1, i;
     stopTimers();
-    holdLink = false;
     if (!isHome(trail[pos] || "") && !homing && !walk) {
       for (i = pos - 1; i >= 0; i--) if (isHome(trail[i] || "")) { j = i; break; }
     }
@@ -968,6 +1180,7 @@
   function render(top) {
     var t = transient, el, y = window.scrollY, fk = null, ae, mine = ++drawn;
     transient = {};
+    if (top) visitNo++;
     if (!top) { ae = document.activeElement; fk = ae && ae.getAttribute ? ae.getAttribute("data-fk") : null; }
     try {
       el = (SCREENS[view.name] || SCREENS[home()])(view.p, t);
@@ -989,6 +1202,9 @@
       if (fk) { var again = el.querySelector('[data-fk="' + fk + '"]'); if (again) { try { again.focus({ preventScroll: true }); } catch (e2) { /* fine */ } } }
     }
     if (typeof el.__after === "function") el.__after();
+    if (top) { if (tabFill) tabRefill(el); else tabText = null; tabFill = false; }
+    openNote();
+    tabSave();
   }
 
   /* An entry reached by Back or Forward. Entries made before the page was last loaded keep their screen where that is safe. */
@@ -1000,7 +1216,7 @@
     if (name === "mod" && typeof p.id === "string") return { name: name, p: { id: p.id } };
     if (name === "report" && typeof p.r === "string") return { name: name, p: { r: p.r } };
     if (name === "flight" && typeof p.f === "string") return { name: name, p: { f: p.f } };
-    if (has(["how", "sources", "keep", "interim", "shred", "inspect", "crashcard"], name)) return { name: name, p: {} };
+    if (has(["how", "sources", "keep", "interim", "shred", "inspect", "crashcard", "new-flight"], name)) return { name: name, p: {} };
     return { name: home(), p: {} };
   }
 
@@ -1014,7 +1230,7 @@
   function purge() {
     var back = [], k;
     if (homing) { clearTimeout(homing); homing = 0; }
-    view = { name: "cover", p: {} }; transient = {}; holdLink = false;
+    view = { name: "cover", p: {} }; transient = {};
     try { window.history.replaceState(entry(), "", barePath()); } catch (e) { /* history is optional */ }
     linked = false; trail[pos] = "cover";
     for (k in stale) if (Number(k) < pos) back.push(Number(k));
@@ -1125,34 +1341,58 @@
   }
   function kindTag(k) { return h("span", { class: "kind k-" + (KINDS[k] ? k : "starts") }, kindOf(k)[0]); }
   function bar(len) {
-    return h("span", { class: "bar", role: "img", "aria-label": "covered" }, new Array(Math.max(5, Math.min(len || 10, 20)) + 1).join("\u00a0"));
+    /* the bar says what it is, and is the same length whatever it hides */
+    return h("span", { class: "bar", role: "img", "aria-label": "covered" }, "COVERED");
   }
-  function toggleCover(f) { f.covered = !f.covered; save(); rerender(); }
+  /* Covering is kept in the file. [show] lifts it in this window only, until the page is opened again. */
+  function toggleCover(f) {
+    var k = coverKey(f);
+    if (f.covered && !uncovered[k]) { uncovered[k] = 1; rerender(); return; }
+    if (f.covered) { delete uncovered[k]; rerender(); return; }
+    f.covered = true; delete uncovered[k]; save(); rerender();
+  }
+  var uncovered = {};
+  function coverKey(f) { return (S ? S.created : 0) + "/" + (f ? f.id : ""); }
+  function isCovered(f) { return !!(f && f.covered && !uncovered[coverKey(f)]); }
+  /* A modification is covered when its flight is: its title and its procedure would name the flight. */
+  function hidMod(m) { return !!(m && m.flight && isCovered(flight(m.flight))); }
+  /* A modification's title on a screen that has no other way to lift the cover: the bar, and [show] beside it. */
+  function modTitleShown(m) {
+    if (!hidMod(m)) return modTitle(m);
+    var f = flight(m.flight);
+    return h("span", { class: "subj" }, bar(), mini("show", "Show what is covered", function () { toggleCover(f); }, "cov-m-" + m.id));
+  }
+  /* The bolt of a covered modification would name the flight as its procedure does. */
+  function boltBox(m) {
+    return hidMod(m) ? h("p", { class: "bolt-box" }, bar(), " Covered with the rest.") : h("p", { class: "bolt-box" }, modBolt(m));
+  }
   /* The person's own words, or a black bar. Never anything but text nodes. */
   function subjectNode(f, o) {
     o = o || {};
     var w = h("span", { class: "subj" });
     if (!f.words) { w.appendChild(h("span", { class: "none" }, o.fallback || "NOT STATED")); return w; }   /* nothing was typed: nothing to cover */
-    if (f.covered) w.appendChild(bar(Array.from(f.words).length + 2));
+    var hid = isCovered(f);
+    if (hid) w.appendChild(bar(Array.from(f.words).length + 2));
     else add(w, ["\"", h("bdi", null, f.words), "\""]);
-    if (o.toggle) w.appendChild(mini(f.covered ? "show" : "cover", f.covered ? "Show the subject" : "Cover the subject", function () { toggleCover(f); }, "cov-" + f.id));
+    if (o.toggle) w.appendChild(mini(hid ? "show" : "cover", hid ? "Show the subject" : "Cover the subject", function () { toggleCover(f); }, "cov-" + f.id));
     return w;
   }
   /* The category row. When no words were typed, the cover switch sits here, on the row it covers. */
   function categoryNode(f, o) {
     o = o || {};
-    var w = h("span", { class: "subj" }, f.covered ? bar(12) : category(f));
-    if (o.toggle && !f.words) w.appendChild(mini(f.covered ? "show" : "cover", f.covered ? "Show the category" : "Cover the category", function () { toggleCover(f); }, "cov-" + f.id));
+    var hid = isCovered(f);
+    var w = h("span", { class: "subj" }, hid ? bar(12) : category(f));
+    if (o.toggle && !f.words) w.appendChild(mini(hid ? "show" : "cover", hid ? "Show the category" : "Cover the category", function () { toggleCover(f); }, "cov-" + f.id));
     return w;
   }
   /* How a flight is named in lists: its words, else its category; a bar when covered. */
   function flightName(f, o) {
     o = o || {};
-    var w = h("span", { class: "subj" });
-    if (f.covered) w.appendChild(bar(f.words ? Array.from(f.words).length + 2 : 12));
+    var w = h("span", { class: "subj" }), hid = isCovered(f);
+    if (hid) w.appendChild(bar(f.words ? Array.from(f.words).length + 2 : 12));
     else if (f.words) add(w, ["\"", h("bdi", null, f.words), "\""]);
     else w.appendChild(document.createTextNode(category(f)));
-    if (o.toggle) w.appendChild(mini(f.covered ? "show" : "cover", f.covered ? "Show the subject" : "Cover the subject", function () { toggleCover(f); }, "cov-" + f.id));
+    if (o.toggle) w.appendChild(mini(hid ? "show" : "cover", hid ? "Show the subject" : "Cover the subject", function () { toggleCover(f); }, "cov-" + f.id));
     return w;
   }
   function row(k, v, o) {
@@ -1170,10 +1410,27 @@
     return h("p", { class: "fn" }, s.line + " ", b);
   }
   function notices() {
-    var out = [];
+    var out = [], name = view.name, st;
     if (notice) { out.push(h("p", { class: "note-line", role: "status" }, notice)); notice = ""; }
-    if (!storageOK && hasFile()) out.push(h("p", { class: "note-line" }, "This browser is not keeping pages. The file lives in its link only: copy the link to keep it."));
+    if (!storageOK && isHome(name)) {
+      /* said once on the cover and once on the log, and it stays while that form is on show */
+      if (!toldAt[name]) toldAt[name] = visitNo;
+      if (toldAt[name] === visitNo) {
+        st = h("span", { class: "status", role: "status" }, "");
+        out.push(h("p", { class: "note-line keeps-nothing" }, "This browser keeps nothing. The file lasts until this tab is closed. ",
+          hasFile() ? lnk("Copy the file link", function () { copyLink(st); }) : "Copy the file link, on the form Keep your file,",
+          " keeps it. ", st));
+      }
+    }
     return out;
+  }
+  /* The link is built when it is asked for and at no other time. */
+  function copyLink(status, done) {
+    return copyText(fileLink()).then(function (ok) {
+      if (ok) noteBackup("link");
+      if (status) status.textContent = ok ? "Copied. Paste it somewhere it will still be in June." : "Copying is not available here. Keep your file shows the link in the address bar: it can be copied from there.";
+      if (ok && done) done();
+    });
   }
 
   /* ---------- the typewriter ---------- */
@@ -1329,16 +1586,16 @@
     var b = BF();
     status.textContent = "Drawing the report.";
     var job;
-    try { job = Promise.resolve(b.reportImage(S, r.id, { redact: !!redact, form: r.kind === "preflight" ? FORM.pre : FORM.report })); }
+    try { job = Promise.resolve(b.reportImage(S, r.id, { redact: !!redact, form: r.kind === "preflight" ? FORM.pre : FORM.report, address: pageAddress() })); }
     catch (e) { job = Promise.reject(e); }
     return job.then(function (blob) {
       if (!blob) throw new Error("no image");
       return saveBlob(blob, "bureau-report-" + r.no + ".png");
-    }).then(function (how) { status.textContent = savedLine(how, "The image"); },
+    }).then(function (how) { if (how && how !== "cancelled") noteBackup("image"); status.textContent = savedLine(how, "The image"); },
       function () { status.textContent = "The image could not be drawn on this phone."; });
   }
   function latestReport() { return lastReportFor(null, ["wreck", "crash"]) || lastReportFor(null); }
-  function fileLink() { mirror(); return window.location.href; }
+  function fileLink() { var enc = encoded(); return String(window.location.href).split("#")[0] + (enc ? "#f=" + enc : ""); }
   function pageAddress() { return (window.location.host + window.location.pathname).replace(/index\.html$/, ""); }
 
   /* ------------------------------------------------------------------ *
@@ -1358,18 +1615,20 @@
       if (!f) { msg.hidden = false; msg.textContent = INCOMPLETE; return; }
       if (sync()) return;
       if (hasFile()) { other = { file: f, why: "other" }; toHome(); return; }
-      swapIn(f, storageOK ? "File opened from its link." : "");
+      if (isGone(f.created)) { other = { file: f, why: "gone" }; toHome(); return; }
+      swapIn(f, "File opened from its link, as it stood on " + fmtLow(f.updated) + ".");
       toHome();
     }
     input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); submit(); } });
     var box = h("div", { class: "paste" },
+      para("If this phone has forgotten the file, nothing that was installed is lost. Only the paperwork.", "paste-lead"),
       h("div", { class: "field" },
         h("label", { "for": "paste", class: "field-label" }, "Paste the whole link, or the code after f= on its own."),
         input),
       msg,
       btn("Open the file", submit));
     box.hidden = !open;
-    var link = lnk("Open a file from its link", function () {
+    var link = lnk("Had a file here? Open it from its link", function () {
       box.hidden = !box.hidden;
       link.setAttribute("aria-expanded", box.hidden ? "false" : "true");
       if (!box.hidden) { try { input.focus(); } catch (e) { /* focus is a courtesy */ } }
@@ -1385,12 +1644,14 @@
       otherBlock(),
       h("h1", { class: "title" }, "The Sofa", h("br"), "Did It"),
       para("A blameless crash investigation for your New Year's resolution.", "lede"),
+      para("Tell it which resolution failed. It finds what got in the way (never you) and gives one small thing to change at home or on the phone, once. Two minutes, no account.", "plain cover-plain"),
       h("dl", { class: "rules" },
         h("div", null, h("dt", null, "Rule 1"), h("dd", null, "The pilot is never the cause.")),
         h("div", null, h("dt", null, "Rule 2"), h("dd", null, "\"Try harder\" is not a legal recommendation."))),
       btn("Open an investigation", function () { go("q-area", { d: newDraft("wreck") }); }, "pri"),
-      para("Start with one that already went down. Last year's will do.", "under"),
+      para("Start with a resolution that already failed", "plain under-plain"),
       lnk("Nothing has gone down yet. I am about to take off.", function () { go("q-area", { d: newDraft("takeoff") }); }, "wide"),
+      para("Or: I am starting one now", "plain under-plain"),
       para("No account. Nothing leaves this phone.", "assure"),
       pasteField(t || {})
     ]);
@@ -1417,7 +1678,7 @@
     });
     return screen("q-area", FORM.q, [
       nav("Back", function () { go(home()); }, marker(1, d)),
-      h("h2", { class: "q" }, title),
+      h("h2", { class: "q" }, title, h("span", { class: "plain" }, d.mode === "takeoff" ? "Which resolution are you starting?" : "Which resolution failed?")),
       grid,
       d.mode === "takeoff" ? null : para("Last year's counts. So does last week's.", "hint")
     ]);
@@ -1462,7 +1723,8 @@
       h("div", { class: "field" },
         h("label", { "for": "words", class: "field-label" }, "In your own words (optional). Stays on this phone."),
         input,
-        h("div", { class: "field-foot" }, cover, count)),
+        h("div", { class: "field-foot" }, cover, count),
+        para("Covered: a black bar hides its name, its orders and its changes on this screen until [show] is tapped.", "plain")),
       skip
     ]);
   };
@@ -1476,7 +1738,7 @@
     });
     return screen("q-airborne", FORM.q, [
       nav("Back", function () { go("q-res", { d: d }); }, marker(2, d)),
-      h("h2", { class: "q" }, "How long was it airborne?"),
+      h("h2", { class: "q" }, "How long was it airborne?", h("span", { class: "plain" }, "How long did it last?")),
       grid,
       para("An estimate is sufficient. The Bureau does not check.", "hint")
     ]);
@@ -1520,7 +1782,7 @@
     } else return bounce(home());
     return screen("q-cause", FORM.q, [
       nav("Back", back, am ? "AMENDMENT" : f ? null : "3 OF 3"),
-      h("h2", { class: "q" }, title),
+      h("h2", { class: "q" }, title, h("span", { class: "plain" }, /ground/.test(title) ? "What stopped it starting?" : "What got in the way?")),
       head,
       grid,
       para("Choose the nearest. The Bureau does not accept laziness as a cause.", "hint")
@@ -1540,7 +1802,7 @@
     var grid = causeGrid(f.area, { on: r.cause2, hide: [r.cause, "notmine"] }, set);
     return screen("q-factor", FORM.q, [
       nav("Back to the report", function () { go("report", { r: r.id, flow: p.flow }); }, "NO. " + r.no),
-      h("h2", { class: "q" }, "A contributing factor?"),
+      h("h2", { class: "q" }, "A contributing factor?", h("span", { class: "plain" }, "Did something else get in the way too?")),
       para("Probable cause: " + causeOf(r.cause)[3] + ". One more may be entered. It is used when the orders are dealt.", "hint tight"),
       grid,
       r.cause2 ? btn("Remove the contributing factor", function () { set(null); }, "quiet") : null
@@ -1561,45 +1823,119 @@
     return screen("q-flight", pre ? FORM.pre : FORM.q, [
       nav("Airframe log", function () { go(home()); }),
       h("h2", { class: "q" }, "Which flight?"),
+      para(pre ? "Which resolution is this for?" : "Which resolution stopped, or slipped?", "plain under-q"),
       grid,
       pre ? btn("A new flight is taking off", function () { go("q-area", { d: newDraft("takeoff") }); }, "quiet")
-        : btn("One that is not on the log", function () { go("q-area", { d: newDraft(downMode()) }); }, "quiet")
+        : btn(["A different one", h("span", { class: "plain" }, "One that is not on the log")], function () { go("q-area", { d: newDraft(downMode()) }); }, "quiet two-line")
     ]);
   };
+
+  /* Before the finding of a tracked flight: one screen, one answer for each installed modification, or none at all. */
+  SCREENS.precheck = function (p) {
+    var r = report(p.r), f = r ? flight(r.flight) : null;
+    if (!r || !f) return bounce(home());
+    if (preDone[r.id] || r.mod) return bounce("report", { r: r.id, flow: true });
+    var list = flightMods(f.id, "installed");
+    if (!list.length) { preDone[r.id] = true; return bounce("report", { r: r.id, flow: true }); }
+    if (!p.a) p.a = {};
+    function pick(id, v) { return function () { p.a[id] = p.a[id] === v ? null : v; remember(); rerender(); }; }
+    function done(skip) {
+      if (!skip) list.forEach(function (m) {
+        var v = p.a[m.id];
+        if (v === "in place") confirmMod(m, r.date);
+        else if (v === "drifted") driftMod(m, r.date);
+        else if (v === UNNOTICED) unnoticeMod(m, r.date);
+      });
+      preDone[r.id] = true;
+      go("report", { r: r.id, flow: true }, { typed: true });
+    }
+    var blocks = list.map(function (m) {
+      var g = h("div", { class: "pchips", role: "radiogroup", "aria-label": modNo(m) });
+      [["in place", "In place"], ["drifted", "Drifted"], [UNNOTICED, "In place, no longer noticed"]].forEach(function (o) {
+        var on = p.a[m.id] === o[0];
+        var b = h("button", { type: "button", class: "chip tog" + (on ? " on" : ""), role: "radio", "aria-checked": on ? "true" : "false", "data-fk": "pc-" + m.id + "-" + o[0].charAt(0) },
+          h("span", { class: "box", "aria-hidden": "true" }), h("span", { class: "chip-text" }, h("span", { class: "lab" }, o[1])));
+        b.addEventListener("click", pick(m.id, o[0]));
+        g.appendChild(b);
+      });
+      return h("div", { class: "pre-mod" },
+        h("p", { class: "pre-top" }, h("span", { class: "about-k" }, modNo(m)), " ", modTitleShown(m)),
+        g);
+    });
+    return screen("precheck", FORM.report, [
+      h("h2", { class: "q lead" }, "Before the finding: the modifications on this flight"),
+      para("A modification is a change you made. Is each one still there?", "plain under-q"),
+      blocks,
+      para("Drifted: it got moved, or undone. No longer noticed: it is there, and you stopped seeing it.", "plain"),
+      btn("Continue", function () { done(false); }, "pri"),
+      btn("Skip", function () { done(true); }, "quiet"),
+      para("Any answer is accepted. This is a check of the modifications, not of the pilot.", "hint")
+    ], { row2: ["Investigation no. " + r.no, fmtFull(r.date)] });
+  };
+
+  /* "It was never mine": the flight is released only when the person says so, with one tap. */
+  function releaseAsk(r, p) {
+    var f = flight(r.flight);
+    return screen("release", FORM.report, [
+      h("h2", { class: "q lead" }, "Release this flight?"),
+      para("It was someone else's idea, and you are letting it go.", "plain under-q"),
+      h("p", { class: "about" }, h("span", { class: "about-k" }, flightNo(f)), " ", flightName(f)),
+      para("Cause entered: " + causeOf(r.cause)[3].toLowerCase() + ". On that finding the Bureau orders no modification and releases the flight with honour. It leaves the list of flights for good.", "do"),
+      stack(
+        btn("Release it with honour", function () { release(r); transient = { typed: true }; rerender(); window.scrollTo(0, 0); }, "pri"),
+        btn("Change the cause", function () { go("q-cause", { amend: r.id, flow: !!p.flow }); }, "quiet"))
+    ], { row2: ["Investigation no. " + r.no, fmtFull(r.date)] });
+  }
 
   /* ------------------------------------------------------------------ *
    * 2. The report
    * ------------------------------------------------------------------ */
 
+  /* Earlier crash or wreck reports of the same flight. Another flight's history is not this one's. */
   function priorReports(r) {
     var out = [], i, x;
-    for (i = 0; i < S.reports.length; i++) { x = S.reports[i]; if (x === r) break; if (x.kind !== "preflight") out.push(x); }
+    for (i = 0; i < S.reports.length; i++) { x = S.reports[i]; if (x === r) break; if (x.kind !== "preflight" && x.flight === r.flight) out.push(x); }
     return out;
   }
-  /* Earlier reports with the same cause. installed: a modification against it was actually put in place at some
-   * point; ordered: one was ordered and never installed; mod: one that is still there to take another bolt. */
+  /* Earlier crash or wreck reports of the same flight with the same cause. installed: a modification against it was
+   * actually put in place at some point; ordered: one was ordered and never installed; mod: one of this flight's that
+   * is still there to take another bolt; same: the earlier report whose finding was this very one. */
   function repeatOf(r) {
-    var i, x, hit = null, m = null, installed = false, ordered = false;
+    var i, x, hit = null, m = null, installed = false, ordered = false, same = null;
     for (i = 0; i < S.reports.length; i++) {
       x = S.reports[i];
       if (x === r) break;
+      if (x.kind === "preflight" || x.flight !== r.flight) continue;
       if (x.cause === r.cause || x.cause2 === r.cause) {
         hit = x;
+        if (x.cause === r.cause) same = x;
         var xm = x.mod && mod(x.mod);
+        if (xm && xm.flight !== r.flight) xm = null;
         if (xm && valid(xm.installedAt)) installed = true;
         else if (xm) ordered = true;
         if (xm && (xm.status === "installed" || xm.status === "drifted")) m = xm;
       }
     }
-    return hit ? { report: hit, mod: m, installed: installed, ordered: ordered && !installed } : null;
+    return hit ? { report: hit, mod: m, installed: installed, ordered: ordered && !installed, same: same } : null;
   }
-  function orderCard(c, letter, fn) {
+  function orderCard(c, letter, fn, o) {
+    o = o || {};
     var b = h("button", { type: "button", class: "order" },
       h("span", { class: "order-top" }, h("span", null, "ORDER " + letter), h("span", null, c.minutes ? c.minutes + " MIN" : "")),
       h("span", { class: "order-title" }, c.title),
-      h("span", { class: "order-meta" }, kindTag(c.kind), c.needs ? h("span", { class: "needs" }, "Needs: " + c.needs) : null));
+      c.why ? h("span", { class: "order-why" }, c.why) : null,
+      h("span", { class: "order-meta" }, kindTag(c.kind), c.needs ? h("span", { class: "needs" }, "Needs: " + c.needs) : null),
+      h("span", { class: "order-open" }, "Open the order \u203a"));
     b.addEventListener("click", fn);
-    return b;
+    if (!o.swap) return b;
+    var sw = lnk("Does not fit: swap this one", o.swap, "small swap");
+    sw.setAttribute("aria-label", "Order " + letter + " does not fit: swap this one");
+    sw.setAttribute("data-fk", "swap-" + letter);
+    return h("div", { class: "order-wrap" }, o.note ? para(o.note, "hand-note") : null, b, sw);
+  }
+  /* A button with its plain words under the Bureau's. */
+  function handBtn(text, plain, fn, cls, attrs) {
+    return btn(h("span", { class: "btn-in" }, text, h("span", { class: "plain" }, plain)), fn, cls, attrs);
   }
 
   SCREENS.report = function (p, t) {
@@ -1609,14 +1945,20 @@
     var c = causeOf(r.cause), pre = r.kind === "preflight", notmine = r.cause === "notmine" && !pre;
     var typed = !!t.typed && !reducedMotion();
     var m = r.mod ? mod(r.mod) : null;
+    /* a tracked flight reported down: its installed modifications are checked once, before the finding is typed */
+    if (r.kind === "crash" && p.flow && t.typed && !m && !notmine && !preDone[r.id] && !checksFor(r).length && flightMods(r.flight, "installed").length) return bounce("precheck", { r: r.id });
+    /* "It was never mine" releases the flight, and asks for one tap before it does */
+    if (notmine && flight(r.flight) && f.released !== r.id) return releaseAsk(r, p);
     var rows = h("div", { class: "rows" });
+    var again = !pre && !notmine ? repeatOf(r) : null, checked = checksFor(r);
 
     var real = !!flight(r.flight);
     rows.appendChild(row("Subject", subjectNode(f, { toggle: real, fallback: "NOT STATED" })));
-    rows.appendChild(real && (f.covered || !f.words) ? row("Category", categoryNode(f, { toggle: true })) : row("Category", category(f)));
+    rows.appendChild(real && (isCovered(f) || !f.words) ? row("Category", categoryNode(f, { toggle: true })) : row("Category", category(f)));
     if (pre) rows.appendChild(row("Take-off", fmtFull(f.started)));
-    else { var a = find(AIR, r.airborne); rows.appendChild(row("Airborne", a ? a[2] : (r.airborne || "NOT RECORDED").toUpperCase())); }
+    else { var a = find(AIR, r.airborne); rows.appendChild(row("Airborne", a ? a[2] : airLine(r.airborne))); }
     rows.appendChild(row(pre ? "Likeliest cause" : "Probable cause", c[3], { cls: "cause" }));
+    rows.appendChild(P(para(pre ? "What is most likely to get in the way" : "What got in the way", "plain row-plain")));
     if (!notmine) {
       var c2 = r.cause2 ? causeOf(r.cause2) : null;
       var fv = h("span", null, c2 ? c2[3] + " " : null,
@@ -1625,21 +1967,19 @@
     }
     rows.appendChild(row("Pilot error", h("span", { class: "pilot" }, stamp("NOT ACCEPTED", "", "ink", "md")), { cls: "pilot-row" }));
     rows.appendChild(T("p", { class: "pilot-line" }, pre ? "Will not be accepted as a finding by this Bureau." : "Not accepted as a finding by this Bureau."));
+    rows.appendChild(P(para(pre ? "Will it be your fault? No." : "Was it your fault? No.", "plain row-plain")));
     if (!pre) {
       var prior = priorReports(r).slice(-3);
       if (prior.length) rows.appendChild(row("Prior findings", prior.map(function (x) { return causeOf(x.cause)[3] + " (" + x.no + ")"; }).join(", ")));
+      /* the check made before this finding: one line for each modification that was answered for */
+      checked.forEach(function (x) { rows.appendChild(row(modNo(x.m), PRE_WORDS[x.result], { cls: "check" })); });
     }
 
     var sheet = h("div", { class: "sheet" }, rows);
     if (!pre) {
       sheet.appendChild(label("Finding", true));
-      sheet.appendChild(T("p", { class: "finding" }, c[4]));
+      sheet.appendChild(T("p", { class: "finding" }, again && again.same ? "Same finding as report " + again.same.no + ". It is still not pilot error." : c[4]));
       if (notmine) sheet.appendChild(T("p", { class: "finding strong" }, "NO MODIFICATION ORDERED."));
-    }
-    if (f.area === "stop") {
-      /* the care line, and for drinking the sourced warning: on investigations and on pre-flight orders alike */
-      sheet.appendChild(T("p", { class: "aside" }, STOP_LINE));
-      if (f.res === "alcohol" && source("S3")) sheet.appendChild(P(footnote("S3")));
     }
     if (!pre) {
       var rep = notmine ? null : repeatOf(r);
@@ -1651,26 +1991,41 @@
             : "REPEAT CAUSE. No modification was installed against it last time. That is information about the paperwork, not about the pilot."));
       }
     }
+    if (!pre && !notmine) {
+      /* what the check found: a drifted one can be put back with one more bolt, and that is then this report's order */
+      flightMods(r.flight, "drifted").slice(0, 3).forEach(function (x) {
+        var box = h("div", { class: "drift" }, h("p", null, h("b", null, modNo(x) + ": DRIFTED."), " ", hidMod(x) ? bar() : modTitle(x)));
+        if (!m) box.appendChild(btn("Re-install " + modNo(x) + " with one more bolt", function () { go("bolt", { id: x.id, r: r.id, then: p.flow ? thenFor(r) : null }); }, "ruled"));
+        sheet.appendChild(P(box));
+      });
+      checked.forEach(function (x) {
+        if (x.result === UNNOTICED && x.m.status === "installed") sheet.appendChild(P(h("p", { class: "drift quiet" }, h("b", null, modNo(x.m) + ": IN PLACE, NO LONGER NOTICED."), " It stays installed and is marked for replacement. Its order will not be dealt again.")));
+      });
+    }
     if (notmine) {
       sheet.appendChild(P(h("div", { class: "stamp-bay" }, stamp("RELEASED WITH HONOUR", fmtShort(r.date), "ink", "lg"))));
     } else if (!m) {
       sheet.appendChild(label(pre ? "Order" : "Recommendation", true));
+      sheet.appendChild(P(para("Pick one. Do it once.", "plain")));
       sheet.appendChild(T("p", { class: "finding" }, pre
         ? "The Bureau accepts January energy in one form only: installed modifications. It orders one, before take-off. Choose one."
         : "The Bureau may not recommend effort. It orders one modification to the airframe. Choose one."));
     }
+    /* the care line, in body ink, once: under the recommendation, or under the finding when nothing is left to choose */
+    var care = careLine(f);
+    if (care) sheet.appendChild(P(care));
 
     /* everything below appears when the typing is done */
     var after = h("div", { class: "after" });
     var flowThen = p.flow ? thenFor(r) : null;
     if (notmine) {
-      if (p.flow) after.appendChild(btn("Continue", function () { if (r.kind === "crash") go("closed", { r: r.id, f: f.id, d: "released" }); else go("takeoff", { r: r.id }); }, "pri"));
+      if (p.flow) after.appendChild(btn("Continue", function () { cont(thenFor(r)); }, "pri"));
       else after.appendChild(btn("Back to the log", function () { go(home()); }, "pri"));
     } else if (m) {
       after.appendChild(label(r.bolt ? "One more bolt ordered" : "Modification ordered"));
       var mb = h("button", { type: "button", class: "modrow" },
         h("span", { class: "modrow-top" }, h("span", null, modNo(m)), kindTag(modKind(m))),
-        h("span", { class: "modrow-title" }, modTitle(m)),
+        h("span", { class: "modrow-title" }, hidMod(m) ? bar() : modTitle(m)),
         h("span", { class: "modrow-foot" }, modStamp(m, "sm"), h("span", { class: "open" }, "Open the order")));
       mb.addEventListener("click", function () { go("mod", { id: m.id, then: flowThen }); });
       after.appendChild(mb);
@@ -1678,28 +2033,70 @@
     } else {
       var hand = currentHand(r);
       var af = S.airframe;
-      var flip = function (key) { return function () { af[key] = !af[key]; r.out = false; dealHand(r, false); save(); rerender(); }; };
-      after.appendChild(h("div", { class: "airframe", role: "group", "aria-label": "Fit the orders to this airframe" },
-        h("p", { class: "airframe-label" }, "Fit the orders to this airframe"),
-        h("div", { class: "airframe-row" },
-          toggle("Shared home", af.shared, flip("shared"), "af-shared"),
-          toggle("No regular weeks", af.irregular, flip("irregular"), "af-irregular"),
-          toggle("Nobody to ask", af.solo, flip("solo"), "af-solo"))));
-      var handBox = h("div", { class: "hand" });
-      hand.forEach(function (card, i) {
-        handBox.appendChild(orderCard(card, "ABC".charAt(i), function () { go("card", { r: r.id, c: card.id, flow: p.flow }); }));
+      var hands = handsOf(r), at = handAt(r, hands), last = hands.length - 1;
+      var told = function (text, i) { transient = { note: text, at: i }; say(text); rerender(); };
+      var flip = function (key) {
+        return function () {
+          var was = (r.hand || []).slice(), now, n;
+          af[key] = !af[key]; r.out = false; dealHand(r, false); save();
+          now = r.hand || [];
+          n = Math.max(now.filter(function (id) { return !has(was, id); }).length, was.filter(function (id) { return !has(now, id); }).length);
+          told(!now.length ? "" : n ? plural(n, "order", "orders") + " replaced." : now.length === 3 ? "These three already fit." : "These already fit.");
+        };
+      };
+      var own = function () { go("own", { r: r.id, flow: p.flow }); };
+      /* another hand was put on show: it is drawn above the button that asked for it, so the page moves up to it */
+      var turned = function () {
+        save(); rerender();
+        var top = app.querySelector(".s-report .airframe");
+        if (top) window.scrollTo(0, Math.max(0, top.getBoundingClientRect().top + window.scrollY - 10));
+      };
+      var rp = repeatOf(r), drifted = Array.isArray(r.drifted) ? r.drifted : [];
+      /* modifications found drifted before this report: putting one back is the first order offered */
+      drifted.forEach(function (id) {
+        var dm = mod(id);
+        if (!dm || dm.status === "retired" || dm.status === "ordered") return;
+        after.appendChild(btn("Re-install " + modNo(dm) + " with one more bolt", function () { go("bolt", { id: dm.id, r: r.id, then: flowThen }); }, "ruled"));
       });
-      after.appendChild(handBox);
-      var rp = repeatOf(r);
-      if (rp && rp.mod) after.appendChild(btn("Add one more bolt to " + modNo(rp.mod), function () { go("bolt", { id: rp.mod.id, r: r.id, then: flowThen }); }, "ruled"));
-      if (r.out || !hand.length) {
-        after.appendChild(para("The Bureau has no further standard orders for this cause.", "note-line"));
-        after.appendChild(btn("Write my own", function () { go("own", { r: r.id, flow: p.flow }); }));
-        if ((r.seen || []).length > 3) after.appendChild(lnk("Deal from the first three again", function () { r.seen = []; r.deals = 0; r.out = false; dealHand(r, false); save(); rerender(); }, "wide"));
+      if (real && isCovered(f)) {
+        /* a covered flight: the orders would name it, so they wait behind one tap */
+        after.appendChild(h("div", { class: "hand-covered" },
+          h("p", null, bar(), " The orders are covered, like the subject."),
+          handBtn("Show the orders", "Uncovers this flight until the page is closed", function () { toggleCover(f); }, null, { "data-fk": "cov-hand" })));
       } else {
-        after.appendChild(h("div", { class: "pair" },
-          btn("Deal three others", function () { dealHand(r, true); save(); rerender(); }, null, { "data-fk": "deal" }),
-          btn("Write my own", function () { go("own", { r: r.id, flow: p.flow }); })));
+        after.appendChild(h("div", { class: "airframe", role: "group", "aria-label": "Fit the orders to this airframe" },
+          h("p", { class: "airframe-label" }, "Fit the orders to this airframe", h("span", { class: "plain" }, "Tick what is true for you")),
+          h("div", { class: "airframe-row" },
+            toggle("Shared home", af.shared, flip("shared"), "af-shared"),
+            toggle("No regular weeks", af.irregular, flip("irregular"), "af-irregular"),
+            toggle("Nobody to ask", af.solo, flip("solo"), "af-solo"))));
+        if (t.note && t.at == null) after.appendChild(para(t.note, "hand-note"));
+        var handBox = h("div", { class: "hand" });
+        hand.forEach(function (card, i) {
+          handBox.appendChild(orderCard(card, "ABC".charAt(i), function () { go("card", { r: r.id, c: card.id, flow: p.flow }); }, {
+            swap: function () {
+              if (swapOne(r, card.id)) { save(); told("Order " + "ABC".charAt(i) + " replaced.", i); }
+              else told("The Bureau has no further standard orders for this. Order " + "ABC".charAt(i) + " stays.", i);
+            },
+            note: t.note && t.at === i ? t.note : ""
+          }));
+        });
+        after.appendChild(handBox);
+        if (rp && rp.mod && !has(drifted, rp.mod.id)) after.appendChild(btn("Add one more bolt to " + modNo(rp.mod), function () { go("bolt", { id: rp.mod.id, r: r.id, then: flowThen }); }, "ruled"));
+        if (at >= last && (r.out || !hand.length)) {
+          after.appendChild(para("The Bureau has no further standard orders for this.", "note-line"));
+          after.appendChild(stack(
+            last > 0 ? btn("See the earlier ones again", function () { showHand(r, 0); turned(); }, null, { "data-fk": "deal" }) : null,
+            btn("Write my own", own)));
+        } else {
+          var more = handBtn("Deal three others", "Show three different ones", function () {
+            if (at < last) showHand(r, at + 1); else dealHand(r, true);
+            turned();
+          }, null, { "data-fk": "deal" });
+          var prev = at > 0 ? handBtn("The previous three", "Go back one", function () { showHand(r, at - 1); turned(); }, null, { "data-fk": "prev" }) : null;
+          after.appendChild(prev ? h("div", { class: "pair" }, more, prev) : more);
+          after.appendChild(btn("Write my own", own, "quiet"));
+        }
       }
       if (p.flow) {
         after.appendChild(lnk("Not now. The report stays on file.", function () { cont(flowThen); }, "wide"));
@@ -1736,32 +2133,55 @@
         h("a", { class: "btn", href: "sms:?&body=" + encodeURIComponent(text) }, "Open messages")),
       status);
   }
-  function crashSlip() {
-    return h("div", { class: "slip" },
-      h("p", { class: "slip-head" }, "IF THIS GOES DOWN"),
-      h("ol", { class: "slip-lines" },
-        h("li", null, CRASH_LINES[0]), h("li", null, CRASH_LINES[1]),
-        h("li", null, h("span", null, "Report it: ", h("span", { class: "addr" }, pageAddress())))));
-  }
   function sheetBody(o) {
-    /* o: { title, kind, minutes, needs, steps, message, bolt, crash } */
-    var out = [];
-    out.push(h("h2", { class: "mod-title", "data-focus": true }, o.title));
+    /* o: { title, kind, minutes, needs, steps, message, bolt } and, when the caller has them, { card, flight, find } */
+    var out = [], s = sheetOf(o);
+    if (isCovered(s.flight)) {
+      out.push(h("h2", { class: "mod-title", "data-focus": true }, bar(), mini("show", "Show what is covered", function () { toggleCover(s.flight); }, "cov-sheet")));
+      out.push(para("Covered, like the subject. [show] uncovers this flight until the page is closed.", "plain"));
+    } else out.push(h("h2", { class: "mod-title", "data-focus": true }, o.title));
     out.push(h("p", { class: "mod-kind" }, kindTag(o.kind), o.minutes ? h("span", { class: "mins" }, o.minutes + " MIN") : null));
     out.push(para(kindOf(o.kind)[1], "gloss"));
     return out;
   }
   function sheetSteps(o) {
-    var out = [];
-    if (o.crash) out.push(label("The slip"), crashSlip());
+    var out = [], s = sheetOf(o), find = o.find || (s.card && s.card.find) || "";
+    if (isCovered(s.flight)) {
+      /* the procedure, what it needs and its bolt would all name the flight */
+      if ((o.steps && o.steps.length) || o.needs || o.message || o.bolt) out.push(label("Procedure"), h("p", { class: "needs-line" }, bar(), " Covered with the rest."));
+      return out;
+    }
     if (o.steps && o.steps.length) {
       out.push(label("Procedure"));
       out.push(h("ol", { class: "steps" }, o.steps.map(function (s) { return h("li", null, h("span", null, s)); })));
+      if (find) out.push(h("p", { class: "find-line" }, "Menus differ between phones and apps. If this one is not where the steps say, use the search box in the settings and type: ", h("b", null, find)));
     }
     if (o.needs) out.push(h("p", { class: "needs-line" }, h("span", { class: "tagk" }, "Needs"), " " + o.needs));
     if (o.message) out.push(messageBox(o.message));
     if (o.bolt) out.push(h("p", { class: "bolt-line" }, h("span", { class: "tagk" }, "To stop it drifting"), " " + o.bolt));
     return out;
+  }
+  /* What a sheet is about when its caller did not say: the modification or the card on show. */
+  function sheetOf(o) {
+    var vp = view.p || {}, m = view.name === "mod" ? mod(vp.id) : null, r = view.name === "card" ? report(vp.r) : null;
+    var c = o.card || (m ? modCard(m) : null) || (view.name === "card" ? cardById(vp.c) : null);
+    var f = o.flight || (m && m.flight ? flight(m.flight) : null) || (r ? flight(r.flight) : null);
+    return { card: c || null, flight: f || null };
+  }
+  /* The care line for the stop area, in body ink; for drinking, the sourced warning and a way straight to its source.
+   * Returns null for any other flight. On a covered flight the warning is worded without naming what was covered. */
+  function careLine(f) {
+    if (!f || f.area !== "stop") return null;
+    var box = h("div", { class: "care" }, h("p", null, STOP_LINE)), s = f.res === "alcohol" ? source("S3") : null, host = "";
+    if (s) {
+      var ref = h("button", { type: "button", class: "fn-ref", "aria-label": "Source 3" }, "[3]");
+      ref.addEventListener("click", function () { go("sources", { at: "S3" }); });
+      try { host = new URL(s.url).hostname.replace(/^www\./, ""); } catch (e) { host = ""; }
+      box.appendChild(h("p", { class: "care-src" },
+        (isCovered(f) ? "The NHS states that stopping suddenly can be very dangerous for a person who is dependent. Where withdrawal symptoms appear, it advises getting medical help before trying to stop." : s.line) + " ", ref,
+        host ? h("a", { class: "care-link", href: s.url, target: "_blank", rel: "noopener noreferrer" }, "Open the source (" + host + ")") : null));
+    }
+    return box;
   }
 
   /* A card that has been dealt and not yet ordered. */
@@ -1770,17 +2190,21 @@
     if (!r || !c) return bounce(home());
     if (r.mod && mod(r.mod)) return bounce("mod", { id: r.mod, then: p.flow ? thenFor(r) : null });
     var then = p.flow ? thenFor(r) : null;
-    var o = { title: c.title, kind: c.kind, minutes: c.minutes, needs: c.needs, steps: c.steps || [], message: c.message, bolt: c.bolt };
+    var o = { title: c.title, kind: c.kind, minutes: c.minutes, needs: c.needs, steps: c.steps || [], message: c.message, bolt: c.bolt, find: c.find, card: c, flight: flight(r.flight) };
+    /* the same plain words as on the order once it is on file */
+    var hc = holdControl({ label: "Hold to stamp: INSTALLED", onDone: function () { var m = makeMod(r, c.id, null); installMod(m); go("mod", { id: m.id, then: then, flow: !!p.flow }, { fresh: true }); } });
+    hc.insertBefore(para("Press and hold when it is really done", "plain"), hc.lastChild);
     return screen("card", FORM.mod, [
       nav("Back to the three", function () { go("report", { r: r.id, flow: p.flow }); }, "NOT YET ORDERED"),
       sheetBody(o),
       h("div", { class: "rows" }, row("Ordered in answer to", causeOf(r.cause)[3]), row("Report", "NO. " + r.no)),
       sheetSteps(o),
+      careLine(o.flight),
       h("div", { class: "act" },
         para("Do it now. Stamp it when it is physically done.", "do"),
-        holdControl({ label: "Hold to stamp: INSTALLED", onDone: function () { var m = makeMod(r, c.id, null); installMod(m); go("mod", { id: m.id, then: then, flow: !!p.flow }, { fresh: true }); } }),
+        hc,
         stack(
-          btn("Leave it as ORDERED", function () { makeMod(r, c.id, null); save(); if (p.flow) cont(then); else go(home()); }),
+          choice("Leave it as ORDERED", "I will do it later", function () { makeMod(r, c.id, null); save(); if (p.flow) cont(then); else go(home()); }),
           btn("Back to the three", function () { go("report", { r: r.id, flow: p.flow }); }, "quiet")))
     ], { row2: ["Modification order", "Report " + r.no] });
   };
@@ -1791,15 +2215,18 @@
     var c = modCard(m), r = m.report ? report(m.report) : null, k = modKind(m), kids = [];
     var o = {
       title: modTitle(m), kind: k, minutes: c ? c.minutes : 0, needs: c ? c.needs : "", steps: modSteps(m),
-      message: c ? c.message : "", bolt: m.custom && !m.crash ? "" : modBolt(m), crash: m.crash
+      message: c ? c.message : "", bolt: m.custom ? "" : modBolt(m)
     };
-    var inFlow = !!p.then;
+    var inFlow = !!p.then, placed = placardAt(m);
+    function toPlacard() { go("placard", { m: m.id, then: { n: "mod", p: { id: m.id, then: p.then || null } } }); }
     if (!inFlow) kids.push(nav("Airframe log", function () { go(home()); }));
+    kids.push(para("A modification is a change you made.", "plain mod-plain"));
     kids.push(sheetBody(o));
     kids.push(h("div", { class: "stamp-bay", "aria-live": t.fresh ? "polite" : null }, modStamp(m, "lg", !!t.fresh && !reducedMotion())));
     if (t.fresh && m.status === "installed") {
-      kids.push(para("It keeps working whether or not this page is opened again.", "keeps"));
+      kids.push(para(m.custom ? "Recorded." : "It needs nothing from this page.", "keeps"));
       kids.push(btn(inFlow ? "Continue" : "Back to the log", function () { cont(p.then); }, "pri"));
+      if (!inFlow && !placed) kids.push(lnk("Put a placard on it (optional, thirty seconds)", toPlacard, "wide"));
     }
     var rows = h("div", { class: "rows" });
     if (r) rows.appendChild(row("Report", h("span", null, "NO. " + r.no + " ", mini("open", "Open report " + r.no, function () { go("report", { r: r.id }); }, "rep"))));
@@ -1810,24 +2237,31 @@
     if (m.bolts) rows.appendChild(row("Bolts added", String(m.bolts)));
     if (m.status === "drifted") rows.appendChild(row("Drifted", fmtFull(m.driftedAt)));
     if (m.status === "retired") rows.appendChild(row("Retired", fmtFull(m.retiredAt)));
+    if (placed) rows.appendChild(row("Placarded", fmtFull(placed)));
+    if (m.status === "installed" && unnoticed(m)) rows.appendChild(row("Last check", "IN PLACE, NO LONGER NOTICED"));
     kids.push(rows);
     if (!c && !m.custom) kids.push(para("The standard sheet for this order is not in this copy of the deck. The modification itself is unaffected.", "hint"));
     kids.push(sheetSteps(o));
+    kids.push(careLine(m.flight ? flight(m.flight) : null));
 
     var act = h("div", { class: "act" });
     if (m.status === "ordered") {
       act.appendChild(para("ORDERED " + fmtShort(m.orderedAt) + ". Orders do not expire.", "hint"));
       act.appendChild(para("Stamp it when it is physically done.", "do"));
-      act.appendChild(holdControl({ label: "Hold to stamp: INSTALLED", onDone: function () { installMod(m); go("mod", { id: m.id, then: p.then }, { fresh: true }); } }));
+      var hc = holdControl({ label: "Hold to stamp: INSTALLED", onDone: function () { installMod(m); go("mod", { id: m.id, then: p.then }, { fresh: true }); } });
+      hc.insertBefore(para("Press and hold when it is really done", "plain"), hc.lastChild);
+      act.appendChild(hc);
       var s = stack();
-      if (inFlow) s.appendChild(btn("Leave it as ORDERED", function () { cont(p.then); }));
+      if (inFlow) s.appendChild(choice("Leave it as ORDERED", "I will do it later", function () { cont(p.then); }));
       s.appendChild(twoTap("Withdraw the order", "Tap again to withdraw it", function () { withdraw(m); if (inFlow && r) go("report", { r: r.id, flow: true }); else go(home()); }, "btn quiet"));
       act.appendChild(s);
     } else if (m.status === "installed" && !t.fresh) {
       act.appendChild(label("If it is no longer so"));
       act.appendChild(stack(
         btn(k === "runs" ? "It was undone" : "It drifted", function () { driftMod(m); rerender(); window.scrollTo(0, 0); }),
+        unnoticed(m) ? null : btn("In place, no longer noticed", function () { unnoticeMod(m); rerender(); window.scrollTo(0, 0); }),
         btn("Retire it", function () { retireMod(m); rerender(); window.scrollTo(0, 0); }, "quiet")));
+      if (!placed) act.appendChild(lnk("Put a placard on it (optional, thirty seconds)", toPlacard, "wide"));
     } else if (m.status === "drifted") {
       act.appendChild(para("Modifications drift. That is a finding, not a fault.", "do"));
       act.appendChild(stack(
@@ -1850,9 +2284,9 @@
     return screen("bolt", FORM.mod, [
       nav(r ? "Back to the report" : "Back", function () { if (r) go("report", { r: r.id, flow: !!p.then }); else go("mod", { id: m.id, then: p.then }); }),
       h("h2", { class: "q" }, r ? "One more bolt" : "Re-installation"),
-      h("p", { class: "about" }, h("span", { class: "about-k" }, modNo(m)), " " + modTitle(m)),
+      h("p", { class: "about" }, h("span", { class: "about-k" }, modNo(m)), " ", modTitleShown(m)),
       para(r ? "Check it is as it was installed. Then add one more bolt:" : "Put it back as it was. Then add one more bolt:", "do"),
-      h("p", { class: "bolt-box" }, modBolt(m)),
+      boltBox(m),
       again ? para("A bolt was added before, on " + fmtLow(m.reinstalledAt) + ". If it is still there, tape will serve as the next one.", "hint") : null,
       h("div", { class: "act" },
         holdControl({
@@ -1870,13 +2304,25 @@
    * ------------------------------------------------------------------ */
 
   function isPromise(s) {
-    var t = String(s).toLowerCase().replace(/[\u2018\u2019\u02bc]/g, "'").trim();
-    return /^(i will\b|i'll\b|try to\b|remember to\b)/.test(t) || /(every day|more often|less often|be better)/.test(t);
+    var t = String(s).toLowerCase().replace(/[\u2018\u2019\u02bc]/g, "'").replace(/\s+/g, " ").trim();
+    if (tooThin(t)) return true;
+    return /^(i will|i'll|i promise|try|remember|stop being|be more|be less|be better)\b/.test(t) ||
+      /(every day|every evening|every morning|every week|times a week|per week|minutes a day|more often|less often|discipline|motivat|harder|lazy)/.test(t);
+  }
+  /* Too little to be a thing and a place: under eight characters, or no letter in it. */
+  function tooThin(s) {
+    var t = String(s).replace(/\s+/g, " ").trim();
+    return t.length < 8 || !(t.toLowerCase() !== t.toUpperCase() || /[^\u0000-\u007f]/.test(t));
+  }
+  /* The stop area: nothing about pouring away, amounts or stopping at once is ever ordered. */
+  function cannotOrder(s) {
+    return /(pour|drain|sink|cold turkey|never again|units|glasses a|per day|per week)/.test(String(s).toLowerCase().replace(/\s+/g, " "));
   }
 
   SCREENS.own = function (p) {
     var r = p.r ? report(p.r) : null;
     if (p.r && (!r || r.mod)) return bounce(r ? "report" : home(), r ? { r: r.id } : {});
+    var f = r ? flight(r.flight) : null, stop = !!f && f.area === "stop";
     var input = h("input", { type: "text", id: "own-title", class: "line", maxlength: "80", autocomplete: "off", spellcheck: "false", dir: "auto", "aria-describedby": "own-msg own-count" });
     var count = h("span", { id: "own-count", class: "count" }, "0 of 80 characters");
     var msg = h("div", { id: "own-msg", class: "own-msg", role: "status", "aria-live": "polite" });
@@ -1902,12 +2348,13 @@
       while (msg.firstChild) msg.removeChild(msg.firstChild);
       if (!text) return;
       msg.appendChild(para(text, "note-line"));
-      if (withOverride) msg.appendChild(lnk("It is a thing and a place", function () { overridden = true; tell(""); submit(); }, "small"));
+      if (withOverride) msg.appendChild(lnk("It is a thing and a place", function () { overridden = true; tell("Accepted as a thing and a place. The kind and the three conditions still apply: then Order it."); }, "small"));
     }
     function submit() {
       var title = clip(input.value, 80);
       if (!title) { tell("The order needs a name: a thing and a place."); input.focus(); return; }
-      if (isPromise(title) && !overridden) { tell("That is a promise. The Bureau cannot install promises. Name a thing and a place.", true); return; }
+      if (stop && cannotOrder(title)) { tell("The Bureau cannot order that. It moves things; it does not set amounts or dates."); return; }
+      if (isPromise(title) && !overridden) { tell(tooThin(title) ? "That does not name a thing and a place yet. The Bureau needs both." : "That is a promise. The Bureau cannot install promises. Name a thing and a place.", true); return; }
       if (!kind) { tell("One of the three kinds is needed. The nearest will do."); return; }
       if (!boxes.every(function (b) { return b.input.checked; })) { tell("All three boxes are conditions of the order. If one cannot be ticked, the order is too large."); return; }
       var m = makeMod(r, null, { title: title, steps: [], kind: kind }, null);
@@ -1918,7 +2365,8 @@
     input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); submit(); } });
     return screen("own", FORM.own, [
       nav(r ? "Back to the three" : "Airframe log", function () { if (r) go("report", { r: r.id, flow: p.flow }); else go(home()); }),
-      h("h2", { class: "q" }, "Write my own"),
+      h("h2", { class: "q" }, "Write my own", h("span", { class: "plain" }, "One thing, moved to one place, once")),
+      careLine(f),
       h("div", { class: "field" },
         h("label", { "for": "own-title", class: "field-label" }, "Name a thing and a place"),
         input,
@@ -1936,32 +2384,9 @@
    * 4. Take-off, 5. Pre-flight
    * ------------------------------------------------------------------ */
 
+  /* The take-off question is now one line of the ending screen. Entries left in history by an earlier visit land there. */
   SCREENS.takeoff = function (p) {
-    var r = report(p.r), f = r ? flight(r.flight) : null, m = r && r.mod ? mod(r.mod) : null;
-    if (!r) return bounce(home());
-    if (p.none) {
-      return screen("takeoff", FORM.takeoff, [
-        h("h2", { class: "q" }, "Noted."),
-        para(inPlace().length ? "The modification stays installed." : orders().length ? "The order stays on file. Orders do not expire." : "Nothing is taking off. The report stays on file.", "do"),
-        btn("Continue", finish, "pri")
-      ]);
-    }
-    var first = r.cause === "notmine" ? "The flight is released."
-      : m && m.status === "installed" ? "The investigation is closed."
-        : m ? "The investigation is closed. The order is on file." : "The report is on file.";
-    return screen("takeoff", FORM.takeoff, [
-      h("h2", { class: "q" }, "Take-off"),
-      para(first + " One question remains: is anything taking off this year?", "do"),
-      stack(
-        f && !f.released ? btn("The same one, again", function () {
-          var now = Date.now();
-          f.status = "airborne"; f.started = now; f.downAt = null; f.resumedAt = null; f.grounded = null; f.never = false;
-          save();
-          go("preflight", { f: f.id, flow: true });
-        }) : null,
-        btn("A different one", function () { go("q-area", { d: newDraft("takeoff") }); }),
-        btn("Nothing is taking off", function () { go("takeoff", { r: r.id, none: true }); }))
-    ]);
+    return report(p.r) ? bounce("ending", { r: p.r }) : bounce(home());
   };
 
   SCREENS.preflight = function (p) {
@@ -1988,56 +2413,146 @@
     if (!p.k) { p.k = newKey(); remember(); }
     return screen("preflight", FORM.pre, [
       p.flow ? null : nav("Airframe log", function () { go(home()); }),
-      h("h2", { class: "q" + (p.flow ? " lead" : "") }, "Pre-flight"),
+      h("h2", { class: "q" + (p.flow ? " lead" : "") }, "What is most likely to bring it down?"),
+      para("What will probably get in the way? One tap.", "plain under-q"),
       h("p", { class: "about" }, h("span", { class: "about-k" }, flightNo(f)), " ", flightName(f)),
-      para("The Bureau accepts January energy in one form only: installed modifications. What is most likely to bring this one down?", "do"),
+      para("The Bureau accepts January energy in one form only: installed modifications. It orders one against the likeliest cause.", "do"),
       grid,
+      careLine(f),
       p.flow ? lnk("No order now. Cleared for take-off.", function () { afterCleared(f); }, "wide") : lnk("A different flight is taking off", function () { go("q-area", { d: newDraft("takeoff") }); }, "wide")
-    ]);
-  };
-
-  SCREENS["preflight-after"] = function (p) {
-    var r = report(p.r), f = r ? flight(r.flight) : null, m = r && r.mod ? mod(r.mod) : null;
-    if (!r || !f) return bounce(home());
-    return screen("preflight-after", FORM.pre, [
-      h("h2", { class: "q" }, "Pre-flight order " + r.no),
-      para(m && m.status === "installed" ? modNo(m) + " is installed against " + causeOf(r.cause)[3].toLowerCase() + "."
-        : m ? modNo(m) + " is on file as ORDERED. Orders do not expire." : "No modification was ordered. The report stays on file.", "do"),
-      stack(
-        btn("Install one more, against a different cause", function () { go("preflight", { f: f.id, flow: true }); }),
-        btn("Cleared for take-off", function () { afterCleared(f); }, "pri"))
     ], { row2: ["Pre-flight", flightNo(f)] });
   };
 
+  /* A pre-flight order ends on the ending screen too. Entries left in history by an earlier visit land there. */
+  SCREENS["preflight-after"] = function (p) {
+    return report(p.r) ? bounce("ending", { r: p.r }) : bounce(home());
+  };
+
+  /* A button with its plain words under it. */
+  function choice(text, plain, fn, cls) {
+    return btn([h("span", { class: "choice-lab" }, text), h("span", { class: "plain" }, plain)], fn, "two-line" + (cls ? " " + cls : ""));
+  }
+  /* The same, asking for a second tap before it acts. */
+  function choiceTwice(text, plain, again, fn, cls) {
+    var armed = false, lab = h("span", { class: "choice-lab" }, text);
+    var b = btn([lab, h("span", { class: "plain" }, plain)], function () {
+      if (!armed) { armed = true; lab.textContent = again; say(again); } else fn();
+    }, "two-line" + (cls ? " " + cls : ""));
+    b.addEventListener("blur", function () { if (armed) { armed = false; lab.textContent = text; } });
+    return b;
+  }
+  /* The calendar file, made from an ending. The same file as on the Keep-your-file screen. */
+  function addCalendar(status) {
+    var b = BF(), text = "", blob;
+    try { if (b && typeof b.ics === "function") text = b.ics(S, window.location.origin + window.location.pathname); } catch (e) { text = ""; }
+    if (typeof text !== "string" || !text) { status.textContent = "The calendar file is not available on this copy of the page."; return; }
+    try { blob = new Blob([text], { type: "text/calendar;charset=utf-8" }); } catch (e2) { status.textContent = "The calendar file could not be made on this phone."; return; }
+    saveBlob(blob, "bureau-inspections.ics").then(function (how) {
+      if (how === "cancelled") { status.textContent = ""; return; }
+      if (how) { noteBackup("calendar"); if (S && !S.calendarAdded) { S.calendarAdded = true; soft(); } status.textContent = "Done. Open the file to add the dates. " + calendarLine(); }
+      else status.textContent = "The calendar file could not be saved on this phone.";
+    });
+  }
+  /* The optional lines under an ending. Nothing in them is owed; each is one tap. back: where the placard returns to;
+   * more: also offer another pre-flight order (the first ending only, never the closing screen of a crash). */
+  function optional(f, m, back, more) {
+    var out = [label("Before this page is shut (optional)")], b = BF();
+    var pm = m && m.status === "installed" ? m : (f ? flightMods(f.id, "installed").pop() : null) || null;
+    var calStatus = h("p", { class: "status", role: "status" }, "");
+    if (pm) {
+      out.push(placardAt(pm) ? para("PLACARDED " + fmtShort(placardAt(pm)) + ": " + modNo(pm) + ".", "placarded")
+        : btn("Put a placard on it", function () { go("placard", { m: pm.id, then: back }); }));
+    }
+    if (inPlace().length && b && typeof b.ics === "function") out.push(btn("Add inspection dates to the calendar", function () { addCalendar(calStatus); }), calStatus);
+    out.push(btn("Keep the file", function () { go("keep"); }));
+    out.push(btn("Back to the log", function () { go(home()); }, "quiet"));
+    if (more && f && f.status === "airborne") out.push(lnk("Install another modification (against a different cause)", function () { go("preflight", { f: f.id }); }, "wide small"));
+    return h("div", { class: "optional" }, out);
+  }
+
   /* ------------------------------------------------------------------ *
-   * I. The crash card
+   * The ending: one screen after the first investigation or a pre-flight order
    * ------------------------------------------------------------------ */
 
-  SCREENS.crashcard = function (p) {
-    var placed = crashCardMod();
-    if (placed) return bounce("mod", { id: placed.id, then: p.then });
-    if (!hasFile()) return bounce("cover");
-    if (!S.crashCardOffered) { S.crashCardOffered = true; soft(); }
-    var f = p.f ? flight(p.f) : null;
-    function next() { if (p.then) cont(p.then); else go(home()); }
-    return screen("crashcard", FORM.crashcard, [
-      p.then ? null : nav("Airframe log", function () { go(home()); }),
-      h("h2", { class: "q" }, "Standard equipment: the crash card"),
-      para("Copy these lines by hand onto any slip of paper. Leave it where this flight is most likely to go down: the sofa arm, the fridge door, the wallet, the bedside.", "do"),
-      crashSlip(),
-      para("The Bureau sends no reminders. This slip is the only thing that will be there.", "hint"),
-      h("div", { class: "act" },
-        holdControl({
-          label: "Hold to stamp: IT IS PLACED", onDone: function () {
-            var m = makeMod(null, null, { title: CRASH_TITLE, steps: [], kind: "starts" }, f ? f.id : null);
-            m.crash = true;
-            installMod(m);
-            go("mod", { id: m.id, then: p.then || null }, { fresh: true });
-          }
-        }),
-        btn("Not now", next, "quiet"))
-    ]);
+  SCREENS.ending = function (p) {
+    var r = p.r ? report(p.r) : null, f = flight(p.f || (r && r.flight));
+    if (!hasFile() || !f) return bounce(home());
+    var m = r && r.mod ? mod(r.mod) : null, pre = !r || r.kind === "preflight";
+    var released = !!(r && f.released === r.id);
+    var onFile = released ? "The flight is released with honour. No modification was ordered."
+      : m && m.status === "installed" ? modNo(m) + " is on the airframe."
+        : m && m.status === "ordered" ? modNo(m) + " is on file as ORDERED, not yet installed. Orders do not expire."
+          : m ? modNo(m) + " is on file as " + m.status.toUpperCase() + "."
+            : r ? "Report " + r.no + " is on file. No modification was ordered." : flightNo(f) + " is on file. No modification was ordered.";
+    /* the one question: only for an investigation of a flight that is still on the ground */
+    var asked = !pre && !released, answered = asked && !!r.disposition && !p.ask, block = null;
+    if (asked && !r.disposition && f.status !== "down") asked = false;
+    function answer(d) {
+      var now = Date.now();
+      if (r.disposition === "asis" && d !== "asis") f.started = null;
+      r.disposition = d;
+      if (d === "asis") { f.status = "airborne"; f.started = now; f.downAt = null; f.resumedAt = null; f.grounded = null; f.landedAt = null; f.never = false; }
+      else if (d === "landed") { f.status = "landed"; f.landedAt = now; f.grounded = null; }
+      else { f.status = "down"; f.grounded = now; f.landedAt = null; }
+      p.ask = false;
+      save(); remember(); rerender();
+    }
+    if (asked && answered) {
+      block = h("section", { class: "end-q", "aria-label": "Recorded" },
+        h("p", { class: "note-line", role: "status" }, r.disposition === "asis" ? "Recorded: back in the air from " + fmtShort(f.started) + "."
+          : r.disposition === "landed" ? "Recorded: landed with honour, " + fmtShort(f.landedAt) + "."
+            : "Recorded: not decided. It stays on the ground, and nothing is waiting for an answer."),
+        lnk("Change this answer", function () { p.ask = true; remember(); rerender(); }, "small"));
+    } else if (asked) {
+      block = h("section", { class: "end-q", "aria-label": "One question" },
+        h("h3", { class: "ask" }, "Is this one going back in the air this year?"),
+        para("Are you going to try it again?", "plain"),
+        h("div", { class: "trio" },
+          btn("Yes", function () { answer("asis"); }, null, { "data-fk": "end-yes" }),
+          btn("Not this one", function () { answer("landed"); }, null, { "data-fk": "end-no" }),
+          btn("Not decided", function () { answer("ground"); }, null, { "data-fk": "end-open" })),
+        para("One tap. No further questions.", "hint"));
+    } else if (f.status === "airborne") {
+      block = para(flightNo(f) + " took off " + fmtLow(valid(f.resumedAt) ? f.resumedAt : f.started) + ".", "note-line");
+    }
+    return screen("ending", FORM.takeoff, [
+      h("h2", { class: "q end-title" }, "File closed for today"),
+      para("That is all. You can close this page.", "plain under-q"),
+      para(onFile + " Nothing else is owed.", "do owed"),
+      m && m.status === "installed" ? para(modNo(m) + " is the modification: the change you made.", "plain") : null,
+      block,
+      optional(f, m, { n: "ending", p: { r: r ? r.id : null, f: f.id } }, true)
+    ], { row2: [r ? (pre ? "Pre-flight order no. " : "Investigation no. ") + r.no : flightNo(f), fmtFull(Date.now())] });
   };
+
+  /* ------------------------------------------------------------------ *
+   * I. The placard (it replaced the crash card)
+   * ------------------------------------------------------------------ */
+
+  SCREENS.placard = function (p) {
+    if (!hasFile()) return bounce("cover");
+    var m = (p.m && mod(p.m)) || inPlace().pop() || null, on = placardAt(m);
+    function next() { if (p.then) cont(p.then); else if (m) go("mod", { id: m.id }); else go(home()); }
+    return screen("placard", FORM.crashcard, [
+      p.then ? null : nav("Airframe log", function () { go(home()); }),
+      h("h2", { class: "q lead" }, "Placard"),
+      para("Optional, thirty seconds", "plain under-q"),
+      para("Aircraft parts carry their paperwork on them.", "do"),
+      para("On a strip of tape or paper, by hand:"),
+      h("p", { class: "placard-words" }, "The Sofa Did It"),
+      para("Stick it on the modification, or where this one usually goes down."),
+      para("To find this page again: type \u201csofa\u201d into the browser's address bar. Browsers remember pages by name.", "find-again"),
+      on ? h("p", { class: "about for-mod" }, h("span", { class: "about-k" }, modNo(m)), " PLACARDED " + fmtShort(on) + ".") : null,
+      on || !m ? btn("Back", next, "pri")
+        : h("div", { class: "pair" },
+          btn("It is on", function () { placardMod(m); next(); }, "pri"),
+          btn("Not now", next)),
+      para("The Bureau sends no reminders. The placard and the calendar dates are the only things that will be there.", "hint")
+    ], { row2: ["Placard", m ? modNo(m) : "No modification"] });
+  };
+  /* Entries and links made for the crash card open the placard. A file that still holds a crash card keeps it as an
+   * ordinary modification of the person's own: its title is theirs to read, and nothing prints a slip any more. */
+  SCREENS.crashcard = function (p) { return bounce("placard", { then: p.then || null }); };
 
   /* ------------------------------------------------------------------ *
    * 6. Keep your file
@@ -2077,29 +2592,38 @@
       try { blob = new Blob([text], { type: "text/calendar;charset=utf-8" }); } catch (e2) { calStatus.textContent = "The calendar file could not be made on this phone."; return; }
       saveBlob(blob, "bureau-inspections.ics").then(function (how) {
         if (how === "cancelled") { calStatus.textContent = ""; return; }
-        if (how) { if (S && !S.calendarAdded) { S.calendarAdded = true; soft(); } calStatus.textContent = "Done. Open the file to add the dates."; }
+        if (how) { noteBackup("calendar"); if (S && !S.calendarAdded) { S.calendarAdded = true; soft(); } calStatus.textContent = "Done. Open the file to add the dates."; }
         else calStatus.textContent = "The calendar file could not be saved on this phone.";
       });
+    }
+    /* the link copied earlier no longer holds everything: said plainly, once, where the link is offered */
+    var staleAt = staleLinkAt(), staleBox = null;
+    if (staleAt) {
+      staleBox = h("div", { class: "stale-link" },
+        para("The link saved on " + fmtLow(staleAt) + " does not include what happened since."),
+        btn("Copy the current link", function () { copyLink(linkStatus, function () { staleBox.hidden = true; }); }));
     }
     var spare = readSpare();
     var sec = screen("keep", FORM.keep, [
       p.first ? null : nav("Airframe log", function () { go(home()); }),
       h("h2", { class: "q" }, "Keep your file"),
-      para("This file exists only on this phone. Phones forget pages they have not seen for a week or so. Three ways to keep it:", "do"),
+      para("The file is paperwork. If the phone loses it, the modifications are still wherever they were put. Three ways to keep the paperwork:", "do"),
       h("ol", { class: "ways" },
         h("li", null,
           h("p", { class: "way-head" }, "Put it on the home screen."),
-          h("p", { class: "hint" }, "iPhone: Share, then Add to Home Screen. Do it from this screen: the icon is made from this page's address, which carries the file."),
+          h("p", { class: "plain" }, "While this screen is open, the address above carries the file, so a home-screen icon or bookmark made now carries it too."),
+          h("p", { class: "hint" }, "iPhone: Share, then Add to Home Screen."),
           h("p", { class: "hint" }, "Android: menu, then Add to Home screen or Install app."),
           h("p", { class: "hint" }, "If the icon ever opens empty, the copied link (next) restores the file: open it, or paste it on the cover.")),
         h("li", null,
-          btn("Copy the file link", function () {
-            copyText(fileLink()).then(function (ok) { linkStatus.textContent = ok ? "Copied. Paste it somewhere it will still be in June." : "Copying is not available here. The link is in the address bar: it can be copied from there."; });
-          }),
+          btn("Copy the file link", function () { copyLink(linkStatus, function () { if (staleBox) staleBox.hidden = true; }); }),
           h("p", { class: "hint" }, "The link contains the whole file. Keep it like a key: a note to self is enough."),
+          staleBox,
           linkStatus),
         h("li", null,
-          r && canImage("reportImage") ? [btn("Save the report as an image", function () { saveReportImage(r, red.input.checked, imgStatus); }), red, imgStatus]
+          r && canImage("reportImage") ? [btn("Save the report as an image", function () {
+            saveReportImage(r, red.input.checked, imgStatus);   /* a saved image is noted there */
+          }), red, imgStatus]
             : h("p", { class: "hint" }, "Saving the report as an image is not available on this copy of the page."))),
       label("Separately"),
       btn("Add inspection dates to the phone's calendar", calendar),
@@ -2116,7 +2640,7 @@
       ] : null,
       btn("Done", function () { go(home()); }, "pri")
     ]);
-    /* whatever is added to the home screen or copied from the address bar here is the file as it stands */
+    /* while this form is open the address carries the file as it stands; every way of leaving makes it bare again */
     sec.__after = function () { mirror(); };
     return sec;
   };
@@ -2133,7 +2657,7 @@
   function modRow(m) {
     var b = h("button", { type: "button", class: "modrow" + (m.status === "retired" ? " gone" : "") },
       h("span", { class: "modrow-top" }, h("span", null, modNo(m)), kindTag(modKind(m))),
-      h("span", { class: "modrow-title" }, modTitle(m)),
+      h("span", { class: "modrow-title" }, hidMod(m) ? bar() : modTitle(m)),
       h("span", { class: "modrow-foot" }, modStamp(m, "sm"), h("span", { class: "open" }, "Open")));
     b.addEventListener("click", function () { go("mod", { id: m.id }); });
     return b;
@@ -2142,11 +2666,13 @@
   /* The reduced plan as the person put it. Only the Bureau's own three wordings are set in lower case. */
   function planNote(f) {
     var text = has(REDUCTIONS, f.note) ? f.note.charAt(0).toLowerCase() + f.note.slice(1) : f.note;
+    if (isCovered(f)) return h("p", { class: "flight-note" }, "REDUCED FLIGHT PLAN (" + fmtShort(f.noteAt) + "): ", bar());
     return h("p", { class: "flight-note" }, "REDUCED FLIGHT PLAN (" + fmtShort(f.noteAt) + "): ", h("bdi", null, text), /[.!?]$/.test(text) ? "" : ".");
   }
   function reportRow(r) {
-    var m = r.mod ? mod(r.mod) : null, c = causeOf(r.cause), pre = r.kind === "preflight";
-    var stateLine = r.cause === "notmine" && !pre ? "NO MODIFICATION ORDERED. RELEASED WITH HONOUR."
+    var m = r.mod ? mod(r.mod) : null, c = causeOf(r.cause), pre = r.kind === "preflight", rf = flight(r.flight);
+    /* released only when the flight was: "It was never mine" asks for one tap first, and the tap may not have come */
+    var stateLine = r.cause === "notmine" && !pre && rf && rf.status === "landed" && rf.released === r.id ? "NO MODIFICATION ORDERED. RELEASED WITH HONOUR."
       : m ? (r.bolt ? "ONE MORE BOLT: " : "") + modNo(m) + (m.status === "ordered" ? ", ORDERED" : "")
         : "NO MODIFICATION ORDERED YET";
     var b = h("button", { type: "button", class: "reprow" },
@@ -2167,11 +2693,11 @@
     function open() {
       if (sync()) return;
       var had = hasFile();
-      swapIn(o.file, had ? "The file from the link is open. The one that was here is kept as a spare: Keep your file can bring it back." : "File opened from its link.");
+      swapIn(o.file, had ? "The file from the link is open. The one that was here is kept as a spare: Keep your file can bring it back." : "File opened from its link, as it stood on " + fmtLow(o.file.updated) + ".");
       toHome();
     }
     function keep() {
-      other = null; holdLink = false;
+      other = null;
       if (gone) notice = "Left shredded. The link was not opened.";
       else notice = "Kept. The link was not opened.";
       toHome();
@@ -2186,46 +2712,67 @@
         btn(gone ? "Leave it shredded" : "Keep mine", keep)));
   }
 
+  /* A button that carries its plain-words line. */
+  function homeBtn(text, sub, fn, cls, attrs) {
+    var b = btn(text, fn, cls, attrs);
+    if (sub) b.appendChild(h("span", { class: "plain" }, sub));
+    return b;
+  }
+  /* What the file knows about a flight. For one in the air that is when it took off, and that nothing was reported since. */
+  function logFlightLine(f) {
+    if (f.status !== "airborne") return flightStatus(f);
+    var out = [h("b", null, valid(f.started) ? "TOOK OFF " + fmtShort(f.started) + "." : "TOOK OFF.")];
+    if (valid(f.resumedAt)) out.push(" Back in the air " + fmtLow(f.resumedAt) + ".");
+    out.push(" No report since.");
+    return out;
+  }
+  /* A modification's title as it may be shown: a bar when its flight is covered. */
+  /* On screen the cover follows [show]. An image leaves the phone, so there the file's own setting decides. */
+  function logCovered(m) { var f = m && m.flight ? flight(m.flight) : null; return !!(f && f.covered); }
+  function logModTitle(m) { return hidMod(m) ? bar() : modTitle(m); }
+  /* The return block: only what the file states. Its numbers were read once, on arrival. */
+  function returnBlock() {
+    var info = awayInfo || returnInfo(), lines = [], n = info.n, b = [];
+    lines.push(para("Nothing on this page was counting days."));
+    if (n) lines.push(para(plural(n, "modification is", "modifications are") + " on file as installed." + (valid(info.since) ? " Nobody has looked at " + (n === 1 ? "it" : "them") + " since " + fmtShort(info.since) + "." : "")));
+    else lines.push(para("No modification is on file as installed."));
+    if (info.ord) lines.push(para(plural(info.ord, "order is", "orders are") + " on file, not yet installed. Orders do not expire."));
+    b.push(homeBtn("Something went down", "I stopped, or I slipped", startCrash));
+    if (n) b.push(homeBtn(n === 1 ? "Inspect it" : "Inspect them", "Check what is still in place", function () { away = false; awayInfo = null; go("inspect", {}); }));
+    b.push(homeBtn("Just looking", "Nothing to report", function () { away = false; awayInfo = null; rerender(); }, null, { "data-fk": "looking" }));
+    return h("section", { class: "closed-block", "aria-label": "While this page was closed" },
+      h("h2", { class: "label" }, "While this page was closed"),
+      lines,
+      h("div", { class: "stack" }, b));
+  }
+  /* The order that was being read when the page was last shut, if that was today and it is still not stamped. */
+  function stillOpenLine() {
+    var o = stillOpen, m, r, text = "", fn = null;
+    if (!o || !S || o.created !== S.created) return null;
+    if (o.id && (m = mod(o.id)) && m.status === "ordered") { text = modNo(m); fn = function () { stillOpen = null; go("mod", { id: m.id }); }; }
+    else if (o.r && o.c && (r = report(o.r)) && !r.mod && cardById(o.c)) { text = "an order under report " + r.no; fn = function () { stillOpen = null; go("card", { r: r.id, c: o.c }); }; }
+    if (!fn) return null;
+    return h("p", { class: "note-line still-open" }, "Still open: " + text + ". ", lnk("Go to it", fn));
+  }
+
   SCREENS.log = function () {
     if (!hasFile()) return bounce("cover");
-    var kids = [], ord = orders(), n = inPlace().length;
-    kids.push(h("h1", { class: "log-title" }, "Airframe log"));
+    var kids = [], ord = orders(), today = new Date();
+    var inspectDay = today.getDate() === 1 || (today.getMonth() === 5 && today.getDate() === 30);
+    kids.push(h("h1", { class: "log-title" }, "Airframe log", h("span", { class: "plain" }, "Your file")));
     kids.push(para("AS OF " + fmtFull(Date.now()), "asof"));
     kids.push(notices());
     kids.push(otherBlock());
+    kids.push(stillOpenLine());
 
-    if (away) {
-      var lines = [];
-      if (n) lines.push(para(plural(n, "modification", "modifications") + " stayed on the airframe."), para(n === 1 ? "It did not need anyone to be here." : "They did not need anyone to be here."));
-      else lines.push(para("The file was kept. No modification is installed yet."));
-      if (ord.length) lines.push(para(plural(ord.length, "order is", "orders are") + " still on file. Orders do not expire."));
-      lines.push(para("Nothing on this page was counting days."));
-      kids.push(h("section", { class: "closed-block", "aria-label": "While this page was closed" },
-        h("h2", { class: "label" }, "While this page was closed"),
-        lines,
-        h("div", { class: "pair" },
-          btn("Something went down", startCrash),
-          btn("Just looking", function () { away = false; rerender(); }, null, { "data-fk": "looking" }))));
-    }
-
-    kids.push(label("Flights"));
-    if (!S.flights.length) kids.push(para("No flight is on file.", "hint"));
-    S.flights.forEach(function (f) {
-      var box = h("div", { class: "flight" },
-        h("div", { class: "row" }, h("span", { class: "k" }, h("span", null, flightNo(f)), h("span", { class: "dots", "aria-hidden": "true" })), h("span", { class: "v" }, flightName(f, { toggle: true }))),
-        h("p", { class: "flight-status" }, flightStatus(f)));
-      if (f.note && f.status === "airborne") box.appendChild(planNote(f));
-      box.appendChild(lnk("Flight details", function () { go("flight", { f: f.id }); }, "small"));
-      kids.push(box);
-    });
-    if (!away) kids.push(btn("Something went down", startCrash, "pri"));
+    if (away) kids.push(returnBlock());
 
     if (ord.length) {
       kids.push(label("Ordered, not yet installed"));
       ord.forEach(function (m) {
         kids.push(h("div", { class: "ordered" },
           h("p", { class: "ordered-top" }, h("span", null, modNo(m)), kindTag(modKind(m))),
-          h("p", { class: "ordered-title" }, modTitle(m)),
+          h("p", { class: "ordered-title" }, modTitleShown(m)),
           h("p", { class: "hint" }, "ORDERED " + fmtShort(m.orderedAt) + ". Orders do not expire."),
           h("div", { class: "pair" },
             btn("Install now", function () { go("mod", { id: m.id }); }),
@@ -2233,33 +2780,70 @@
       });
     }
 
-    kids.push(label("Modifications"));
+    /* the three things a person comes here to do. While the return block is on show it offers them instead. */
+    if (!away) {
+      var main = [
+        ["Something went down", "I stopped, or I slipped", startCrash],
+        ["A new flight", "Another resolution", function () { go("new-flight", {}); }],
+        ["Inspect the modifications", "Check what is still in place", function () { go("inspect", {}); }]
+      ];
+      if (inspectDay) main.unshift(main.pop());
+      kids.push(h("div", { class: "stack main" }, main.map(function (x, i) { return homeBtn(x[0], x[1], x[2], i === 0 ? "pri" : null); })));
+    }
+
+    kids.push(label("Flights"));
+    if (!S.flights.length) kids.push(para("No flight is on file.", "hint"));
+    S.flights.forEach(function (f) {
+      var box = h("div", { class: "flight" },
+        h("div", { class: "row" }, h("span", { class: "k" }, h("span", null, flightNo(f)), h("span", { class: "dots", "aria-hidden": "true" })), h("span", { class: "v" }, flightName(f, { toggle: true }))),
+        h("p", { class: "flight-status" }, logFlightLine(f)));
+      if (f.note && f.status === "airborne") box.appendChild(planNote(f));
+      S.reports.forEach(function (r) {
+        if (r.flight !== f.id || r.mod || (r.cause === "notmine" && r.kind !== "preflight")) return;
+        box.appendChild(h("p", { class: "flight-open" }, (r.kind === "preflight" ? "PRE-FLIGHT ORDER " : "REPORT ") + r.no + ": no modification ordered yet. ",
+          lnk("Choose one", function () { go("report", { r: r.id }); }, "small")));
+      });
+      box.appendChild(lnk("Flight details", function () { go("flight", { f: f.id }); }, "small"));
+      kids.push(box);
+    });
+
+    kids.push(h("h3", { class: "label" }, "Modifications", h("span", { class: "plain" }, "changes you made")));
     var shown = S.mods.filter(function (m) { return m.status !== "ordered"; });
     var rank = { installed: 0, drifted: 1, retired: 2 };
     shown.sort(function (a, b) { return (rank[a.status] - rank[b.status]) || (a.n - b.n); });
     if (!shown.length) kids.push(para("None installed.", "hint"));
-    shown.forEach(function (m) { kids.push(modRow(m)); });
-
-    kids.push(label("Reports"));
-    if (!S.reports.length) kids.push(para("No report is on file.", "hint"));
-    S.reports.slice().reverse().forEach(function (r) {
-      kids.push(reportRow(r));
-      if (!r.mod && !(r.cause === "notmine" && r.kind !== "preflight")) kids.push(btn("Choose one", function () { go("report", { r: r.id }); }, "ruled", { "aria-label": "Choose a modification for report " + r.no }));
+    shown.forEach(function (m) {
+      var el = modRow(m), foot;
+      if (placardAt(m)) {
+        foot = el.querySelector ? el.querySelector(".modrow-foot") : null;
+        if (foot) foot.insertBefore(h("span", { class: "placarded" }, "PLACARDED"), foot.lastChild); else el.appendChild(h("span", { class: "placarded" }, "PLACARDED"));
+      }
+      kids.push(el);
     });
 
     kids.push(label("Forms"));
-    var cc = crashCardMod();
     kids.push(h("div", { class: "index" },
-      indexRow("Inspect the modifications", FORM.inspect, function () { go("inspect", {}); }),
-      indexRow("Pre-flight: install another", FORM.pre, startPreflight),
-      indexRow("Crash card", FORM.crashcard, function () { if (cc) go("mod", { id: cc.id }); else go("crashcard", { f: airborne().length ? airborne()[0].id : null }); }),
       indexRow(Date.now() >= FINAL_FROM ? "Final report" : "Interim report", FORM.interim, function () { go("interim"); }),
-      indexRow("Keep your file", FORM.keep, function () { go("keep"); }),
+      indexRow("Install another modification", FORM.pre, startPreflight),
+      indexRow("Keep the file", FORM.keep, function () { go("keep"); }),
       indexRow("How it works", FORM.how, function () { go("how"); }),
       indexRow("Sources", FORM.sources, function () { go("sources"); }),
       indexRow("Shred the file", FORM.shred, function () { go("shred"); })));
 
     return screen("log", FORM.log, kids, { left: "The Sofa Did It" });
+  };
+
+  /* A new flight from the log: has it gone down already, or is it about to take off? Then the usual questions. */
+  SCREENS["new-flight"] = function () {
+    if (!hasFile()) return bounce("cover");
+    return screen("new-flight", FORM.q, [
+      nav("Airframe log", function () { go(home()); }),
+      h("h2", { class: "q" }, "A new flight", h("span", { class: "plain" }, "Another resolution")),
+      para("Has it gone down already, or is it about to take off?", "do"),
+      stack(
+        homeBtn("It already went down", "I tried it and it stopped", function () { go("q-area", { d: newDraft(downMode()) }); }),
+        homeBtn("It is about to take off", "I am starting it now", function () { go("q-area", { d: newDraft("takeoff") }); }))
+    ]);
   };
 
   SCREENS.flight = function (p) {
@@ -2269,19 +2853,20 @@
     var mods = S.mods.filter(function (m) { return m.flight === f.id && m.status !== "ordered"; });
     var rows = h("div", { class: "rows" });
     rows.appendChild(row("Subject", subjectNode(f, { toggle: true })));
-    rows.appendChild(f.covered || !f.words ? row("Category", categoryNode(f, { toggle: true })) : row("Category", category(f)));
+    rows.appendChild(isCovered(f) || !f.words ? row("Category", categoryNode(f, { toggle: true })) : row("Category", category(f)));
     var kids = [
       nav("Airframe log", function () { go(home()); }),
       h("h2", { class: "q" }, flightNo(f)),
       rows,
-      h("p", { class: "flight-status" }, flightStatus(f)),
+      h("p", { class: "flight-status" }, logFlightLine(f)),
       f.note && f.status === "airborne" ? planNote(f) : null
     ];
     if (reps.length) { kids.push(label("Reports")); reps.slice().reverse().forEach(function (r) { kids.push(reportRow(r)); }); }
-    if (mods.length) { kids.push(label("Modifications")); mods.forEach(function (m) { kids.push(modRow(m)); }); }
-    if (f.status === "down") {
+    if (mods.length) { kids.push(h("h3", { class: "label" }, "Modifications", h("span", { class: "plain" }, "changes you made"))); mods.forEach(function (m) { kids.push(modRow(m)); }); }
+    if (f.status === "down" || f.status === "airborne") {
       kids.push(h("div", { class: "act" },
-        para("A flight on the ground can go back in the air, as it was or smaller, or land for good. Nothing here is waiting for an answer.", "hint"),
+        para(f.status === "down" ? "A flight on the ground can go back in the air, as it was or smaller, or land for good. Nothing here is waiting for an answer."
+          : "A flight in the air can carry on smaller, go on the ground for now, or land for good. Nothing here is waiting for an answer.", "hint"),
         btn("Change its status", function () { go("disposition", { f: f.id }); })));
     }
     return screen("flight", FORM.flight, kids, { row2: ["Flight record", flightNo(f)] });
@@ -2298,7 +2883,10 @@
     function set(d) {
       var now = Date.now();
       if (r) r.disposition = d;
-      if (d === "asis") { f.status = "airborne"; if (!valid(f.started)) f.started = now; else f.resumedAt = now; f.grounded = null; f.downAt = null; f.never = false; }
+      if (d === "asis") {
+        if (f.status !== "airborne") { f.status = "airborne"; if (!valid(f.started)) f.started = now; else f.resumedAt = now; }
+        f.grounded = null; f.downAt = null; f.never = false;
+      }
       else if (d === "landed") { f.status = "landed"; f.landedAt = now; f.grounded = null; }
       else if (d === "ground") { f.status = "down"; f.grounded = now; }
       save();
@@ -2306,14 +2894,15 @@
     }
     return screen("disposition", FORM.disp, [
       r ? null : nav("Airframe log", function () { go(home()); }),
-      h("h2", { class: "q" }, "Disposition of the flight"),
+      h("h2", { class: "q" + (r ? " lead" : "") }, "Disposition of the flight"),
+      para("What happens to this resolution now?", "plain under-q"),
       h("p", { class: "about" }, h("span", { class: "about-k" }, flightNo(f)), " ", flightName(f)),
       para("All four are accepted without comment.", "do"),
       stack(
-        btn("Back in the air, as it was", function () { set("asis"); }),
-        btn("Back in the air, smaller", function () { go("reduced", { r: r ? r.id : null, f: f.id }); }),
-        btn("Landed for good, with honour", function () { set("landed"); }),
-        btn("Leave it on the ground for now", function () { set("ground"); }))
+        choice("Back in the air, as it was", "I will carry on as before", function () { set("asis"); }),
+        choice("Back in the air, smaller", "I will carry on with less", function () { go("reduced", { r: r ? r.id : null, f: f.id }); }),
+        choice("On the ground for now", "Not deciding today", function () { set("ground"); }),
+        choiceTwice("Landed for good, with honour", "I am letting this one go", "Tap again to land it for good", function () { set("landed"); }))
     ], { row2: ["Disposition", r ? "Report " + r.no : flightNo(f)] });
   };
 
@@ -2334,14 +2923,18 @@
     function own() { var v = clip(input.value, 60); if (!v) { input.focus(); return; } set(v); }
     input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); own(); } });
     var grid = h("div", { class: "chips", role: "group", "aria-label": "Which reduction" });
-    REDUCTIONS.forEach(function (x) { grid.appendChild(chip(x, "", false, function () { set(x); })); });
+    /* where the flight is about stopping something, the Bureau offers no "half as often": it does not set amounts */
+    var stop = f.area === "stop";
+    if (stop) grid.appendChild(chip("Smaller, unspecified", "", false, function () { set("Smaller, unspecified"); }));
+    else REDUCTIONS.forEach(function (x) { grid.appendChild(chip(x, "", false, function () { set(x); })); });
     return screen("reduced", FORM.disp, [
       nav("Back", function () { go("disposition", { r: r ? r.id : null, f: f.id }); }),
       h("h2", { class: "q" }, "Reduced flight plan"),
-      para("Which reduction?", "do"),
+      para("I will carry on with less", "plain under-q"),
+      para(stop ? "The Bureau does not set amounts or dates. The plan can be left unspecified, or put in your own words." : "Which reduction?", "do"),
       grid,
       h("div", { class: "field" },
-        h("label", { "for": "plan", class: "field-label" }, "In my own words (optional)"),
+        h("label", { "for": "plan", class: "field-label" }, stop ? "In my own words" : "In my own words (optional)"),
         input),
       btn("Record my own words", own, "quiet")
     ], { row2: ["Disposition", r ? "Report " + r.no : flightNo(f)] });
@@ -2349,12 +2942,14 @@
 
   SCREENS.closed = function (p) {
     if (!hasFile()) return bounce("cover");
-    var f = p.f ? flight(p.f) : null, word = null;
+    var f = p.f ? flight(p.f) : null, r = p.r ? report(p.r) : null, word = null;
+    var m = r && r.mod ? mod(r.mod) : null;
     if (p.d === "landed" && f) word = stamp("LANDED WITH HONOUR", fmtShort(f.landedAt), "ink", "lg", !reducedMotion());
     var line = p.d === "asis" ? "Back in the air, as it was. Accepted without comment."
       : p.d === "smaller" ? "Back in the air on a reduced flight plan. Accepted without comment."
         : p.d === "landed" ? "Landed for good. Accepted without comment."
-          : p.d === "ground" ? "On the ground for now. Accepted without comment." : "";
+          : p.d === "ground" ? "On the ground for now. Accepted without comment."
+            : p.d === "released" ? "Released with honour. No modification was ordered." : "";
     if (!word) word = stamp("FILE CLOSED", fmtShort(Date.now()), "ink", "lg", !reducedMotion());
     return screen("closed", FORM.disp, [
       h("h2", { class: "q closed-title" }, "File closed"),
@@ -2362,7 +2957,7 @@
       h("div", { class: "stamp-bay" }, word),
       line ? para(line, "note-line") : null,
       footnote("S1"),
-      btn("Back to the log", finish, "pri")
+      optional(f, m, { n: "closed", p: { r: p.r || null, f: p.f || null, d: p.d || null } })
     ], { row2: ["Disposition", "Closed " + fmtFull(Date.now())] });
   };
 
@@ -2374,7 +2969,7 @@
     if (!hasFile()) return bounce("cover");
     if (!p.q) {
       p.q = S.mods.filter(function (m) { return m.status === "installed" || m.status === "drifted"; }).map(function (m) { return m.id; });
-      p.i = 0; p.step = ""; p.ok = 0; p.re = 0; p.ret = 0; p.left = 0;
+      p.i = 0; p.step = ""; p.ok = 0; p.re = 0; p.ret = 0; p.left = 0; p.un = 0;
       remember();
     }
     function move(step) { p.step = step; remember(); rerender(); window.scrollTo(0, 0); }
@@ -2387,6 +2982,7 @@
       if (p.re) parts.push(p.re + " re-installed");
       if (p.ret) parts.push(p.ret + " retired");
       if (p.left) parts.push(p.left + " left as drifted");
+      if (p.un) parts.push(p.un + " in place and no longer noticed");
       return screen("inspect", FORM.inspect, [
         h("h2", { class: "q" }, "Inspection complete"),
         para(total ? (parts.length ? parts.join(", ") + "." : "Nothing was changed.") : "Nothing is installed, so there was nothing to inspect.", "do"),
@@ -2397,15 +2993,21 @@
     var k = modKind(m), runs = k === "runs", step = p.step || (m.status === "drifted" ? "drift" : "ask"), body = [];
     var head = [
       h("p", { class: "about" }, h("span", { class: "about-k" }, modNo(m)), " ", kindTag(k)),
-      h("h2", { class: "mod-title", "data-focus": true }, modTitle(m))
+      h("h2", { class: "mod-title", "data-focus": true }, modTitleShown(m))
     ];
     if (step === "ask") {
       body.push(para((valid(m.reinstalledAt) ? "Re-installed " + fmtLow(m.reinstalledAt) : "Installed " + fmtLow(m.installedAt)) + ".", "hint"));
       body.push(h("p", { class: "ask" }, runs ? "Still running?" : "Still in place?"));
+      /* the same three answers as the check before a finding */
       body.push(stack(
-        btn(runs ? "Still running" : "In place", function () { confirmMod(m); p.ok++; move("yes"); }),
-        btn(runs ? "It was undone" : "It drifted", function () { driftMod(m); move("drift"); }),
-        runs ? null : btn("Took it out on purpose", function () { retireMod(m); p.ret++; move("retired"); })));
+        btn("In place", function () { confirmMod(m); p.ok++; move("yes"); }),
+        btn("Drifted", function () { driftMod(m); move("drift"); }),
+        btn("In place, no longer noticed", function () { unnoticeMod(m); p.un = (p.un || 0) + 1; move("unseen"); }),
+        runs ? null : btn("Took it out on purpose", function () { retireMod(m); p.ret++; move("retired"); }, "quiet")));
+      body.push(para("Drifted: it got moved, or undone. No longer noticed: it is there, and you stopped seeing it.", "plain"));
+    } else if (step === "unseen") {
+      body.push(para("Noted. It stays installed and is marked for replacement. Its order will not be dealt again.", "do"));
+      body.push(btn("Next", nextMod, "pri"));
     } else if (step === "yes") {
       body.push(para("Confirmed. It did that without supervision.", "do"));
       body.push(btn("Next", nextMod, "pri"));
@@ -2418,7 +3020,7 @@
         btn("Decide later", function () { p.left++; nextMod(); }, "quiet")));
     } else if (step === "bolt") {
       body.push(para("Put it back as it was. Then add one more bolt:", "do"));
-      body.push(h("p", { class: "bolt-box" }, modBolt(m)));
+      body.push(boltBox(m));
       body.push(h("div", { class: "act" }, holdControl({ label: "Hold to stamp: RE-INSTALLED", onDone: function () { reinstallMod(m); p.re++; p.step = "re"; remember(); transient = { fresh: true }; rerender(); window.scrollTo(0, 0); } })));
       body.push(btn("Not now", function () { p.left++; nextMod(); }, "quiet"));
     } else if (step === "re") {
@@ -2444,74 +3046,118 @@
     if (!hasFile()) return bounce("cover");
     var now = Date.now(), fin = now >= FINAL_FROM, title = fin ? "Final report" : "Interim report";
     var inv = S.reports.filter(function (r) { return r.kind !== "preflight"; });
-    var count = {}, order = [];
-    S.reports.forEach(function (r) { [r.cause, r.cause2].forEach(function (c) { if (!c) return; if (!count[c]) { count[c] = 0; order.push(c); } count[c]++; }); });
-    order.sort(function (a, b) { return count[b] - count[a]; });
-    var place = inPlace(), kids = [], imgLines = [];
+    var pre = S.reports.filter(function (r) { return r.kind === "preflight"; });
+    /* causes are counted from reports of something that went down; what was guessed before take-off is a separate list */
+    function tally(list) {
+      var count = {}, order = [];
+      list.forEach(function (r) { [r.cause, r.cause2].forEach(function (c) { if (!c) return; if (!count[c]) { count[c] = 0; order.push(c); } count[c]++; }); });
+      order.sort(function (a, b) { return count[b] - count[a]; });
+      return order.map(function (c) { return causeOf(c)[3] + (count[c] > 1 ? " (" + count[c] + ")" : ""); });
+    }
+    function lastCheck(m) { var c = m.checks && m.checks.length ? m.checks[m.checks.length - 1] : null; return c ? String(c.result || "") : ""; }
+    function unnoticed(m) { return m.status === "installed" && /notic/i.test(lastCheck(m)); }
+    function stampText(m) {
+      if (m.status === "retired") return "RETIRED " + fmtShort(m.retiredAt);
+      if (m.status === "drifted") return "DRIFTED " + fmtShort(m.driftedAt);
+      return valid(m.reinstalledAt) ? "RE-INSTALLED " + fmtShort(m.reinstalledAt) : "INSTALLED " + fmtShort(m.installedAt);
+    }
+    /* The report is written once, as a list of items; the screen and the image are both drawn from that list. */
+    var doc = [], place = inPlace(), causes = tally(inv), hazards = tally(pre);
+    function head(text) { doc.push({ t: "head", text: text }); }
+    function lines(list, none) { if (list.length) list.forEach(function (x) { doc.push({ t: "line", text: x }); }); else if (none) doc.push({ t: "none", text: none }); }
+    function modsAs(list, none) { if (list.length) list.forEach(function (m) { doc.push({ t: "mod", m: m }); }); else if (none) doc.push({ t: "none", text: none }); }
+    function flights() {
+      if (!S.flights.length) doc.push({ t: "none", text: "None on file." });
+      S.flights.forEach(function (f) { doc.push({ t: "flight", f: f }); });
+    }
+    doc.push({ t: "row", k: "Investigations opened", v: String(inv.length) }, { t: "row", k: "Pre-flight orders", v: String(pre.length) });
+    if (fin) {
+      head("Flights, and how each ended"); flights();
+      head("Causes found"); lines(causes, "None on file.");
+      if (hazards.length) { head("Hazards named before take-off"); lines(hazards); }
+      var quiet = S.mods.filter(unnoticed);
+      head("Modifications in place");
+      modsAs(place.filter(function (m) { return !valid(m.reinstalledAt) && !unnoticed(m); }), "None.");
+      head("Drifted and re-installed");
+      modsAs(place.filter(function (m) { return valid(m.reinstalledAt) && !unnoticed(m); }), "None.");
+      if (S.mods.some(function (m) { return m.status === "drifted"; })) { head("Drifted, not re-installed"); modsAs(S.mods.filter(function (m) { return m.status === "drifted"; })); }
+      head("Retired");
+      modsAs(S.mods.filter(function (m) { return m.status === "retired"; }), "None.");
+      head("In place, no longer noticed");
+      modsAs(quiet, "None.");
+      head("Reduced flight plans");
+      var plans = S.flights.filter(function (f) { return !!f.note; });
+      if (plans.length) plans.forEach(function (f) { doc.push({ t: "plan", f: f }); }); else doc.push({ t: "none", text: "None." });
+      doc.push({ t: "end", text: "The Bureau's year ends here. The file stays open. Modifications have no end date." });
+    } else {
+      head("Causes found"); lines(causes, "None on file.");
+      if (hazards.length) { head("Hazards named before take-off"); lines(hazards); }
+      head("Flights"); flights();
+      head("Modifications in place");
+      if (place.length) {
+        doc.push({ t: "line", text: "What is different on this airframe since " + fmtFull(S.created) + ":" });
+        ["runs", "starts", "stops"].forEach(function (k) { place.forEach(function (m) { if (modKind(m) === k) doc.push({ t: "stamped", m: m }); }); });
+      } else doc.push({ t: "none", text: "Nothing yet. That is a statement about the airframe, not about the pilot." });
+    }
+    function planText(f, hide) {
+      var own = !has(REDUCTIONS, f.note);
+      return (own ? (hide ? "in the pilot's own words" : f.note) : f.note.charAt(0).toLowerCase() + f.note.slice(1)) + (valid(f.noteAt) ? " (" + fmtShort(f.noteAt) + ")" : "");
+    }
+    function statusText(f) { return h("span", null, logFlightLine(f)).textContent; }
+
+    /* the screen */
+    var kids = [], rows = null, list = null;
     kids.push(h("h1", { class: "log-title" }, title));
     kids.push(para("AS OF " + fmtFull(now), "asof"));
-    kids.push(h("div", { class: "rows" }, row("Investigations opened", String(inv.length)), row("Pre-flight orders", String(S.reports.length - inv.length))));
-    imgLines.push("INVESTIGATIONS OPENED .... " + inv.length);
-
-    kids.push(label("Causes found"));
-    if (!order.length) kids.push(para("None on file.", "hint"));
-    else kids.push(h("ul", { class: "plain" }, order.map(function (c) { return h("li", null, causeOf(c)[3] + (count[c] > 1 ? " (" + count[c] + ")" : "")); })));
-    if (order.length) { imgLines.push("", "CAUSES FOUND"); order.forEach(function (c) { imgLines.push(causeOf(c)[3] + (count[c] > 1 ? " (" + count[c] + ")" : "")); }); }
-
-    kids.push(label("Modifications in place"));
-    if (!place.length) kids.push(para("None in place.", "hint"));
-    ["runs", "starts", "stops"].forEach(function (k) {
-      var grp = place.filter(function (m) { return modKind(m) === k; });
-      if (!grp.length) return;
-      kids.push(h("p", { class: "group-k" }, kindTag(k)));
-      kids.push(h("ul", { class: "plain" }, grp.map(function (m) {
-        return h("li", null, h("span", { class: "li-k" }, modNo(m)), " " + modTitle(m), h("span", { class: "li-date" }, (valid(m.reinstalledAt) ? "RE-INSTALLED " + fmtShort(m.reinstalledAt) : "INSTALLED " + fmtShort(m.installedAt))));
-      })));
+    doc.forEach(function (d) {
+      if (d.t !== "row") rows = null;
+      if (d.t !== "line" && d.t !== "mod" && d.t !== "stamped" && d.t !== "plan") list = null;
+      if (d.t === "row") { if (!rows) { rows = h("div", { class: "rows" }); kids.push(rows); } rows.appendChild(row(d.k, d.v)); return; }
+      if (d.t === "head") { kids.push(label(d.text)); return; }
+      if (d.t === "none") { kids.push(para(d.text, "hint")); return; }
+      if (d.t === "end") { kids.push(para(d.text, "year-end")); return; }
+      if (d.t === "flight") {
+        kids.push(h("div", { class: "flight" },
+          h("div", { class: "row" }, h("span", { class: "k" }, h("span", null, flightNo(d.f)), h("span", { class: "dots", "aria-hidden": "true" })), h("span", { class: "v" }, flightName(d.f))),
+          h("p", { class: "flight-status" }, logFlightLine(d.f))));
+        return;
+      }
+      if (d.t === "line" && /:$/.test(d.text)) { kids.push(h("p", { class: "since" }, d.text)); return; }
+      if (!list) { list = h("ul", { class: "plain" }); kids.push(list); }
+      if (d.t === "line") list.appendChild(h("li", null, d.text));
+      else if (d.t === "plan") list.appendChild(h("li", null, h("span", { class: "li-k" }, flightNo(d.f)), " ", flightName(d.f), ": ", h("bdi", null, planText(d.f, false))));
+      else list.appendChild(h("li", null, h("span", { class: "li-k" }, modNo(d.m)), " ", logModTitle(d.m), d.t === "stamped" ? [" ", kindTag(modKind(d.m))] : null, h("span", { class: "li-date" }, stampText(d.m))));
     });
-
-    kids.push(label("Flights"));
-    if (!S.flights.length) kids.push(para("None on file.", "hint"));
-    S.flights.forEach(function (f) {
-      kids.push(h("div", { class: "flight" },
-        h("div", { class: "row" }, h("span", { class: "k" }, h("span", null, flightNo(f)), h("span", { class: "dots", "aria-hidden": "true" })), h("span", { class: "v" }, flightName(f))),
-        h("p", { class: "flight-status" }, flightStatus(f))));
-    });
-
-    kids.push(h("p", { class: "since" }, "What is different on this airframe since " + fmtFull(S.created) + ":"));
-    if (place.length) kids.push(h("ol", { class: "diff" }, place.map(function (m) { return h("li", null, modTitle(m)); })));
-    else kids.push(para("Nothing yet. That is a statement about the airframe, not about the pilot.", "hint"));
 
     if (canImage("logImage")) {
       var status = h("p", { class: "status", role: "status" }, "");
       var red = tick("redact", "Redact the subject", true);
       kids.push(btn("Save as image", function () {
-        var lines = imgLines.slice(), b = BF(), job;
-        if (S.flights.length) {
-          lines.push("", "FLIGHTS");
-          S.flights.forEach(function (f) {
-            /* ticked: words never print, and a flight covered on screen prints as its number only. Unticked: as typed. */
-            var name = red.input.checked ? (f.covered ? flightNo(f) : category(f)) : (f.words ? "\"" + f.words + "\"" : category(f));
-            var stText = h("span", null, flightStatus(f)).textContent;
-            lines.push(name + ": " + stText);
+        var out = [], stamped = [], b = BF(), job, hide = red.input.checked;
+        /* ticked: the person's words never print. A flight covered on screen prints as its number only, ticked or not. */
+        function nameOf(f) { return f.covered ? flightNo(f) : hide ? category(f) : (f.words ? "\"" + f.words + "\"" : category(f)); }
+        doc.forEach(function (d) {
+          if (d.t === "row") out.push(d.k.toUpperCase() + " .... " + d.v);
+          else if (d.t === "head") out.push("", "# " + d.text);
+          else if (d.t === "end") out.push("", d.text);
+          else if (d.t === "line" || d.t === "none") out.push(d.text);
+          else if (d.t === "flight") out.push(nameOf(d.f) + ": " + statusText(d.f));
+          else if (d.t === "plan") out.push((d.f.covered ? flightNo(d.f) : flightNo(d.f) + " " + nameOf(d.f)) + ": " + planText(d.f, hide || d.f.covered));
+          else if (d.t === "mod") out.push(modNo(d.m) + (logCovered(d.m) ? "" : "  " + modTitle(d.m)) + ": " + stampText(d.m));
+          else if (d.t === "stamped") stamped.push({
+            title: modNo(d.m) + (logCovered(d.m) ? "" : "  " + modTitle(d.m)), kind: modKind(d.m),
+            stamp: { word: valid(d.m.reinstalledAt) ? "RE-INSTALLED" : "INSTALLED", date: valid(d.m.reinstalledAt) ? d.m.reinstalledAt : d.m.installedAt }
           });
-        }
-        if (place.length) lines.push("", "What is different on this airframe since " + fmtFull(S.created) + ":");
+        });
         status.textContent = "Drawing the report.";
-        try {
-          job = Promise.resolve(b.logImage(S, {
-            form: FORM.interim, lines: lines,
-            mods: place.map(function (m) {
-              return { title: modNo(m) + "  " + modTitle(m), kind: modKind(m), stamp: { word: valid(m.reinstalledAt) ? "RE-INSTALLED" : "INSTALLED", date: valid(m.reinstalledAt) ? m.reinstalledAt : m.installedAt } };
-            })
-          }));
-        } catch (e) { job = Promise.reject(e); }
+        try { job = Promise.resolve(b.logImage(S, { form: FORM.interim, lines: out, mods: stamped, address: pageAddress() })); } catch (e) { job = Promise.reject(e); }
         job.then(function (blob) { if (!blob) throw new Error("no image"); return saveBlob(blob, fin ? "bureau-final-report.png" : "bureau-interim-report.png"); })
-          .then(function (how) { status.textContent = savedLine(how, "The image"); },
+          .then(function (how) { if (how && how !== "cancelled") noteBackup("image"); status.textContent = savedLine(how, "The image"); },
             function () { status.textContent = "The image could not be drawn on this phone."; });
       }));
       kids.push(red, status);
     }
-    kids.push(btn("Back to the log", function () { go(home()); }, "pri"));
+    kids.push(btn("Back to the log", function () { go(home()); }, fin && canImage("logImage") ? null : "pri"));
     return screen("interim", FORM.interim, kids, { left: "The Sofa Did It" });
   };
 
@@ -2577,8 +3223,8 @@
     return screen("shred", FORM.shred, [
       nav("Airframe log", function () { go(home()); }),
       h("h2", { class: "q" }, "Shred the file"),
-      para("This removes the file from this phone and from the link in the address bar. Flights, reports and the record of modifications go. The modifications themselves stay where they were installed.", "do"),
-      para("A copy of the link saved elsewhere, or still listed in this browser's own history of pages visited, would still open the file. The Bureau cannot reach those.", "hint"),
+      para("This removes the file from this phone. Flights, reports and the record of modifications go. The modifications themselves stay where they were installed.", "do"),
+      para("A copy of the file link saved somewhere else is beyond the Bureau's reach. Opened on this phone after the shredding, it asks before it brings anything back.", "hint"),
       readSpare() ? para("A spare is also kept here: the file that was open before this one was opened from a link. Shredding removes both. Keep your file can bring the spare back first.", "note-line") : null,
       h("div", { class: "act" },
         holdControl({
@@ -2594,7 +3240,7 @@
    * ------------------------------------------------------------------ */
 
   function boot() {
-    var st0 = null, how = "direct", info, rec;
+    var st0 = null, how = "direct", info, rec, tab = null, same = false;
     try { st0 = window.history.state; } catch (e) { st0 = null; }
     try {
       var ne = window.performance && window.performance.getEntriesByType ? window.performance.getEntriesByType("navigation")[0] : null;
@@ -2609,13 +3255,32 @@
 
     lastRaw = lsGet(KEY);
     S = parseFile(lastRaw);
+    if (!S && !storageOK) S = parseFile(ssGet(KEY));     /* the browser keeps nothing, but this tab has not been closed */
     if (S && !hasFile()) S = null;
     info = readLink();
     if (info.present && !info.file) notice = INCOMPLETE;
     else if (info.file) consider(info.file, how, true);
+    stillOpen = openRead();
     seen();
     view = { name: home(), p: {} };
+    /* a reload, or the browser bringing the tab back: the person lands on the form they were on, with their answers */
+    if (how === "history") tab = tabLoad();
+    same = !!tab && (tab.created || null) === (S && hasFile() ? S.created : null);
+    if (same) {
+      SESSION = tab.s;
+      keyN = Math.max(keyN, Math.floor(Number(tab.n) || 0)) + 20;
+      if (tab.drafts && typeof tab.drafts === "object" && !Array.isArray(tab.drafts)) drafts = tab.drafts;
+      if (tab.made && typeof tab.made === "object" && !Array.isArray(tab.made)) made = tab.made;
+      if (tab.run === run && Array.isArray(tab.trail)) trail = tab.trail.map(function (x) { return typeof x === "string" ? x : ""; });
+      if (tab.ret && typeof tab.ret === "object" && !away && hasFile()) { away = true; awayInfo = tab.ret; }
+      else if (!(info.present && !info.file) && !other && !away) {   /* a reload of Keep your file arrives with that form's own link */
+        if (st0 && st0.s === SESSION && st0.run === run) view = viewFrom(st0);
+        else if (tab.run === run && tab.i === pos) view = viewFrom({ v: tab.v, s: tab.s });
+        if (tab.text && typeof tab.text === "object" && tab.text.vals && tab.text.at === pos + "/" + view.name) { tabText = tab.text; tabFill = true; }
+      }
+    }
     remember();
+    mirror();
     render(true);
   }
 
@@ -2649,55 +3314,53 @@
     if (isHome(view.name) && wasHome && to < from && skips < 80) {
       /* this entry would show the same form again: Back keeps going instead of seeming to do nothing */
       skips++;
-      holdLink = false; strip(); remember();
+      strip(); remember();
       skipTimer = setTimeout(function () { skipTimer = 0; skips = 0; mirror(); }, 500);
       try { window.history.back(); } catch (e4) { /* nothing behind */ }
       return;
     }
     skips = 0;
-    holdLink = false;
     remember();
-    mirror();                                /* the address bar always carries the file as it is now */
+    mirror();                                /* bare, unless this entry is Keep your file */
     render(true);
   });
   window.addEventListener("hashchange", function () {
     var st = null, info, k;
     try { st = window.history.state; } catch (e) { st = null; }
     if (st) return;                          /* Back or Forward: popstate has dealt with it */
-    /* a new address in this tab: the browser made a new entry, and the one before it kept its link */
+    /* a new address in this tab: the browser made a new entry, and the one before it kept its link if it was Keep your file */
+    info = readLink();                       /* read before anything else can clean the address */
     if (linked) stale[pos] = 1;
     pos++;
     for (k in stale) if (Number(k) >= pos) delete stale[k];
     trail.length = pos; ahead = false;
     noteHist();
+    stopTimers();
+    view = { name: home(), p: {} }; transient = {};
     sync();
-    info = readLink();
     linked = info.present;
-    holdLink = false;
     if (info.present && !info.file) notice = INCOMPLETE;
     else if (info.file) consider(info.file, "direct", false);
     seen();
-    stopTimers();
     view = { name: home(), p: {} }; transient = {};
     remember();
-    if (!(info.present && !info.file && !hasFile())) mirror();
+    mirror();
     render(true);
   });
   window.addEventListener("storage", function (e) {
     if (e.key === KEY || e.key === null) sync();
   });
-  /* Leaving for another page: the entry left behind in this tab's history does not keep the file, as long as the
-   * browser's own storage has it. (Where storage is blocked the link is the only copy, and it stays.) */
+  /* Leaving for another page: the entry left behind in this tab's history never keeps the file. */
   window.addEventListener("pagehide", function () {
-    if (!storageOK || holdLink || !S || !hasFile() || lsGet(KEY) == null) return;
     strip();
     leaving = true;
   });
   window.addEventListener("pageshow", function (e) {
     leaving = false;
     if (!e.persisted) return;
-    if (!sync() && hasFile()) mirror();
+    if (!sync()) mirror();
   });
+  document.addEventListener("input", tabNote, true);
   document.addEventListener("visibilitychange", function () {
     var vis = document.visibilityState === "visible", was = away;
     sync();
