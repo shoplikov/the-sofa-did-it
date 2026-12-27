@@ -39,3 +39,9 @@
 .q .plain { margin-top: 5px; }
 .field > .plain { margin-top: 8px; }
 .sheet .label + .plain { margin: -3px 0 7px; }
+
+/* ---------- round 3: something else, and the limits line ---------- */
+.s-q-res .field + .label { margin-top: 20px; }
+.chips.nearest { margin-top: 10px; }
+.s-report .finding + .finding { margin-top: 12px; }
+.care.limits { border-left-style: double; border-left-width: 6px; }

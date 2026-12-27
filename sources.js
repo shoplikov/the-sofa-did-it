@@ -136,6 +136,24 @@ window.BUREAU_SOURCES = [
     year: 2010,
     url: "https://api.crossref.org/works/10.1002/ejsp.674",
     note: "A study of 96 volunteers, 82 of whom gave enough data, using self-reported automaticity and read in abstract only; it covers a single missed opportunity, not a gap of several days."
+  },
+  {
+    id: "S15",
+    line: "The World Health Organization describes nicotine as highly addictive, and states that counselling and medication can more than double a tobacco user's chance of successful quitting.",
+    quote: "Counselling and medication can more than double a tobacco user\u2019s chance of successful quitting.",
+    source: "World Health Organization. Tobacco and nicotine, fact sheet.",
+    year: 2026,
+    url: "https://www.who.int/news-room/fact-sheets/detail/tobacco",
+    note: "The same page says \"Nicotine is highly addictive and harmful\". It is a summary for the public and does not say which medicine suits whom; a pharmacist or doctor can."
+  },
+  {
+    id: "S16",
+    line: "The NHS lists the withdrawal symptoms of alcohol: anxiety, difficulty sleeping, feeling and being sick, a racing heartbeat, sweating and shaking, hallucinations, confusion and seizures.",
+    quote: "If you stop drinking or cut down, you may get withdrawal symptoms. This is a sign your body is dependent on alcohol.",
+    source: "NHS. Alcohol-use disorder.",
+    year: 2026,
+    url: "https://www.nhs.uk/conditions/alcohol-use-disorder/",
+    note: "Guidance written for patients in the United Kingdom, last reviewed on 24 April 2026. Services and telephone numbers differ in other countries."
   }
 ];
 

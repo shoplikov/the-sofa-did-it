@@ -476,6 +476,9 @@
     if (c && c.title) return String(c.title);
     return m.title ? String(m.title) : 'Modification';
   }
+  // redacted: a modification the person wrote is their own words too, and only its number is drawn
+  var OWN_WORDS = "in the pilot's own words";
+  function ownWords(m) { return !!(m && m.custom && m.custom.title); }
   function modKind(m) {
     if (!m) return '';
     var c = deckCard(m.card);
@@ -823,7 +826,7 @@
     var d = { form: f.form === undefined ? 'FORM 7' : f.form, lines: [], redactAll: covered, address: f.address };
 
     var no = f.no != null ? String(f.no) : (rep ? String(rep.no || '') : '');
-    d.heading = f.heading ? up(f.heading) : (/^\d{2}-\d{3,}$/.test(no) || !no ? (pre ? 'PRE-FLIGHT ORDER NO. ' : 'INVESTIGATION NO. ') + no : up(no));
+    d.heading = f.heading ? up(f.heading) : (/^\d{2}-\d{3,}$/.test(no) || !no ? (pre ? (f.inFlight ? 'ORDERED IN FLIGHT, NO. ' : 'PRE-FLIGHT ORDER NO. ') : 'INVESTIGATION NO. ') + no : up(no));
     d.date = f.date != null ? fmtDate(f.date) : (rep ? fmtDate(rep.date) : fmtDate(new Date()));
 
     var lines = [];
@@ -839,15 +842,15 @@
       if (words) lines.push({ label: 'SUBJECT', value: '"' + words + '"' });
       else lines.push({ label: 'SUBJECT', value: 'NOT STATED', open: true });   // nothing was typed: nothing to bar
       if (flight) lines.push({ label: 'CATEGORY', value: up(areaLabel(flight)), bar: covered && isCovered(flight) });
-      if (pre) lines.push({ label: 'TAKE-OFF', value: flight && toDate(flight.started) ? fmtDate(flight.started) : 'DATE NOT RECORDED' });
+      if (pre) lines.push({ label: f.inFlight ? 'TOOK OFF' : 'TAKE-OFF', value: flight && toDate(flight.started) ? fmtDate(flight.started) : 'DATE NOT RECORDED' });
       else if (rep.airborne != null && rep.airborne !== '') lines.push({ label: 'AIRBORNE', value: AIRBORNE[rep.airborne] || up(rep.airborne) });
-      else if (rep.kind === 'crash' && flight && toDate(flight.started) && toDate(flight.downAt || rep.date)) lines.push({ label: 'AIRBORNE', value: 'FROM ' + fmtDate(flight.started, false) + ' TO ' + fmtDate(flight.downAt || rep.date, false) });
+      else if (rep.kind === 'crash' && flight && toDate(flight.started) && toDate(flight.downAt || rep.date)) lines.push({ label: 'AIRBORNE', value: 'TOOK OFF ' + fmtDate(flight.started, false) + '. REPORTED DOWN ' + fmtDate(rep.date || flight.downAt, false) + '.' });
       else lines.push({ label: 'AIRBORNE', value: 'NOT RECORDED' });
       if (rep.cause) lines.push({ label: pre ? 'LIKELIEST CAUSE' : 'PROBABLE CAUSE', value: causeName(rep.cause) });
       if (!notmine) lines.push({ label: 'CONTRIBUTING FACTOR', value: rep.cause2 ? causeName(rep.cause2) : 'NONE ENTERED' });
       if (!pre) {
         var prior = [];
-        for (var p = 0; p < reports.length; p++) { if (reports[p] === rep) break; if (reports[p] && reports[p].cause && reports[p].kind !== 'preflight') prior.push(reports[p]); }
+        for (var p = 0; p < reports.length; p++) { if (reports[p] === rep) break; if (reports[p] && reports[p].cause && reports[p].kind !== 'preflight' && reports[p].flight === rep.flight) prior.push(reports[p]); }
         prior = prior.slice(-3);
         if (prior.length) lines.push({ label: 'PRIOR FINDINGS', value: prior.map(function (x) { return causeName(x.cause) + ' (' + x.no + ')'; }).join(', ') });
       }
@@ -863,7 +866,7 @@
 
     d.findingHead = f.findingHead ? up(f.findingHead) : (pre && f.finding == null ? 'ORDER' : 'FINDING');
     d.finding = f.finding != null ? String(f.finding)
-      : pre ? 'The Bureau accepts January energy in one form only: installed modifications.'
+      : pre ? (f.inFlight ? 'The Bureau orders one more modification to the airframe, in flight.' : 'The Bureau accepts January energy in one form only: installed modifications.')
         : (rep && CAUSES[rep.cause] ? CAUSES[rep.cause][1] : '');
     // the same cause as an earlier report: say so, as the screen does
     d.repeat = '';
@@ -872,9 +875,11 @@
       var hit = null, wasIn = false, wasOrdered = false;
       for (var q = 0; q < reports.length; q++) {
         if (reports[q] === rep) break;
-        if (reports[q] && (reports[q].cause === rep.cause || reports[q].cause2 === rep.cause)) {
+        // the same flight only, as on the screen: another flight's history is not this one's
+        if (reports[q] && reports[q].kind !== 'preflight' && reports[q].flight === rep.flight && (reports[q].cause === rep.cause || reports[q].cause2 === rep.cause)) {
           hit = reports[q];
           var hm = byId(state.mods, hit.mod);
+          if (hm && hm.flight !== rep.flight) hm = null;
           if (hm && toDate(hm.installedAt)) wasIn = true; else if (hm) wasOrdered = true;
         }
       }
@@ -890,7 +895,7 @@
     d.modHead = f.modHead ? up(f.modHead) : (own || mod ? (rep && rep.bolt ? 'ONE MORE BOLT ORDERED' : 'MODIFICATION ORDERED') : (notmine ? 'ORDER' : 'MODIFICATION'));
     d.modNo = f.modNo != null ? up(f.modNo) : (!own && mod && mod.n != null ? modNo(mod) : '');
     // a modification of a flight that is covered on screen would name it: with the subject redacted, its title is not drawn
-    d.modTitle = own ? String(f.modTitle) : (mod ? (covered && isCovered(flight) ? 'COVERED' : modTitle(mod)) : (notmine ? 'NO MODIFICATION ORDERED.' : (rep ? 'NONE ORDERED YET.' : '')));
+    d.modTitle = own ? String(f.modTitle) : (mod ? (covered && isCovered(flight) ? 'COVERED' : covered && ownWords(mod) ? 'I' + OWN_WORDS.slice(1) : modTitle(mod)) : (notmine ? 'NO MODIFICATION ORDERED.' : (rep ? 'NONE ORDERED YET.' : '')));
     var kind = f.kind != null ? f.kind : (own ? '' : modKind(mod));
     d.modNote = KINDS[kind] || up(kind || '');
     d.stamp = f.stamp !== undefined ? parseStamp(f.stamp) : (own ? null : (mod ? modStamp(mod) : (notmine ? { word: 'RELEASED WITH HONOUR', sub: rep ? fmtShort(rep.date) : '' } : null)));
@@ -969,8 +974,8 @@
           var st = f.status === 'airborne' ? 'AIRBORNE.' + when(f.started, ' Took off ') + (toDate(f.started) ? '.' : '') + (toDate(f.resumedAt) ? ' Back in the air ' + fmtLow(f.resumedAt) + '.' : '')
             : f.status === 'landed' ? (f.released ? 'RELEASED WITH HONOUR' : 'LANDED WITH HONOUR') + when(f.landedAt || f.downAt, ' ') + '.'
               : f.never && !toDate(f.downAt) ? 'DID NOT TAKE OFF.'
-                : toDate(f.downAt) ? 'WENT DOWN' + when(f.downAt, ' ') + '.'
-                  : reportedLater(f) ? 'WENT DOWN. Reported ' + fmtLow(reportedLater(f).date) + '.'
+                : toDate(f.downAt) ? 'REPORTED DOWN' + when(f.downAt, ' ') + '.'
+                  : reportedLater(f) ? 'REPORTED DOWN ' + fmtLow(reportedLater(f).date) + '.'
                     : 'WENT DOWN before this file was opened.';
           d.lines.push(areaLabel(f) + ': ' + st); // the person's own words are never drawn unless the app passes them
         });
@@ -982,6 +987,13 @@
     if (Array.isArray(o.mods)) d.mods = o.mods.map(function (m) { return m ? { title: String(m.title == null ? '' : m.title), note: m.kind ? (KINDS[m.kind] || up(m.kind)) : (m.note ? String(m.note) : ''), stamp: parseStamp(m.stamp) } : null; }).filter(Boolean);
     else if (!Array.isArray(o.lines)) d.mods = mods.filter(function (m) { return m && m.status === 'installed'; }).map(function (m) {
       return { title: modNo(m) + '  ' + modTitle(m), note: KINDS[modKind(m)] || '', stamp: modStamp(m) };
+    });
+    // redacted unless the caller says redact: false, as in the report
+    if (o.redact !== false) mods.forEach(function (m) {
+      if (!ownWords(m)) return;
+      var typed = modNo(m) + '  ' + modTitle(m);
+      d.lines = d.lines.map(function (l) { return l.split(typed).join(modNo(m) + ' (' + OWN_WORDS + ')'); });
+      d.mods.forEach(function (x) { if (x.title === typed) x.title = modNo(m) + ': ' + OWN_WORDS; });
     });
     d.modsTitle = o.modsTitle ? up(o.modsTitle) : '';
     return d;
@@ -1055,7 +1067,8 @@
     return out.join('\r\n');
   }
 
-  function ics(state, baseUrl) {
+  // one: a Date. Then the file holds that single day and nothing else.
+  function ics(state, baseUrl, one) {
     var now = new Date(), y = now.getFullYear(), m = now.getMonth();
     var url = String(baseUrl == null ? '' : baseUrl).replace(/[\u0000-\u001f\u007f]/g, '').trim();
     var cur = y * 12 + m, end = 2027 * 12 + 5, days = [], k;
@@ -1064,18 +1077,20 @@
       for (k = cur + 1; k <= end; k++) days.push({ y: Math.floor(k / 12), m: k % 12, d: 1 });
       days.push({ y: 2027, m: 5, d: 30, last: true });
     }
+    if (one) days = [{ y: one.getFullYear(), m: one.getMonth(), d: one.getDate(), one: true }];
     var stamp = now.getUTCFullYear() + pad2(now.getUTCMonth() + 1) + pad2(now.getUTCDate()) + 'T' +
       pad2(now.getUTCHours()) + pad2(now.getUTCMinutes()) + pad2(now.getUTCSeconds()) + 'Z';
-    var desc = 'One question per modification. Any answer is acceptable. Nothing is owed.' + (url ? ' ' + url : '');
+    var desc = one ? (url ? url + ' ' : '') + 'Nothing is owed. Open it if something went down.'
+      : 'One question per modification. Any answer is acceptable. Nothing is owed.' + (url ? ' ' + url : '');
     var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//The Sofa Did It//Bureau of Fallen Resolutions//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
     days.forEach(function (e) {
       var next = new Date(e.y, e.m, e.d + 1);
       L.push('BEGIN:VEVENT');
-      L.push('UID:' + (e.last ? 'final-report-' : 'inspection-') + ymd(e.y, e.m, e.d) + '@thesofadidit');
+      L.push('UID:' + (e.last ? 'final-report-' : e.one ? 'one-date-' : 'inspection-') + ymd(e.y, e.m, e.d) + '@thesofadidit');
       L.push('DTSTAMP:' + stamp);
       L.push('DTSTART;VALUE=DATE:' + ymd(e.y, e.m, e.d));
       L.push('DTEND;VALUE=DATE:' + ymd(next.getFullYear(), next.getMonth(), next.getDate()));
-      L.push('SUMMARY:' + icsText(e.last ? 'Bureau: final report' : 'Bureau inspection (the modifications, not the pilot)'));
+      L.push('SUMMARY:' + icsText(e.one ? 'The sofa did it: is it still there?' : e.last ? 'Bureau: final report' : 'Bureau inspection (the modifications, not the pilot)'));
       L.push('DESCRIPTION:' + icsText(desc));
       if (/^https?:\/\/\S+$/i.test(url)) L.push('URL:' + url);
       L.push('TRANSP:TRANSPARENT');

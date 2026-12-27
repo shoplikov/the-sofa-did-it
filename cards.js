@@ -89,7 +89,8 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "",
   "why": "The thumb goes to its usual place on the screen and lands on a ten-minute class.",
-  "find": "Notifications"
+  "find": "Notifications",
+  "best": true
  },
  {
   "id": "move-04",
@@ -452,7 +453,8 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "a music app",
   "why": "The outing has an end that can be heard: the last song stops at the front door.",
-  "find": ""
+  "find": "",
+  "best": true
  },
  {
   "id": "move-16",
@@ -482,7 +484,8 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "a hot-water radiator",
   "why": "The first thing the arms meet on a cold evening is a warm sleeve, with a glove in it.",
-  "find": ""
+  "find": "",
+  "best": true
  },
  {
   "id": "move-17",
@@ -510,7 +513,8 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "slippers or house shoes",
   "why": "The hand that goes for the slippers now picks up both trainers first.",
-  "find": ""
+  "find": "",
+  "best": true
  },
  {
   "id": "move-18",
@@ -776,7 +780,8 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "a saved list in a video app",
   "why": "The saved list holds one class, so nothing is chosen before pressing play.",
-  "find": "Watch later (in the video app)"
+  "find": "Watch later (in the video app)",
+  "best": true
  },
  {
   "id": "move-27",
@@ -958,7 +963,8 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "an exercise mat; floor beside the bed",
   "why": "The feet land on the mat on every way into bed and every way out.",
-  "find": ""
+  "find": "",
+  "best": true
  },
  {
   "id": "move-33",
@@ -1129,7 +1135,8 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "",
   "why": "One press at the door sets the whole distance: out until it sounds, then back.",
-  "find": ""
+  "find": "",
+  "best": true
  },
  {
   "id": "move-39",
@@ -1218,7 +1225,8 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "",
   "why": "One press starts a session that ends by itself, at any hour, with nothing to choose.",
-  "find": ""
+  "find": "",
+  "best": true
  },
  {
   "id": "move-42",
@@ -1301,7 +1309,8 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "",
   "why": "The warm layer waits on the mat itself, so a cold room needs no visit to the drawer.",
-  "find": ""
+  "find": "",
+  "best": true
  },
  {
   "id": "move-45",
@@ -1355,7 +1364,8 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "a takeaway app",
   "why": "The next order must begin with a password, a card number and an address.",
-  "find": "Location or App permissions"
+  "find": "Location or App permissions",
+  "best": true
  },
  {
   "id": "food-02",
@@ -1383,7 +1393,8 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "a takeaway app",
   "why": "The phone stays silent about offers and speaks only when an order is on its way.",
-  "find": "Notifications"
+  "find": "Notifications",
+  "best": true
  },
  {
   "id": "food-03",
@@ -1504,7 +1515,8 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "a supermarket app account",
   "why": "A bad week's shopping is now one saved list, with nothing left to choose.",
-  "find": ""
+  "find": "",
+  "best": true
  },
  {
   "id": "food-07",
@@ -1683,7 +1695,8 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "a kitchen of one's own",
   "why": "At any hour the eye meets a shelf of five-minute meals, with the bowl already out.",
-  "find": ""
+  "find": "",
+  "best": true
  },
  {
   "id": "food-13",
@@ -1712,7 +1725,8 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "a box or bag that closes; packets that need only hot water",
   "why": "After any shift a bowl, a spoon and a meal are one lid away, with only a kettle to wait for.",
-  "find": ""
+  "find": "",
+  "best": true
  },
  {
   "id": "food-14",
@@ -2840,7 +2854,8 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "card controls in the bank app, its passcode",
   "why": "A website or app that tries this card now gets a refusal from the bank.",
-  "find": "Card controls or Online payments"
+  "find": "Card controls or Online payments",
+  "best": true
  },
  {
   "id": "money-14",
@@ -3138,7 +3153,8 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "a bank app with lockable pots",
   "why": "Until that date the bank's own lock stands between the hand and the pot.",
-  "find": "Lock pot or Withdrawal lock"
+  "find": "Lock pot or Withdrawal lock",
+  "best": true
  },
  {
   "id": "money-24",
@@ -3661,7 +3677,8 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "online banking, a savings account",
   "why": "The bank now moves a small sum every week, whichever day the pay arrives.",
-  "find": "Standing order or Scheduled transfer"
+  "find": "Standing order or Scheduled transfer",
+  "best": true
  },
  {
   "id": "money-42",
@@ -4341,7 +4358,8 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "",
   "why": "The list is now one thin book; the rest of the pile is out of sight on a high shelf.",
-  "find": "Reading goal, or Reading Challenge"
+  "find": "Reading goal, or Reading Challenge",
+  "best": true
  },
  {
   "id": "phone-23",
@@ -4684,7 +4702,8 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "a book app; a free one will do",
   "why": "The place on the screen where the feed's icon was now opens a book.",
-  "find": ""
+  "find": "",
+  "best": true
  },
  {
   "id": "phone-35",
@@ -4832,7 +4851,8 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "a streaming profile",
   "why": "At the credits the next episode no longer starts; going on takes a press.",
-  "find": "Autoplay"
+  "find": "Autoplay",
+  "best": true
  },
  {
   "id": "sleep-04",
@@ -4890,7 +4910,8 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "",
   "why": "The hand lifts the phone and the cable stops it before the pillow.",
-  "find": ""
+  "find": "",
+  "best": true
  },
  {
   "id": "sleep-06",
@@ -5324,7 +5345,8 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "a bed to oneself, usable either way round",
   "why": "The phone now sounds from the far end of the bed; no hand reaches it lying down.",
-  "find": ""
+  "find": "",
+  "best": true
  },
  {
   "id": "sleep-21",
@@ -5559,7 +5581,8 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "",
   "why": "An eye that opens at night now finds no hour to count from.",
-  "find": "Always-on display"
+  "find": "Always-on display",
+  "best": true
  },
  {
   "id": "sleep-29",
@@ -5973,7 +5996,8 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "something left half finished",
   "why": "After a gap, the eye meets three lines that say where things stopped.",
-  "find": ""
+  "find": "",
+  "best": true
  },
  {
   "id": "make-07",
@@ -6392,7 +6416,8 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "a paper book; a phone that charges by cable",
   "why": "The hand that lifts the phone uncovers the book underneath it.",
-  "find": ""
+  "find": "",
+  "best": true
  },
  {
   "id": "make-21",
@@ -6420,7 +6445,8 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "an instrument that lives in a case and mostly stays home",
   "why": "The case is full of jumpers, so the instrument stays out where the hand meets it.",
-  "find": ""
+  "find": "",
+  "best": true
  },
  {
   "id": "make-22",
@@ -6476,7 +6502,8 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "a chair or stool of one's own, without arms",
   "why": "A seat already faces the instrument; sitting down there puts it within reach.",
-  "find": ""
+  "find": "",
+  "best": true
  },
  {
   "id": "make-24",
@@ -7344,7 +7371,8 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "",
   "why": "The top of the chat list now shows two names; everything else sits below them.",
-  "find": ""
+  "find": "",
+  "best": true
  },
  {
   "id": "people-09",
@@ -7667,7 +7695,8 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "a workplace or college chat with open channels",
   "why": "Messages from colleagues about something other than work now arrive by themselves.",
-  "find": ""
+  "find": "",
+  "best": true
  },
  {
   "id": "people-20",
@@ -8255,7 +8284,8 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "an online account with that sender",
   "why": "That sender's routine letters now arrive as email and never join the pile.",
-  "find": "Paperless or Paper-free"
+  "find": "Paperless or Paper-free",
+  "best": true
  },
  {
   "id": "home-02",
@@ -8315,7 +8345,8 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "a mail account that opens in a browser",
   "why": "Mail from the three senders with deadlines now arrives already starred.",
-  "find": "Filters or Rules"
+  "find": "Filters or Rules",
+  "best": true
  },
  {
   "id": "home-04",
@@ -8614,7 +8645,8 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "a backlog of own sealed post, a laptop",
   "why": "The letters are open and lie on the laptop; its next use starts by lifting them.",
-  "find": ""
+  "find": "",
+  "best": true
  },
  {
   "id": "home-14",
@@ -9025,7 +9057,8 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "",
   "why": "Filing is now one movement: the paper goes on top, and no category has to be chosen.",
-  "find": ""
+  "find": "",
+  "best": true
  },
  {
   "id": "home-28",
@@ -9055,7 +9088,8 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "a clothes peg or strong clip",
   "why": "The eye meets the outgoing paper at the door, where the hand is already leaving.",
-  "find": ""
+  "find": "",
+  "best": true
  },
  {
   "id": "home-29",
@@ -9085,7 +9119,8 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "own phone or computer, with a screen lock",
   "why": "The next visit to the portal starts with a saved password that has been proved to work.",
-  "find": ""
+  "find": "",
+  "best": true
  },
  {
   "id": "home-30",
@@ -9551,93 +9586,6 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "stop-01",
-  "areas": [
-   "stop"
-  ],
-  "fits": [
-   "alcohol"
-  ],
-  "flags": [
-   "cond"
-  ],
-  "causes": [
-   "reach",
-   "sofa"
-  ],
-  "kind": "stops",
-  "minutes": 6,
-  "low": false,
-  "title": "Shelf bottles zipped into the suitcase, handle side to the wall",
-  "steps": [
-   "Collect the sealed bottles and cans from the shelf, the rack, the cupboard and the floor. Own ones only.",
-   "Lay them in the suitcase, a towel between layers. Zip it fully round.",
-   "Put it back where the luggage is kept, at floor level, handle side to the wall."
-  ],
-  "bolt": "Stand the shoe boxes or the spare duvet in front of it. Retrieval now begins with moving luggage.",
-  "message": "",
-  "needs": "a suitcase",
-  "why": "The hand that wants a bottle meets a wall of luggage, a zip and a towel first.",
-  "find": ""
- },
- {
-  "id": "stop-02",
-  "areas": [
-   "stop"
-  ],
-  "fits": [
-   "alcohol"
-  ],
-  "flags": [],
-  "causes": [
-   "reach",
-   "work",
-   "sofa"
-  ],
-  "kind": "stops",
-  "minutes": 3,
-  "low": false,
-  "title": "Fridge bottles rehoused on the wardrobe floor: nothing waits cold",
-  "steps": [
-   "Take the bottles and cans out of the fridge: door shelf, salad drawer, the back. Own ones only.",
-   "Stand them on the wardrobe floor, behind the shoes, at room temperature.",
-   "Fill the gap in the fridge at once: spread the jars, the vegetables and the leftovers into it."
-  ],
-  "bolt": "Stand milk, sauces and jars along the door shelf, touching. No bottle-height space is left there.",
-  "message": "",
-  "needs": "",
-  "why": "The fridge door opens on jars; the bottles stand warm in another room, behind the shoes.",
-  "find": ""
- },
- {
-  "id": "stop-03",
-  "areas": [
-   "stop"
-  ],
-  "fits": [
-   "alcohol"
-  ],
-  "flags": [],
-  "causes": [
-   "reach",
-   "sofa"
-  ],
-  "kind": "stops",
-  "minutes": 5,
-  "low": false,
-  "title": "Shelf bottles behind the books on the lowest shelf, labels to the wall",
-  "steps": [
-   "Empty the lowest shelf of a bookcase, or of a cupboard with a door, that nobody else uses.",
-   "Stand the sealed bottles at the back, labels to the wall. Put the books back in front, spines out.",
-   "The rack or tray the bottles stood on goes on top of the wardrobe, empty."
-  ],
-  "bolt": "Put the heaviest books in front: the atlas, the dictionary, the cookery books.",
-  "message": "",
-  "needs": "a bookcase or cupboard that nobody else uses",
-  "why": "The eye crossing the room meets book spines; a bottle now begins with lifting out an atlas.",
-  "find": ""
- },
- {
   "id": "stop-04",
   "areas": [
    "stop"
@@ -9797,7 +9745,9 @@ window.BUREAU_CARDS = [
   "fits": [
    "alcohol"
   ],
-  "flags": [],
+  "flags": [
+   "person"
+  ],
   "causes": [
    "company",
    "work",
@@ -9826,7 +9776,9 @@ window.BUREAU_CARDS = [
   "fits": [
    "alcohol"
   ],
-  "flags": [],
+  "flags": [
+   "person"
+  ],
   "causes": [
    "phone",
    "company"
@@ -9885,8 +9837,7 @@ window.BUREAU_CARDS = [
   ],
   "flags": [],
   "causes": [
-   "trip",
-   "reach"
+   "trip"
   ],
   "kind": "stops",
   "minutes": 4,
@@ -9986,7 +9937,8 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "",
   "why": "The hand reaching out from the evening seat meets a lamp and a book; no free space is left.",
-  "find": ""
+  "find": "",
+  "best": true
  },
  {
   "id": "stop-16",
@@ -10013,7 +9965,8 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "a GP or family doctor with a website",
   "why": "The surgery's form now opens with one press on a plain icon; nothing has been sent to anyone.",
-  "find": "Add to Home Screen"
+  "find": "Add to Home Screen",
+  "best": true
  },
  {
   "id": "stop-17",
@@ -10125,7 +10078,8 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "a suitcase",
   "why": "Pack and flame are two zips and a wardrobe apart; the hand has to make both journeys.",
-  "find": ""
+  "find": "",
+  "best": true
  },
  {
   "id": "stop-21",
@@ -10425,8 +10379,7 @@ window.BUREAU_CARDS = [
    "stop"
   ],
   "fits": [
-   "alcohol",
-   "smoke"
+   "alcohol"
   ],
   "flags": [
    "cond"
@@ -10456,11 +10409,11 @@ window.BUREAU_CARDS = [
    "stop"
   ],
   "fits": [
-   "alcohol",
-   "smoke"
+   "alcohol"
   ],
   "flags": [
-   "common"
+   "common",
+   "person"
   ],
   "causes": [
    "trip",
@@ -10488,8 +10441,7 @@ window.BUREAU_CARDS = [
    "stop"
   ],
   "fits": [
-   "alcohol",
-   "smoke"
+   "alcohol"
   ],
   "flags": [
    "person",
@@ -10521,8 +10473,7 @@ window.BUREAU_CARDS = [
    "stop"
   ],
   "fits": [
-   "alcohol",
-   "smoke"
+   "alcohol"
   ],
   "flags": [
    "cond"
@@ -10630,7 +10581,8 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "a console of one's own, on a television",
   "why": "The controller now starts the console alone; the screen stays dark until its own remote is found.",
-  "find": "HDMI"
+  "find": "HDMI",
+  "best": true
  },
  {
   "id": "stop-38",
@@ -11637,6 +11589,254 @@ window.BUREAU_CARDS = [
   "find": "Media auto-download"
  },
  {
+  "id": "stop-72",
+  "areas": [
+   "stop"
+  ],
+  "fits": [
+   "alcohol",
+   "smoke"
+  ],
+  "flags": [],
+  "causes": [
+   "work",
+   "reach",
+   "faded",
+   "chaos"
+  ],
+  "kind": "stops",
+  "minutes": 3,
+  "low": true,
+  "title": "The way home saved again, along the street without that shop",
+  "steps": [
+   "Open the maps app. Set the route from work, or the last stop of the day, to home.",
+   "Drag the line, or add one stop, until it no longer passes the usual shop. A longer way is allowed.",
+   "Save or pin it, and name it HOME."
+  ],
+  "bolt": "Delete the old route from Recents, so the app offers only this one.",
+  "message": "",
+  "needs": "a maps app",
+  "why": "The usual counter is no longer on the way; reaching it now takes a detour.",
+  "find": "Saved, or Pinned"
+ },
+ {
+  "id": "stop-73",
+  "areas": [
+   "stop"
+  ],
+  "fits": [
+   "alcohol"
+  ],
+  "flags": [],
+  "causes": [
+   "sofa",
+   "reach",
+   "alone",
+   "dark"
+  ],
+  "kind": "starts",
+  "minutes": 5,
+  "low": false,
+  "title": "Eye-level shelf given to tea, cordial and the one good glass",
+  "steps": [
+   "Clear the shelf that is met first when the cupboard opens.",
+   "Stand the tea, the cordial or fizzy water, and the best glass in the house on it.",
+   "Set the kettle beside it, filled once."
+  ],
+  "bolt": "Put a second box of the tea behind the first, so the shelf does not empty in a week.",
+  "message": "",
+  "needs": "a cupboard shelf of one's own",
+  "why": "The hand that goes for a glass in the evening finds something ready to pour.",
+  "find": ""
+ },
+ {
+  "id": "stop-74",
+  "areas": [
+   "stop"
+  ],
+  "fits": [
+   "smoke"
+  ],
+  "flags": [],
+  "causes": [
+   "reach",
+   "work",
+   "company",
+   "toobig",
+   "sofa",
+   "faded",
+   "chaos"
+  ],
+  "kind": "starts",
+  "minutes": 8,
+  "low": false,
+  "title": "Nicotine gum or lozenges in the pocket where the pack used to be",
+  "steps": [
+   "At any pharmacy, ask which nicotine gum, lozenge or patch suits the number smoked now.",
+   "Put it in the exact pocket the pack came out of.",
+   "The pack, if there still is one, goes to a bag or a drawer: a different place from the pocket."
+  ],
+  "bolt": "Put a second strip in the work coat or the bag, so no pocket is empty at the usual hour.",
+  "message": "",
+  "needs": "a pharmacy, and the price of one packet",
+  "why": "The hand goes to its usual pocket and finds nicotine there without the smoke.",
+  "find": ""
+ },
+ {
+  "id": "stop-75",
+  "areas": [
+   "stop"
+  ],
+  "fits": [
+   "smoke"
+  ],
+  "flags": [],
+  "causes": [
+   "toobig",
+   "faded",
+   "phone",
+   "alone",
+   "work",
+   "reach",
+   "company"
+  ],
+  "kind": "starts",
+  "minutes": 2,
+  "low": true,
+  "title": "One question for a pharmacist, saved on the phone, ready to show",
+  "steps": [
+   "Copy the message below into Notes. Put in the number smoked a day.",
+   "Search the maps app for a pharmacy on a route already walked. Save it.",
+   "At the counter the phone can be held up. Nothing has to be said aloud."
+  ],
+  "bolt": "Take a screenshot of the note and make it the lock screen until the question has been asked.",
+  "message": "I smoke about [number] a day and want to stop. Which nicotine patches, gum or tablets would suit me, and how are they used?",
+  "needs": "",
+  "why": "The question is already written; the counter needs a phone held up and no speech.",
+  "find": ""
+ },
+ {
+  "id": "stop-76",
+  "areas": [
+   "stop"
+  ],
+  "fits": [
+   "smoke"
+  ],
+  "flags": [],
+  "causes": [
+   "reach",
+   "company",
+   "sofa",
+   "work",
+   "alone"
+  ],
+  "kind": "stops",
+  "minutes": 4,
+  "low": true,
+  "title": "Every lighter given away: each cigarette now begins by asking for a light",
+  "steps": [
+   "Collect the lighters and matches: coat, bag, kitchen, car, balcony.",
+   "Give them to a neighbour, a colleague or a flatmate. Any left over are run empty and binned.",
+   "Keep one box of matches with the candles, at the back of the highest cupboard."
+  ],
+  "bolt": "Check the jacket worn at weekends. One forgotten lighter undoes the whole order.",
+  "message": "",
+  "needs": "",
+  "why": "A cigarette without a light has to wait until someone with a lighter is found.",
+  "find": ""
+ },
+ {
+  "id": "stop-77",
+  "areas": [
+   "stop"
+  ],
+  "fits": [
+   "smoke"
+  ],
+  "flags": [
+   "person",
+   "cohab"
+  ],
+  "causes": [
+   "company",
+   "sofa",
+   "reach"
+  ],
+  "kind": "stops",
+  "minutes": 5,
+  "low": false,
+  "title": "The flatmate's pack and lighter given a home: one lidded tin, in their room",
+  "steps": [
+   "Send the message below, or say it in the kitchen.",
+   "Hand over one tin with a lid, big enough for a pack, a lighter and the ashtray.",
+   "The tin lives in their room. The shared rooms then hold no smoking things at all."
+  ],
+  "bolt": "Take the ashtray off the shared balcony the same evening. An ashtray keeps a place open.",
+  "message": "Small favour: could your cigarettes and lighter live in your room for a while, in this tin? Not asking you to stop. I just do better when I do not see them.",
+  "needs": "a flatmate or partner who smokes",
+  "why": "The pack on the shared table is behind a lid, in a room that is not entered.",
+  "find": ""
+ },
+ {
+  "id": "stop-78",
+  "areas": [
+   "stop"
+  ],
+  "fits": [
+   "smoke"
+  ],
+  "flags": [
+   "person"
+  ],
+  "causes": [
+   "company",
+   "work"
+  ],
+  "kind": "stops",
+  "minutes": 2,
+  "low": true,
+  "title": "One message to the person who always holds out the pack",
+  "steps": [
+   "Choose the one person whose pack comes out first, at work or on a night out.",
+   "Send the message below. One person is enough.",
+   "Nothing is announced to anybody else."
+  ],
+  "bolt": "Send it a day or two before the next party, not on the way there.",
+  "message": "I am off cigarettes. Please do not offer me one, even if I ask nicely on a night out. That is the whole favour.",
+  "needs": "",
+  "why": "The pack that is always held out now has a reason to stay in its pocket.",
+  "find": ""
+ },
+ {
+  "id": "stop-79",
+  "areas": [
+   "stop"
+  ],
+  "fits": [
+   "smoke"
+  ],
+  "flags": [],
+  "causes": [
+   "work",
+   "company"
+  ],
+  "kind": "starts",
+  "minutes": 5,
+  "low": false,
+  "title": "A mug kept by the other door: the break has somewhere else to be",
+  "steps": [
+   "Choose a door, window or bench at work where nobody smokes.",
+   "Leave a mug or a water bottle there, with tea bags or whatever makes it worth the walk.",
+   "The break stays, at the same time and the same length. Only its address has changed."
+  ],
+  "bolt": "Tell one colleague where the mug lives. A break with company there keeps the address.",
+  "message": "",
+  "needs": "a workplace with a second spot for breaks",
+  "why": "The break is still taken, at a door where no pack comes out.",
+  "find": ""
+ },
+ {
   "id": "any-01",
   "areas": [
    "any"
@@ -12468,7 +12668,8 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "a streaming or video profile of one's own",
   "why": "When an episode ends, the screen stops and waits for a hand.",
-  "find": "Autoplay"
+  "find": "Autoplay",
+  "best": true
  },
  {
   "id": "any-32",
