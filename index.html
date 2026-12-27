@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#F3EFE6">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no, date=no, address=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sofa Did It">
+<meta name="description" content="A blameless crash investigation for your New Year's resolution. The pilot is never the cause.">
+<title>The Sofa Did It</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/courier-prime-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- uneven ink for the stamps: a blotchy mask and a slightly rough edge -->
+    <filter id="ink" x="-20%" y="-40%" width="140%" height="180%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045 0.07" numOctaves="2" seed="7" result="blot"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+      <feColorMatrix in="blot" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.4 0 0 0 2.25" result="blotmask"/>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 -3.2 0 0 2.75" result="grainmask"/>
+      <feComposite in="rough" in2="blotmask" operator="in" result="a"/>
+      <feComposite in="a" in2="grainmask" operator="in"/>
+    </filter>
+  </defs>
+</svg>
+<main id="app">
+  <noscript>
+    <p style="padding:24px 16px;font-family:'Courier New',Courier,monospace">THE SOFA DID IT. This form is filled in by a script, and scripts are switched off in this browser. Nothing leaves this phone either way.</p>
+  </noscript>
+</main>
+<div id="live" class="sr" role="status" aria-live="polite"></div>
+<script src="cards.js"></script>
+<script src="sources.js"></script>
+<script src="file.js"></script>
+<script src="app.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    try { navigator.serviceWorker.register("sw.js").then(function () {}, function () {}); } catch (e) {}
+  });
+}
+</script>
+</body>
+</html>

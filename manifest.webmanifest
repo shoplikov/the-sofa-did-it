@@ -1,0 +1,16 @@
+{
+  "name": "The Sofa Did It",
+  "short_name": "Sofa Did It",
+  "description": "A blameless crash investigation for a New Year's resolution. The pilot is never the cause.",
+  "lang": "en",
+  "dir": "ltr",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F3EFE6",
+  "theme_color": "#F3EFE6",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

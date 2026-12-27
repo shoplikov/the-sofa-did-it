@@ -1,0 +1,45 @@
+# The Sofa Did It
+
+A blameless crash investigation for a New Year's resolution that went down.
+
+The Bureau has two rules:
+
+1. The pilot is never the cause.
+2. "Try harder" is not a legal recommendation.
+
+So it names what actually brought the resolution down (usually a sofa), and orders one
+modification: a single act of ten minutes or less that changes a home, a phone or a
+standing arrangement, and that keeps working when nobody has any energy left. Do it,
+stamp it INSTALLED, shut the page.
+
+## Try it in two minutes
+
+Open the page on a phone. Tap "Open an investigation". Answer three questions with taps
+(typing is optional). Read the report. Pick one modification and do it.
+
+## What it is not
+
+- Not a habit tracker. It counts nothing: no streaks, no missed days.
+- Not a reminder service. It sends no notifications of any kind.
+- Not an account. There is no server. The file lives on the phone and inside its own link.
+
+## Privacy
+
+Everything stays on the device. The page makes no network requests after it has loaded:
+no analytics, no fonts from elsewhere, no backend. The whole file can be carried in the
+page's link (the part after `#`, which browsers do not send to servers), saved as an
+image, or shredded.
+
+## Honesty
+
+Every statement about how people behave is on the Sources screen with the study it came
+from, a quote, a link and its limits. The same screen lists what is not known. Nobody
+has tested whether this product changes anything by June.
+
+It handles sofas, not illnesses. Where a resolution involves addiction, an eating
+disorder or anyone's safety, a doctor or a helpline is the right investigator.
+
+## Files
+
+Static files, no build step, no dependencies. `cards.js` is the deck of modifications.
+Fonts: Courier Prime and Barlow Condensed, under the SIL Open Font License (see `fonts/`).
