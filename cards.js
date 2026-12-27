@@ -6,6 +6,191 @@ window.BUREAU_CARDS = [
    "move"
   ],
   "fits": [
+   "run"
+  ],
+  "flags": [],
+  "causes": [
+   "ill",
+   "trip",
+   "work",
+   "chaos",
+   "faded",
+   "toobig",
+   "alone",
+   "dark",
+   "sofa",
+   "phone"
+  ],
+  "kind": "starts",
+  "minutes": 2,
+  "low": true,
+  "title": "Trainers on the doormat now, for one run to the first corner and back",
+  "steps": [
+   "Stand the trainers on the doormat, toes to the door, a sock in each. Any old top will do.",
+   "Set one alarm for tomorrow, for getting up or getting home. Name it 'To the corner and back'.",
+   "When it sounds: shoes on, slowly to the first corner, turn round there. Walking it counts as the run."
+  ],
+  "bolt": "Hang the top on the door handle, so nothing has to be looked for in a drawer.",
+  "message": "",
+  "needs": "",
+  "why": "The run is as long as the street, and the shoes already stand where it starts.",
+  "find": "",
+  "back": true
+ },
+ {
+  "id": "move-02",
+  "areas": [
+   "move"
+  ],
+  "fits": [
+   "gym"
+  ],
+  "flags": [],
+  "causes": [
+   "ill",
+   "trip",
+   "work",
+   "chaos",
+   "faded",
+   "toobig",
+   "alone",
+   "dark",
+   "sofa",
+   "phone"
+  ],
+  "kind": "starts",
+  "minutes": 3,
+  "low": true,
+  "title": "The gym bag on the front door handle now, for one machine or one length",
+  "steps": [
+   "Put in the bag: shoes, a top, a towel, the entry card. For the pool: swimsuit, towel, lock.",
+   "Hang it on the front door handle, so the door cannot be opened without lifting it.",
+   "Tomorrow it goes along. One machine for five minutes, or one length, then the shower and home."
+  ],
+  "bolt": "Write 'ONE, THEN HOME' on a slip and put it in the shoe or the towel, where it is found on changing.",
+  "message": "",
+  "needs": "a gym or pool that still lets you in",
+  "why": "The bag is in the hand before the door opens, and the visit ends after one thing.",
+  "find": "",
+  "back": true
+ },
+ {
+  "id": "move-03",
+  "areas": [
+   "move"
+  ],
+  "fits": [
+   "homefit"
+  ],
+  "flags": [],
+  "causes": [
+   "ill",
+   "trip",
+   "work",
+   "chaos",
+   "faded",
+   "toobig",
+   "alone",
+   "dark",
+   "sofa",
+   "phone"
+  ],
+  "kind": "starts",
+  "minutes": 2,
+  "low": true,
+  "title": "One exercise on a slip on tomorrow's clothes: five slow ones, then dress",
+  "steps": [
+   "Pick one exercise done lying down or against a wall. Write its name and 'five, slowly' on a slip.",
+   "Lay tomorrow's clothes on a chair, the slip on top. Clear a floor space as long as the bed.",
+   "Tomorrow, before dressing: those five, or as many as go easily. Then dress. The session is closed."
+  ],
+  "bolt": "Tuck the slip into a sleeve or the waistband, so it cannot slide off in the night.",
+  "message": "",
+  "needs": "",
+  "why": "The clothes have to be picked up anyway, and the slip is lying on them.",
+  "find": "",
+  "back": true
+ },
+ {
+  "id": "move-04",
+  "areas": [
+   "move"
+  ],
+  "fits": [
+   "walk"
+  ],
+  "flags": [],
+  "causes": [
+   "ill",
+   "trip",
+   "work",
+   "chaos",
+   "faded",
+   "toobig",
+   "alone",
+   "dark",
+   "sofa",
+   "phone"
+  ],
+  "kind": "starts",
+  "minutes": 2,
+  "low": true,
+  "title": "A slip round the door key: once round the building before going in",
+  "steps": [
+   "Write 'Once round first' on a strip of paper. Fix it round the door key with tape or a rubber band.",
+   "Put the key back where it always goes.",
+   "Tomorrow, coming home, key in hand: one slow lap of the building or the block, then in. Slip off."
+  ],
+  "bolt": "No going out tomorrow: put the key on the breakfast plate. Out, one lap, back to the plate.",
+  "message": "",
+  "needs": "",
+  "why": "Coat and shoes are already on when the key comes out, so nobody has to leave a sofa.",
+  "find": "",
+  "back": true
+ },
+ {
+  "id": "move-05",
+  "areas": [
+   "move"
+  ],
+  "fits": [
+   "class"
+  ],
+  "flags": [],
+  "causes": [
+   "ill",
+   "trip",
+   "work",
+   "chaos",
+   "faded",
+   "toobig",
+   "alone",
+   "dark",
+   "sofa",
+   "phone"
+  ],
+  "kind": "starts",
+  "minutes": 3,
+  "low": true,
+  "title": "One place at the next class asked for now, by the door, ten minutes only",
+  "steps": [
+   "Find the class's number, page or last email. Send the message below, or book one single place.",
+   "Set an alarm one hour before the start. Name it 'Ten minutes, by the door'.",
+   "Put what is worn there in a bag by the front door. After ten minutes, leaving is allowed."
+  ],
+  "bolt": "Put the way there and the start time in the alarm's name too, so nothing has to be looked up.",
+  "message": "Hello, I'd like to come to the next class. I may only stay for the first part, so a spot near the door is ideal. Is there a place?",
+  "needs": "a class that still runs",
+  "why": "A place is held, the exit is close, and the visit asked for is ten minutes long.",
+  "find": "",
+  "back": true
+ },
+ {
+  "id": "move-06",
+  "areas": [
+   "move"
+  ],
+  "fits": [
    "gym",
    "class"
   ],
@@ -32,7 +217,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "move-02",
+  "id": "move-07",
   "areas": [
    "move"
   ],
@@ -64,7 +249,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "move-03",
+  "id": "move-08",
   "areas": [
    "move"
   ],
@@ -93,7 +278,7 @@ window.BUREAU_CARDS = [
   "best": true
  },
  {
-  "id": "move-04",
+  "id": "move-09",
   "areas": [
    "move"
   ],
@@ -123,7 +308,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "move-05",
+  "id": "move-10",
   "areas": [
    "move"
   ],
@@ -151,7 +336,7 @@ window.BUREAU_CARDS = [
   "find": "Lock screen or Wallpaper"
  },
  {
-  "id": "move-06",
+  "id": "move-11",
   "areas": [
    "move"
   ],
@@ -176,7 +361,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "move-07",
+  "id": "move-12",
   "areas": [
    "move"
   ],
@@ -209,7 +394,7 @@ window.BUREAU_CARDS = [
   "find": "Notifications"
  },
  {
-  "id": "move-08",
+  "id": "move-13",
   "areas": [
    "move"
   ],
@@ -241,7 +426,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "move-09",
+  "id": "move-14",
   "areas": [
    "move"
   ],
@@ -274,7 +459,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "move-10",
+  "id": "move-15",
   "areas": [
    "move"
   ],
@@ -304,7 +489,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "move-11",
+  "id": "move-16",
   "areas": [
    "move"
   ],
@@ -337,7 +522,7 @@ window.BUREAU_CARDS = [
   "find": "Goals (in the fitness app's settings)"
  },
  {
-  "id": "move-12",
+  "id": "move-17",
   "areas": [
    "move"
   ],
@@ -365,7 +550,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "move-13",
+  "id": "move-18",
   "areas": [
    "move"
   ],
@@ -395,7 +580,7 @@ window.BUREAU_CARDS = [
   "find": "Pots, Spaces or Standing order"
  },
  {
-  "id": "move-14",
+  "id": "move-19",
   "areas": [
    "move"
   ],
@@ -424,7 +609,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "move-15",
+  "id": "move-20",
   "areas": [
    "move"
   ],
@@ -457,7 +642,7 @@ window.BUREAU_CARDS = [
   "best": true
  },
  {
-  "id": "move-16",
+  "id": "move-21",
   "areas": [
    "move"
   ],
@@ -488,7 +673,7 @@ window.BUREAU_CARDS = [
   "best": true
  },
  {
-  "id": "move-17",
+  "id": "move-22",
   "areas": [
    "move"
   ],
@@ -513,11 +698,10 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "slippers or house shoes",
   "why": "The hand that goes for the slippers now picks up both trainers first.",
-  "find": "",
-  "best": true
+  "find": ""
  },
  {
-  "id": "move-18",
+  "id": "move-23",
   "areas": [
    "move"
   ],
@@ -550,7 +734,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "move-19",
+  "id": "move-24",
   "areas": [
    "move"
   ],
@@ -580,7 +764,7 @@ window.BUREAU_CARDS = [
   "find": "Pick-up location (library account)"
  },
  {
-  "id": "move-20",
+  "id": "move-25",
   "areas": [
    "move"
   ],
@@ -610,7 +794,7 @@ window.BUREAU_CARDS = [
   "find": "Addresses (in the shop account)"
  },
  {
-  "id": "move-21",
+  "id": "move-26",
   "areas": [
    "move"
   ],
@@ -639,7 +823,7 @@ window.BUREAU_CARDS = [
   "find": "Preferred Type of Travel"
  },
  {
-  "id": "move-22",
+  "id": "move-27",
   "areas": [
    "move"
   ],
@@ -668,7 +852,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "move-23",
+  "id": "move-28",
   "areas": [
    "move"
   ],
@@ -696,7 +880,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "move-24",
+  "id": "move-29",
   "areas": [
    "move"
   ],
@@ -722,10 +906,11 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "a gym or swim bag",
   "why": "Clean kit has one place to go, the bag, so the bag is always packed.",
-  "find": ""
+  "find": "",
+  "best": true
  },
  {
-  "id": "move-25",
+  "id": "move-30",
   "areas": [
    "move"
   ],
@@ -753,7 +938,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "move-26",
+  "id": "move-31",
   "areas": [
    "move"
   ],
@@ -784,7 +969,7 @@ window.BUREAU_CARDS = [
   "best": true
  },
  {
-  "id": "move-27",
+  "id": "move-32",
   "areas": [
    "move"
   ],
@@ -813,7 +998,7 @@ window.BUREAU_CARDS = [
   "find": "Wallpaper"
  },
  {
-  "id": "move-28",
+  "id": "move-33",
   "areas": [
    "move"
   ],
@@ -838,10 +1023,11 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "a swim or gym bag",
   "why": "Wet hair now meets a hat in the changing room, before it meets the cold.",
-  "find": ""
+  "find": "",
+  "best": true
  },
  {
-  "id": "move-29",
+  "id": "move-34",
   "areas": [
    "move"
   ],
@@ -873,7 +1059,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "move-30",
+  "id": "move-35",
   "areas": [
    "move"
   ],
@@ -904,7 +1090,7 @@ window.BUREAU_CARDS = [
   "find": "Bookings (in the class app)"
  },
  {
-  "id": "move-31",
+  "id": "move-36",
   "areas": [
    "move"
   ],
@@ -937,7 +1123,7 @@ window.BUREAU_CARDS = [
   "find": "Focus, or Modes and Routines"
  },
  {
-  "id": "move-32",
+  "id": "move-37",
   "areas": [
    "move"
   ],
@@ -967,7 +1153,7 @@ window.BUREAU_CARDS = [
   "best": true
  },
  {
-  "id": "move-33",
+  "id": "move-38",
   "areas": [
    "move"
   ],
@@ -996,7 +1182,7 @@ window.BUREAU_CARDS = [
   "find": "Work address (in the maps app)"
  },
  {
-  "id": "move-34",
+  "id": "move-39",
   "areas": [
    "move"
   ],
@@ -1024,7 +1210,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "move-35",
+  "id": "move-40",
   "areas": [
    "move"
   ],
@@ -1053,7 +1239,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "move-36",
+  "id": "move-41",
   "areas": [
    "move"
   ],
@@ -1082,7 +1268,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "move-37",
+  "id": "move-42",
   "areas": [
    "move"
   ],
@@ -1109,7 +1295,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "move-38",
+  "id": "move-43",
   "areas": [
    "move"
   ],
@@ -1135,11 +1321,10 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "",
   "why": "One press at the door sets the whole distance: out until it sounds, then back.",
-  "find": "",
-  "best": true
+  "find": ""
  },
  {
-  "id": "move-39",
+  "id": "move-44",
   "areas": [
    "move"
   ],
@@ -1171,7 +1356,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "move-40",
+  "id": "move-45",
   "areas": [
    "move"
   ],
@@ -1199,7 +1384,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "move-41",
+  "id": "move-46",
   "areas": [
    "move"
   ],
@@ -1229,7 +1414,7 @@ window.BUREAU_CARDS = [
   "best": true
  },
  {
-  "id": "move-42",
+  "id": "move-47",
   "areas": [
    "move"
   ],
@@ -1257,7 +1442,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "move-43",
+  "id": "move-48",
   "areas": [
    "move"
   ],
@@ -1285,7 +1470,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "move-44",
+  "id": "move-49",
   "areas": [
    "move"
   ],
@@ -1313,7 +1498,7 @@ window.BUREAU_CARDS = [
   "best": true
  },
  {
-  "id": "move-45",
+  "id": "move-50",
   "areas": [
    "move"
   ],
@@ -1343,6 +1528,154 @@ window.BUREAU_CARDS = [
    "food"
   ],
   "fits": [
+   "cook"
+  ],
+  "flags": [],
+  "causes": [
+   "ill",
+   "trip",
+   "work",
+   "chaos",
+   "faded",
+   "toobig",
+   "alone",
+   "dark",
+   "sofa",
+   "phone"
+  ],
+  "kind": "starts",
+  "minutes": 2,
+  "low": true,
+  "title": "Pan, pasta and one tin stood on the counter now, for one meal tomorrow",
+  "steps": [
+   "Find two things that make a meal: pasta and a tin of tomatoes, rice and beans, bread and eggs.",
+   "Stand them on the counter with the pan and the tin opener. Eggs wait in the fridge, a slip in the pan.",
+   "Tomorrow, at the first meal eaten at home: cook those two. Nothing is chopped, nothing is added."
+  ],
+  "bolt": "Put the bowl and fork beside the pan, so the counter holds the whole meal.",
+  "message": "",
+  "needs": "",
+  "why": "The choosing is done. Tomorrow there is a pan to fill and nothing to decide.",
+  "find": "",
+  "back": true
+ },
+ {
+  "id": "food-02",
+  "areas": [
+   "food"
+  ],
+  "fits": [
+   "takeaway"
+  ],
+  "flags": [],
+  "causes": [
+   "ill",
+   "trip",
+   "work",
+   "chaos",
+   "faded",
+   "toobig",
+   "alone",
+   "dark",
+   "sofa",
+   "phone"
+  ],
+  "kind": "starts",
+  "minutes": 2,
+  "low": true,
+  "title": "An alarm before tomorrow's ordering hour, named after a dinner at home",
+  "steps": [
+   "Pick one dinner already in the house: beans on toast, soup, eggs, whatever is in the freezer.",
+   "Move it to the front of its shelf, so it is the first thing seen.",
+   "Set an alarm for tomorrow, half an hour before the usual ordering time. Name it 'Beans on toast'."
+  ],
+  "bolt": "Log out of the delivery app now. An order tomorrow then begins with a password.",
+  "message": "",
+  "needs": "",
+  "why": "The dinner speaks up half an hour before the menu is opened.",
+  "find": "",
+  "back": true
+ },
+ {
+  "id": "food-03",
+  "areas": [
+   "food"
+  ],
+  "fits": [
+   "sugar"
+  ],
+  "flags": [],
+  "causes": [
+   "ill",
+   "trip",
+   "work",
+   "chaos",
+   "faded",
+   "toobig",
+   "alone",
+   "dark",
+   "sofa",
+   "phone"
+  ],
+  "kind": "starts",
+  "minutes": 2,
+  "low": true,
+  "title": "One snack that is not sweet, wrapped now, in the pocket of tomorrow's coat",
+  "steps": [
+   "Take one thing at home that is not sweet: nuts, crackers, a slice of buttered bread.",
+   "Wrap it and put it in the coat or bag that goes out tomorrow. Staying in: on the evening seat.",
+   "When the first sweet thing calls, this is eaten first. What happens after it is not part of the order."
+  ],
+  "bolt": "Wrap a second one the same way, for whoever is standing next to the biscuits.",
+  "message": "",
+  "needs": "",
+  "why": "At the vending machine there is already something in the pocket.",
+  "find": "",
+  "back": true
+ },
+ {
+  "id": "food-04",
+  "areas": [
+   "food"
+  ],
+  "fits": [
+   "eatwell"
+  ],
+  "flags": [],
+  "causes": [
+   "ill",
+   "trip",
+   "work",
+   "chaos",
+   "faded",
+   "toobig",
+   "alone",
+   "dark",
+   "sofa",
+   "phone"
+  ],
+  "kind": "starts",
+  "minutes": 2,
+  "low": true,
+  "title": "One apple, carrot or tin of sweetcorn on tomorrow's plate, set out now",
+  "steps": [
+   "Find one fruit or vegetable in the house. A tin counts. Frozen peas count: put a slip saying PEAS.",
+   "Set it on the plate or bowl tomorrow's first meal at home will be eaten from.",
+   "Tomorrow it is eaten beside whatever the meal is, toast and pizza included. Nothing else changes."
+  ],
+  "bolt": "Lay the knife, the peeler or the tin opener next to it.",
+  "message": "",
+  "needs": "",
+  "why": "The plate cannot be used without picking the thing up first.",
+  "find": "",
+  "back": true
+ },
+ {
+  "id": "food-05",
+  "areas": [
+   "food"
+  ],
+  "fits": [
    "takeaway"
   ],
   "flags": [],
@@ -1368,7 +1701,7 @@ window.BUREAU_CARDS = [
   "best": true
  },
  {
-  "id": "food-02",
+  "id": "food-06",
   "areas": [
    "food"
   ],
@@ -1397,7 +1730,7 @@ window.BUREAU_CARDS = [
   "best": true
  },
  {
-  "id": "food-03",
+  "id": "food-07",
   "areas": [
    "food"
   ],
@@ -1427,7 +1760,7 @@ window.BUREAU_CARDS = [
   "find": "Filters or Rules"
  },
  {
-  "id": "food-04",
+  "id": "food-08",
   "areas": [
    "food"
   ],
@@ -1455,7 +1788,7 @@ window.BUREAU_CARDS = [
   "find": "My Ad Centre or Ad topics"
  },
  {
-  "id": "food-05",
+  "id": "food-09",
   "areas": [
    "food"
   ],
@@ -1485,7 +1818,7 @@ window.BUREAU_CARDS = [
   "find": "Subscriptions"
  },
  {
-  "id": "food-06",
+  "id": "food-10",
   "areas": [
    "food"
   ],
@@ -1519,7 +1852,7 @@ window.BUREAU_CARDS = [
   "best": true
  },
  {
-  "id": "food-07",
+  "id": "food-11",
   "areas": [
    "food"
   ],
@@ -1548,7 +1881,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "food-08",
+  "id": "food-12",
   "areas": [
    "food"
   ],
@@ -1576,7 +1909,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "food-09",
+  "id": "food-13",
   "areas": [
    "food"
   ],
@@ -1606,7 +1939,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "food-10",
+  "id": "food-14",
   "areas": [
    "food"
   ],
@@ -1635,7 +1968,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "food-11",
+  "id": "food-15",
   "areas": [
    "food"
   ],
@@ -1667,7 +2000,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "food-12",
+  "id": "food-16",
   "areas": [
    "food"
   ],
@@ -1699,7 +2032,7 @@ window.BUREAU_CARDS = [
   "best": true
  },
  {
-  "id": "food-13",
+  "id": "food-17",
   "areas": [
    "food"
   ],
@@ -1729,7 +2062,7 @@ window.BUREAU_CARDS = [
   "best": true
  },
  {
-  "id": "food-14",
+  "id": "food-18",
   "areas": [
    "food"
   ],
@@ -1758,7 +2091,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "food-15",
+  "id": "food-19",
   "areas": [
    "food"
   ],
@@ -1787,7 +2120,7 @@ window.BUREAU_CARDS = [
   "find": "Screen Time or Digital Wellbeing"
  },
  {
-  "id": "food-16",
+  "id": "food-20",
   "areas": [
    "food"
   ],
@@ -1818,7 +2151,7 @@ window.BUREAU_CARDS = [
   "find": "Wallet"
  },
  {
-  "id": "food-17",
+  "id": "food-21",
   "areas": [
    "food"
   ],
@@ -1848,7 +2181,7 @@ window.BUREAU_CARDS = [
   "find": "Keep chats archived"
  },
  {
-  "id": "food-18",
+  "id": "food-22",
   "areas": [
    "food"
   ],
@@ -1879,7 +2212,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "food-19",
+  "id": "food-23",
   "areas": [
    "food"
   ],
@@ -1907,7 +2240,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "food-20",
+  "id": "food-24",
   "areas": [
    "food"
   ],
@@ -1934,7 +2267,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "food-21",
+  "id": "food-25",
   "areas": [
    "food"
   ],
@@ -1964,7 +2297,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "food-22",
+  "id": "food-26",
   "areas": [
    "food"
   ],
@@ -1992,7 +2325,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "food-23",
+  "id": "food-27",
   "areas": [
    "food"
   ],
@@ -2022,7 +2355,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "food-24",
+  "id": "food-28",
   "areas": [
    "food"
   ],
@@ -2050,7 +2383,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "food-25",
+  "id": "food-29",
   "areas": [
    "food"
   ],
@@ -2081,7 +2414,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "food-26",
+  "id": "food-30",
   "areas": [
    "food"
   ],
@@ -2113,7 +2446,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "food-27",
+  "id": "food-31",
   "areas": [
    "food"
   ],
@@ -2144,7 +2477,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "food-28",
+  "id": "food-32",
   "areas": [
    "food"
   ],
@@ -2174,7 +2507,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "food-29",
+  "id": "food-33",
   "areas": [
    "food"
   ],
@@ -2205,7 +2538,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "food-30",
+  "id": "food-34",
   "areas": [
    "food"
   ],
@@ -2236,7 +2569,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "food-31",
+  "id": "food-35",
   "areas": [
    "food"
   ],
@@ -2265,7 +2598,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "food-32",
+  "id": "food-36",
   "areas": [
    "food"
   ],
@@ -2293,7 +2626,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "food-33",
+  "id": "food-37",
   "areas": [
    "food"
   ],
@@ -2323,7 +2656,7 @@ window.BUREAU_CARDS = [
   "find": "Location or App permissions"
  },
  {
-  "id": "food-34",
+  "id": "food-38",
   "areas": [
    "food"
   ],
@@ -2351,7 +2684,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "food-35",
+  "id": "food-39",
   "areas": [
    "food"
   ],
@@ -2381,7 +2714,7 @@ window.BUREAU_CARDS = [
   "find": "Marketing preferences"
  },
  {
-  "id": "food-36",
+  "id": "food-40",
   "areas": [
    "food"
   ],
@@ -2413,7 +2746,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "food-37",
+  "id": "food-41",
   "areas": [
    "food"
   ],
@@ -2444,7 +2777,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "food-38",
+  "id": "food-42",
   "areas": [
    "food"
   ],
@@ -2481,6 +2814,117 @@ window.BUREAU_CARDS = [
   ],
   "flags": [],
   "causes": [
+   "ill",
+   "trip",
+   "work",
+   "chaos",
+   "faded",
+   "toobig",
+   "alone",
+   "dark",
+   "sofa",
+   "phone"
+  ],
+  "kind": "starts",
+  "minutes": 3,
+  "low": true,
+  "title": "One transfer to savings dated tomorrow, for the price of a loaf of bread",
+  "steps": [
+   "Look at what has to leave the account this week. If it is tight, the amount is one coin.",
+   "In the bank's app or website, set one transfer to savings, dated tomorrow, not repeating.",
+   "No online bank: put the coins in an envelope marked SAVINGS and stand it by the door key."
+  ],
+  "bolt": "Write 'Reopened' as the reference, so the statement shows a line with that name.",
+  "message": "",
+  "needs": "",
+  "why": "The bank does tomorrow's part. The sum is too small to be missed at the shop.",
+  "find": "",
+  "back": true
+ },
+ {
+  "id": "money-02",
+  "areas": [
+   "money"
+  ],
+  "fits": [
+   "spend"
+  ],
+  "flags": [],
+  "causes": [
+   "ill",
+   "trip",
+   "work",
+   "chaos",
+   "faded",
+   "toobig",
+   "alone",
+   "dark",
+   "sofa",
+   "phone"
+  ],
+  "kind": "starts",
+  "minutes": 2,
+  "low": true,
+  "title": "A slip round the bank card: tomorrow's first extra goes back on the shelf",
+  "steps": [
+   "Write on a slip: 'Food, fares, medicine: yes. First extra: back on the shelf.'",
+   "Wrap it round the bank card. If the phone pays, photograph the slip and make it the lock screen.",
+   "Tomorrow the first extra is put back, once. Write its price on the slip. Then the slip comes off."
+  ],
+  "bolt": "Put a pen or a pencil stub next to the card, for the price.",
+  "message": "",
+  "needs": "",
+  "why": "The slip has to come off before the card can pay, and it says what to do.",
+  "find": "",
+  "back": true
+ },
+ {
+  "id": "money-03",
+  "areas": [
+   "money"
+  ],
+  "fits": [
+   "debt"
+  ],
+  "flags": [],
+  "causes": [
+   "ill",
+   "trip",
+   "work",
+   "chaos",
+   "faded",
+   "toobig",
+   "alone",
+   "dark",
+   "sofa",
+   "phone"
+  ],
+  "kind": "starts",
+  "minutes": 2,
+  "low": true,
+  "title": "The newest debt letter under tomorrow's mug, for two facts copied out",
+  "steps": [
+   "Take the newest letter about the debt, opened or not. Only emails: write the lender's name on paper.",
+   "Lay it on the table, the mug on top, a pen beside it.",
+   "Tomorrow, with the drink, copy out two things: the next sum and its date. Nothing is paid or phoned."
+  ],
+  "bolt": "If it names a court or a date this week, the next act is a call to a free debt advice service.",
+  "message": "",
+  "needs": "",
+  "why": "The letter is met sitting down with a drink, and it asks for two lines of copying.",
+  "find": "",
+  "back": true
+ },
+ {
+  "id": "money-04",
+  "areas": [
+   "money"
+  ],
+  "fits": [
+   "save"
+  ],
+  "flags": [],
+  "causes": [
    "work",
    "faded"
   ],
@@ -2500,7 +2944,7 @@ window.BUREAU_CARDS = [
   "find": "Standing order or Scheduled transfer"
  },
  {
-  "id": "money-02",
+  "id": "money-05",
   "areas": [
    "money"
   ],
@@ -2531,7 +2975,7 @@ window.BUREAU_CARDS = [
   "find": "Standing order or Scheduled transfer"
  },
  {
-  "id": "money-03",
+  "id": "money-06",
   "areas": [
    "money"
   ],
@@ -2561,7 +3005,7 @@ window.BUREAU_CARDS = [
   "find": "Direct deposit or Bank details"
  },
  {
-  "id": "money-04",
+  "id": "money-07",
   "areas": [
    "money"
   ],
@@ -2591,7 +3035,7 @@ window.BUREAU_CARDS = [
   "find": "Direct debit or Autopay"
  },
  {
-  "id": "money-05",
+  "id": "money-08",
   "areas": [
    "money"
   ],
@@ -2620,7 +3064,7 @@ window.BUREAU_CARDS = [
   "find": "Payment date or Due date"
  },
  {
-  "id": "money-06",
+  "id": "money-09",
   "areas": [
    "money"
   ],
@@ -2652,7 +3096,7 @@ window.BUREAU_CARDS = [
   "find": "Pot, Space or New account"
  },
  {
-  "id": "money-07",
+  "id": "money-10",
   "areas": [
    "money"
   ],
@@ -2681,7 +3125,7 @@ window.BUREAU_CARDS = [
   "find": "Pot or Space"
  },
  {
-  "id": "money-08",
+  "id": "money-11",
   "areas": [
    "money"
   ],
@@ -2708,7 +3152,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "money-09",
+  "id": "money-12",
   "areas": [
    "money"
   ],
@@ -2736,7 +3180,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "money-10",
+  "id": "money-13",
   "areas": [
    "money"
   ],
@@ -2764,7 +3208,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "money-11",
+  "id": "money-14",
   "areas": [
    "money"
   ],
@@ -2794,7 +3238,7 @@ window.BUREAU_CARDS = [
   "find": "Addresses or Delivery address"
  },
  {
-  "id": "money-12",
+  "id": "money-15",
   "areas": [
    "money"
   ],
@@ -2826,7 +3270,7 @@ window.BUREAU_CARDS = [
   "find": "Payment methods"
  },
  {
-  "id": "money-13",
+  "id": "money-16",
   "areas": [
    "money"
   ],
@@ -2854,11 +3298,10 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "card controls in the bank app, its passcode",
   "why": "A website or app that tries this card now gets a refusal from the bank.",
-  "find": "Card controls or Online payments",
-  "best": true
+  "find": "Card controls or Online payments"
  },
  {
-  "id": "money-14",
+  "id": "money-17",
   "areas": [
    "money"
   ],
@@ -2888,7 +3331,7 @@ window.BUREAU_CARDS = [
   "find": "Hide account"
  },
  {
-  "id": "money-15",
+  "id": "money-18",
   "areas": [
    "money"
   ],
@@ -2916,7 +3359,7 @@ window.BUREAU_CARDS = [
   "find": "Filters or Rules"
  },
  {
-  "id": "money-16",
+  "id": "money-19",
   "areas": [
    "money"
   ],
@@ -2946,7 +3389,7 @@ window.BUREAU_CARDS = [
   "find": "Credit limit or Limit increase"
  },
  {
-  "id": "money-17",
+  "id": "money-20",
   "areas": [
    "money"
   ],
@@ -2978,7 +3421,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "money-18",
+  "id": "money-21",
   "areas": [
    "money"
   ],
@@ -3006,7 +3449,7 @@ window.BUREAU_CARDS = [
   "find": "Notifications or Alerts"
  },
  {
-  "id": "money-19",
+  "id": "money-22",
   "areas": [
    "money"
   ],
@@ -3036,7 +3479,7 @@ window.BUREAU_CARDS = [
   "find": "Wallet & Apple Pay or Google Wallet"
  },
  {
-  "id": "money-20",
+  "id": "money-23",
   "areas": [
    "money"
   ],
@@ -3067,7 +3510,7 @@ window.BUREAU_CARDS = [
   "find": "One-tap checkout or Stay signed in"
  },
  {
-  "id": "money-21",
+  "id": "money-24",
   "areas": [
    "money"
   ],
@@ -3096,7 +3539,7 @@ window.BUREAU_CARDS = [
   "find": "Payment method or Billing"
  },
  {
-  "id": "money-22",
+  "id": "money-25",
   "areas": [
    "money"
   ],
@@ -3126,7 +3569,7 @@ window.BUREAU_CARDS = [
   "find": "Payees or New payee"
  },
  {
-  "id": "money-23",
+  "id": "money-26",
   "areas": [
    "money"
   ],
@@ -3157,7 +3600,7 @@ window.BUREAU_CARDS = [
   "best": true
  },
  {
-  "id": "money-24",
+  "id": "money-27",
   "areas": [
    "money"
   ],
@@ -3187,7 +3630,7 @@ window.BUREAU_CARDS = [
   "find": "Withdrawals or Bank account"
  },
  {
-  "id": "money-25",
+  "id": "money-28",
   "areas": [
    "money"
   ],
@@ -3217,7 +3660,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "money-26",
+  "id": "money-29",
   "areas": [
    "money"
   ],
@@ -3247,7 +3690,7 @@ window.BUREAU_CARDS = [
   "find": "Contactless limit"
  },
  {
-  "id": "money-27",
+  "id": "money-30",
   "areas": [
    "money"
   ],
@@ -3275,7 +3718,7 @@ window.BUREAU_CARDS = [
   "find": "Ads; on iPhone: Allow Apps to Request"
  },
  {
-  "id": "money-28",
+  "id": "money-31",
   "areas": [
    "money"
   ],
@@ -3303,7 +3746,7 @@ window.BUREAU_CARDS = [
   "find": "Media & Purchases; Purchase verification"
  },
  {
-  "id": "money-29",
+  "id": "money-32",
   "areas": [
    "money"
   ],
@@ -3331,7 +3774,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "money-30",
+  "id": "money-33",
   "areas": [
    "money"
   ],
@@ -3362,7 +3805,7 @@ window.BUREAU_CARDS = [
   "find": "Membership or Auto-renew"
  },
  {
-  "id": "money-31",
+  "id": "money-34",
   "areas": [
    "money"
   ],
@@ -3392,7 +3835,7 @@ window.BUREAU_CARDS = [
   "find": "Standing order"
  },
  {
-  "id": "money-32",
+  "id": "money-35",
   "areas": [
    "money"
   ],
@@ -3423,7 +3866,7 @@ window.BUREAU_CARDS = [
   "find": "Text replacement or Personal dictionary"
  },
  {
-  "id": "money-33",
+  "id": "money-36",
   "areas": [
    "money"
   ],
@@ -3451,7 +3894,7 @@ window.BUREAU_CARDS = [
   "find": "Notifications or Alerts"
  },
  {
-  "id": "money-34",
+  "id": "money-37",
   "areas": [
    "money"
   ],
@@ -3481,7 +3924,7 @@ window.BUREAU_CARDS = [
   "find": "Round-ups or Save the change"
  },
  {
-  "id": "money-35",
+  "id": "money-38",
   "areas": [
    "money"
   ],
@@ -3508,10 +3951,11 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "",
   "why": "Checkout now meets an empty form and asks for the card itself, digit by digit.",
-  "find": "AutoFill or Payment methods"
+  "find": "AutoFill or Payment methods",
+  "best": true
  },
  {
-  "id": "money-36",
+  "id": "money-39",
   "areas": [
    "money"
   ],
@@ -3539,7 +3983,7 @@ window.BUREAU_CARDS = [
   "find": "Notifications or Alerts"
  },
  {
-  "id": "money-37",
+  "id": "money-40",
   "areas": [
    "money"
   ],
@@ -3567,7 +4011,7 @@ window.BUREAU_CARDS = [
   "find": "Mute notifications"
  },
  {
-  "id": "money-38",
+  "id": "money-41",
   "areas": [
    "money"
   ],
@@ -3596,7 +4040,7 @@ window.BUREAU_CARDS = [
   "find": "Standing order or Scheduled transfer"
  },
  {
-  "id": "money-39",
+  "id": "money-42",
   "areas": [
    "money"
   ],
@@ -3624,7 +4068,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "money-40",
+  "id": "money-43",
   "areas": [
    "money"
   ],
@@ -3652,7 +4096,7 @@ window.BUREAU_CARDS = [
   "find": "Marketing preferences"
  },
  {
-  "id": "money-41",
+  "id": "money-44",
   "areas": [
    "money"
   ],
@@ -3681,7 +4125,7 @@ window.BUREAU_CARDS = [
   "best": true
  },
  {
-  "id": "money-42",
+  "id": "money-45",
   "areas": [
    "money"
   ],
@@ -3714,6 +4158,155 @@ window.BUREAU_CARDS = [
    "phone"
   ],
   "fits": [
+   "scroll"
+  ],
+  "flags": [],
+  "causes": [
+   "ill",
+   "trip",
+   "work",
+   "chaos",
+   "faded",
+   "toobig",
+   "alone",
+   "dark",
+   "sofa",
+   "phone"
+  ],
+  "kind": "starts",
+  "minutes": 2,
+  "low": true,
+  "title": "A bowl across the room for the phone, for the length of one drink tomorrow",
+  "steps": [
+   "Set a bowl as far from the evening seat as the room allows.",
+   "Set an alarm for tomorrow at the usual scrolling hour. Name it 'Phone in the bowl, one drink'.",
+   "When it sounds: ringer on, phone in the bowl, drink in the seat. Cup empty, the phone comes back."
+  ],
+  "bolt": "Lay something for the hands on the seat now: a newspaper, a puzzle, the nail file.",
+  "message": "",
+  "needs": "",
+  "why": "The phone itself calls time, and the bowl is already waiting for it.",
+  "find": "",
+  "back": true
+ },
+ {
+  "id": "phone-02",
+  "areas": [
+   "phone"
+  ],
+  "fits": [
+   "bedphone"
+  ],
+  "flags": [],
+  "causes": [
+   "ill",
+   "trip",
+   "work",
+   "chaos",
+   "faded",
+   "toobig",
+   "alone",
+   "dark",
+   "sofa",
+   "phone"
+  ],
+  "kind": "starts",
+  "minutes": 2,
+  "low": true,
+  "title": "The charger moved to the far wall now, for one night's sleep without it",
+  "steps": [
+   "Unplug the charger by the bed. Plug it in at the socket furthest from the pillow.",
+   "Set the alarm for the morning and turn its volume up, so it is heard from there.",
+   "At bedtime the phone goes on that charger, ringer on for emergencies. In the morning it is fetched."
+  ],
+  "bolt": "Lay a magazine or a book on the pillow, in the place the phone usually lands.",
+  "message": "",
+  "needs": "",
+  "why": "The cable no longer reaches the bed, so the phone spends the night where the cable is.",
+  "find": "",
+  "back": true
+ },
+ {
+  "id": "phone-03",
+  "areas": [
+   "phone"
+  ],
+  "fits": [
+   "focus"
+  ],
+  "flags": [],
+  "causes": [
+   "ill",
+   "trip",
+   "work",
+   "chaos",
+   "faded",
+   "toobig",
+   "alone",
+   "dark",
+   "sofa",
+   "phone"
+  ],
+  "kind": "starts",
+  "minutes": 3,
+  "low": true,
+  "title": "One ten-minute job on paper where tomorrow starts, the phone in the bag",
+  "steps": [
+   "Write one job that fits in ten minutes: 'Answer the landlord'. 'Read page one'.",
+   "Lay the paper where tomorrow's work begins: the desk, the table, on top of the things in the bag.",
+   "Set a phone timer to ten minutes, not started. Tomorrow: press start, phone in the bag until it sounds."
+  ],
+  "bolt": "Put a pen across the paper. The job is crossed out by hand when the timer sounds.",
+  "message": "",
+  "needs": "",
+  "why": "The first ten minutes already have one job and an end, and the phone is out of sight.",
+  "find": "",
+  "back": true
+ },
+ {
+  "id": "phone-04",
+  "areas": [
+   "phone",
+   "make"
+  ],
+  "fits": [
+   "read"
+  ],
+  "flags": [],
+  "causes": [
+   "ill",
+   "trip",
+   "work",
+   "chaos",
+   "faded",
+   "toobig",
+   "alone",
+   "dark",
+   "sofa",
+   "phone"
+  ],
+  "kind": "starts",
+  "minutes": 2,
+  "low": true,
+  "title": "A book open on the evening seat now, for one page before sitting down",
+  "steps": [
+   "Take the book nearest to the sofa. Open it at the last page known, or at any page at all.",
+   "Hold it open with a clothes peg or a spoon. When going to bed, leave it on the evening seat.",
+   "Tomorrow it has to be lifted to sit down. Read one page then. After that the seat is free."
+  ],
+  "bolt": "Put the reading glasses on the page, or point the lamp at the seat.",
+  "message": "",
+  "needs": "",
+  "why": "The seat is taken until the book is in the hand, already open.",
+  "find": "",
+  "back": true
+ },
+ {
+  "id": "phone-05",
+  "areas": [
+   "phone"
+  ],
+  "fits": [
    "scroll",
    "bedphone"
   ],
@@ -3740,12 +4333,13 @@ window.BUREAU_CARDS = [
   "find": "Shortcuts, or Modes and Routines"
  },
  {
-  "id": "phone-02",
+  "id": "phone-06",
   "areas": [
    "phone"
   ],
   "fits": [
-   "bedphone"
+   "bedphone",
+   "read"
   ],
   "flags": [],
   "causes": [
@@ -3765,16 +4359,18 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "",
   "why": "The morning tone is now answered standing up, next to something warm to put on.",
-  "find": ""
+  "find": "",
+  "best": true
  },
  {
-  "id": "phone-03",
+  "id": "phone-07",
   "areas": [
    "phone"
   ],
   "fits": [
-   "scroll",
-   "bedphone"
+   "bedphone",
+   "read",
+   "scroll"
   ],
   "flags": [],
   "causes": [
@@ -3794,10 +4390,11 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "",
   "why": "A phone on charge can now be used only by someone standing up.",
-  "find": ""
+  "find": "",
+  "best": true
  },
  {
-  "id": "phone-04",
+  "id": "phone-08",
   "areas": [
    "phone"
   ],
@@ -3828,7 +4425,7 @@ window.BUREAU_CARDS = [
   "find": "Bedtime mode, or Shortcuts"
  },
  {
-  "id": "phone-05",
+  "id": "phone-09",
   "areas": [
    "phone"
   ],
@@ -3858,7 +4455,7 @@ window.BUREAU_CARDS = [
   "find": "App languages, or Language & Region"
  },
  {
-  "id": "phone-06",
+  "id": "phone-10",
   "areas": [
    "phone"
   ],
@@ -3887,7 +4484,7 @@ window.BUREAU_CARDS = [
   "find": "Raise to Wake, or Lift to wake"
  },
  {
-  "id": "phone-07",
+  "id": "phone-11",
   "areas": [
    "phone"
   ],
@@ -3918,7 +4515,7 @@ window.BUREAU_CARDS = [
   "find": "Manage all history"
  },
  {
-  "id": "phone-08",
+  "id": "phone-12",
   "areas": [
    "phone"
   ],
@@ -3949,7 +4546,7 @@ window.BUREAU_CARDS = [
   "find": "Mobile data, or Cellular"
  },
  {
-  "id": "phone-09",
+  "id": "phone-13",
   "areas": [
    "phone"
   ],
@@ -3980,7 +4577,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "phone-10",
+  "id": "phone-14",
   "areas": [
    "phone"
   ],
@@ -4007,7 +4604,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "phone-11",
+  "id": "phone-15",
   "areas": [
    "phone"
   ],
@@ -4038,7 +4635,7 @@ window.BUREAU_CARDS = [
   "find": "Shortcuts, or Modes and Routines"
  },
  {
-  "id": "phone-12",
+  "id": "phone-16",
   "areas": [
    "phone"
   ],
@@ -4067,7 +4664,7 @@ window.BUREAU_CARDS = [
   "find": "On startup, or Homepage"
  },
  {
-  "id": "phone-13",
+  "id": "phone-17",
   "areas": [
    "phone"
   ],
@@ -4096,7 +4693,7 @@ window.BUREAU_CARDS = [
   "find": "Screen Time, or Digital Wellbeing"
  },
  {
-  "id": "phone-14",
+  "id": "phone-18",
   "areas": [
    "phone"
   ],
@@ -4126,7 +4723,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "phone-15",
+  "id": "phone-19",
   "areas": [
    "phone"
   ],
@@ -4155,7 +4752,7 @@ window.BUREAU_CARDS = [
   "find": "Passwords"
  },
  {
-  "id": "phone-16",
+  "id": "phone-20",
   "areas": [
    "phone"
   ],
@@ -4183,7 +4780,7 @@ window.BUREAU_CARDS = [
   "find": "Edit profile"
  },
  {
-  "id": "phone-17",
+  "id": "phone-21",
   "areas": [
    "phone"
   ],
@@ -4212,7 +4809,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "phone-18",
+  "id": "phone-22",
   "areas": [
    "phone"
   ],
@@ -4241,7 +4838,7 @@ window.BUREAU_CARDS = [
   "find": "Wi-Fi"
  },
  {
-  "id": "phone-19",
+  "id": "phone-23",
   "areas": [
    "phone"
   ],
@@ -4272,7 +4869,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "phone-20",
+  "id": "phone-24",
   "areas": [
    "phone"
   ],
@@ -4300,10 +4897,11 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "Shortcuts on iPhone, or an Android routines app; any book app",
   "why": "A tap on the feed now lands on a page of the book; the feed is one app switch behind it.",
-  "find": "Shortcuts, or Modes and Routines"
+  "find": "Shortcuts, or Modes and Routines",
+  "best": true
  },
  {
-  "id": "phone-21",
+  "id": "phone-25",
   "areas": [
    "phone"
   ],
@@ -4332,7 +4930,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "phone-22",
+  "id": "phone-26",
   "areas": [
    "phone"
   ],
@@ -4362,7 +4960,7 @@ window.BUREAU_CARDS = [
   "best": true
  },
  {
-  "id": "phone-23",
+  "id": "phone-27",
   "areas": [
    "phone"
   ],
@@ -4389,7 +4987,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "phone-24",
+  "id": "phone-28",
   "areas": [
    "phone"
   ],
@@ -4418,7 +5016,7 @@ window.BUREAU_CARDS = [
   "find": "Do Not Disturb"
  },
  {
-  "id": "phone-25",
+  "id": "phone-29",
   "areas": [
    "phone"
   ],
@@ -4445,7 +5043,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "phone-26",
+  "id": "phone-30",
   "areas": [
    "phone"
   ],
@@ -4475,7 +5073,7 @@ window.BUREAU_CARDS = [
   "find": "Login Items, or Startup apps"
  },
  {
-  "id": "phone-27",
+  "id": "phone-31",
   "areas": [
    "phone"
   ],
@@ -4505,7 +5103,7 @@ window.BUREAU_CARDS = [
   "find": "Notifications"
  },
  {
-  "id": "phone-28",
+  "id": "phone-32",
   "areas": [
    "phone"
   ],
@@ -4533,7 +5131,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "phone-29",
+  "id": "phone-33",
   "areas": [
    "phone"
   ],
@@ -4563,7 +5161,7 @@ window.BUREAU_CARDS = [
   "find": "Status"
  },
  {
-  "id": "phone-30",
+  "id": "phone-34",
   "areas": [
    "phone"
   ],
@@ -4593,7 +5191,7 @@ window.BUREAU_CARDS = [
   "find": "Focus, or Modes and Routines"
  },
  {
-  "id": "phone-31",
+  "id": "phone-35",
   "areas": [
    "phone"
   ],
@@ -4621,7 +5219,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "phone-32",
+  "id": "phone-36",
   "areas": [
    "phone"
   ],
@@ -4649,7 +5247,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "phone-33",
+  "id": "phone-37",
   "areas": [
    "phone"
   ],
@@ -4676,7 +5274,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "phone-34",
+  "id": "phone-38",
   "areas": [
    "phone"
   ],
@@ -4702,11 +5300,10 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "a book app; a free one will do",
   "why": "The place on the screen where the feed's icon was now opens a book.",
-  "find": "",
-  "best": true
+  "find": ""
  },
  {
-  "id": "phone-35",
+  "id": "phone-39",
   "areas": [
    "phone"
   ],
@@ -4733,7 +5330,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "phone-36",
+  "id": "phone-40",
   "areas": [
    "phone"
   ],
@@ -4768,6 +5365,117 @@ window.BUREAU_CARDS = [
    "sleep"
   ],
   "fits": [
+   "earlier"
+  ],
+  "flags": [],
+  "causes": [
+   "ill",
+   "trip",
+   "work",
+   "chaos",
+   "faded",
+   "toobig",
+   "alone",
+   "dark",
+   "sofa",
+   "phone"
+  ],
+  "kind": "starts",
+  "minutes": 2,
+  "low": true,
+  "title": "An alarm tomorrow named 'Teeth', half an hour before the usual lights out",
+  "steps": [
+   "Think of when the light last went off. Set an alarm for tomorrow, half an hour before that time.",
+   "Name it 'Teeth'. On shifts, count back from the hour sleep really starts after tomorrow's work.",
+   "When it sounds: teeth, nightclothes, bed. Lying there awake is allowed. It is for one night."
+  ],
+  "bolt": "Put the nightclothes next to the toothbrush now, so the alarm leads to one place, not two.",
+  "message": "",
+  "needs": "",
+  "why": "The evening gets a closing time that rings, and the first act is as small as a toothbrush.",
+  "find": "",
+  "back": true
+ },
+ {
+  "id": "sleep-02",
+  "areas": [
+   "sleep"
+  ],
+  "fits": [
+   "wake"
+  ],
+  "flags": [],
+  "causes": [
+   "ill",
+   "trip",
+   "work",
+   "chaos",
+   "faded",
+   "toobig",
+   "alone",
+   "dark",
+   "sofa",
+   "phone"
+  ],
+  "kind": "starts",
+  "minutes": 2,
+  "low": true,
+  "title": "Tomorrow's alarm ten minutes earlier, the phone left beside a ready mug",
+  "steps": [
+   "Move tomorrow's alarm ten minutes earlier. After a late shift, move the next ordinary morning's.",
+   "Put the tea or coffee in a mug now. At bedtime the phone goes beside it, loud, out of arm's reach.",
+   "When it sounds: up, switch it off, water on. The ten minutes are for that drink and nothing else."
+  ],
+  "bolt": "Leave a jumper and socks next to the mug, so the bed is not the only warm place.",
+  "message": "",
+  "needs": "",
+  "why": "The alarm can only be stopped standing up, and there is a drink where it is stopped.",
+  "find": "",
+  "back": true
+ },
+ {
+  "id": "sleep-03",
+  "areas": [
+   "sleep"
+  ],
+  "fits": [
+   "calm"
+  ],
+  "flags": [],
+  "causes": [
+   "ill",
+   "trip",
+   "work",
+   "chaos",
+   "faded",
+   "toobig",
+   "alone",
+   "dark",
+   "sofa",
+   "phone"
+  ],
+  "kind": "starts",
+  "minutes": 2,
+  "low": true,
+  "title": "Paper and a pen on the pillow now, for one worry in one line at lights out",
+  "steps": [
+   "Write one hour of tomorrow on a sheet of paper, on a break or after work. Lay it on the pillow, with a pen.",
+   "At lights out, write the loudest worry under it, in one line. It is looked at then, not now.",
+   "Fold it and put it in a shoe by the front door. It leaves the bed and is met there tomorrow."
+  ],
+  "bolt": "Set an alarm for that hour now. Name it 'The shoe'.",
+  "message": "",
+  "needs": "",
+  "why": "The pillow is not free until the worry is on paper, and the paper sleeps by the door.",
+  "find": "",
+  "back": true
+ },
+ {
+  "id": "sleep-04",
+  "areas": [
+   "sleep"
+  ],
+  "fits": [
    "earlier",
    "calm"
   ],
@@ -4794,7 +5502,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "sleep-02",
+  "id": "sleep-05",
   "areas": [
    "sleep"
   ],
@@ -4826,7 +5534,7 @@ window.BUREAU_CARDS = [
   "find": "Off timer or Sleep timer"
  },
  {
-  "id": "sleep-03",
+  "id": "sleep-06",
   "areas": [
    "sleep"
   ],
@@ -4855,7 +5563,7 @@ window.BUREAU_CARDS = [
   "best": true
  },
  {
-  "id": "sleep-04",
+  "id": "sleep-07",
   "areas": [
    "sleep"
   ],
@@ -4884,14 +5592,16 @@ window.BUREAU_CARDS = [
   "find": "Bedtime mode or Colour Filters"
  },
  {
-  "id": "sleep-05",
+  "id": "sleep-08",
   "areas": [
    "sleep"
   ],
   "fits": [
+   "bedphone",
+   "calm",
    "earlier",
-   "wake",
-   "calm"
+   "read",
+   "wake"
   ],
   "flags": [],
   "causes": [
@@ -4914,7 +5624,7 @@ window.BUREAU_CARDS = [
   "best": true
  },
  {
-  "id": "sleep-06",
+  "id": "sleep-09",
   "areas": [
    "sleep"
   ],
@@ -4945,7 +5655,7 @@ window.BUREAU_CARDS = [
   "find": "Notification schedule or Quiet hours"
  },
  {
-  "id": "sleep-07",
+  "id": "sleep-10",
   "areas": [
    "sleep"
   ],
@@ -4976,7 +5686,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "sleep-08",
+  "id": "sleep-11",
   "areas": [
    "sleep"
   ],
@@ -5004,7 +5714,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "sleep-09",
+  "id": "sleep-12",
   "areas": [
    "sleep"
   ],
@@ -5034,7 +5744,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "sleep-10",
+  "id": "sleep-13",
   "areas": [
    "sleep"
   ],
@@ -5061,7 +5771,7 @@ window.BUREAU_CARDS = [
   "find": "Clock"
  },
  {
-  "id": "sleep-11",
+  "id": "sleep-14",
   "areas": [
    "sleep"
   ],
@@ -5091,7 +5801,7 @@ window.BUREAU_CARDS = [
   "find": "Snooze"
  },
  {
-  "id": "sleep-12",
+  "id": "sleep-15",
   "areas": [
    "sleep"
   ],
@@ -5119,7 +5829,7 @@ window.BUREAU_CARDS = [
   "find": "Label or Name"
  },
  {
-  "id": "sleep-13",
+  "id": "sleep-16",
   "areas": [
    "sleep"
   ],
@@ -5148,7 +5858,7 @@ window.BUREAU_CARDS = [
   "find": "Shortcuts, then Automation"
  },
  {
-  "id": "sleep-14",
+  "id": "sleep-17",
   "areas": [
    "sleep"
   ],
@@ -5177,7 +5887,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "sleep-15",
+  "id": "sleep-18",
   "areas": [
    "sleep"
   ],
@@ -5204,7 +5914,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "sleep-16",
+  "id": "sleep-19",
   "areas": [
    "sleep"
   ],
@@ -5233,7 +5943,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "sleep-17",
+  "id": "sleep-20",
   "areas": [
    "sleep"
   ],
@@ -5262,7 +5972,7 @@ window.BUREAU_CARDS = [
   "find": "Delivery instructions"
  },
  {
-  "id": "sleep-18",
+  "id": "sleep-21",
   "areas": [
    "sleep"
   ],
@@ -5292,7 +6002,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "sleep-19",
+  "id": "sleep-22",
   "areas": [
    "sleep"
   ],
@@ -5319,7 +6029,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "sleep-20",
+  "id": "sleep-23",
   "areas": [
    "sleep"
   ],
@@ -5349,7 +6059,7 @@ window.BUREAU_CARDS = [
   "best": true
  },
  {
-  "id": "sleep-21",
+  "id": "sleep-24",
   "areas": [
    "sleep"
   ],
@@ -5379,7 +6089,7 @@ window.BUREAU_CARDS = [
   "find": "Wi-Fi, then Date & time"
  },
  {
-  "id": "sleep-22",
+  "id": "sleep-25",
   "areas": [
    "sleep"
   ],
@@ -5410,7 +6120,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "sleep-23",
+  "id": "sleep-26",
   "areas": [
    "sleep"
   ],
@@ -5440,7 +6150,7 @@ window.BUREAU_CARDS = [
   "find": "Regular order or Delivery slot"
  },
  {
-  "id": "sleep-24",
+  "id": "sleep-27",
   "areas": [
    "sleep"
   ],
@@ -5470,7 +6180,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "sleep-25",
+  "id": "sleep-28",
   "areas": [
    "sleep"
   ],
@@ -5498,7 +6208,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "sleep-26",
+  "id": "sleep-29",
   "areas": [
    "sleep"
   ],
@@ -5527,7 +6237,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "sleep-27",
+  "id": "sleep-30",
   "areas": [
    "sleep"
   ],
@@ -5557,7 +6267,7 @@ window.BUREAU_CARDS = [
   "find": "Sleep timer"
  },
  {
-  "id": "sleep-28",
+  "id": "sleep-31",
   "areas": [
    "sleep"
   ],
@@ -5585,7 +6295,7 @@ window.BUREAU_CARDS = [
   "best": true
  },
  {
-  "id": "sleep-29",
+  "id": "sleep-32",
   "areas": [
    "sleep"
   ],
@@ -5616,7 +6326,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "sleep-30",
+  "id": "sleep-33",
   "areas": [
    "sleep"
   ],
@@ -5646,7 +6356,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "sleep-31",
+  "id": "sleep-34",
   "areas": [
    "sleep"
   ],
@@ -5674,7 +6384,7 @@ window.BUREAU_CARDS = [
   "find": "Show Previews or Lock screen"
  },
  {
-  "id": "sleep-32",
+  "id": "sleep-35",
   "areas": [
    "sleep"
   ],
@@ -5703,7 +6413,7 @@ window.BUREAU_CARDS = [
   "find": "Mute or Keep chats archived"
  },
  {
-  "id": "sleep-33",
+  "id": "sleep-36",
   "areas": [
    "sleep"
   ],
@@ -5730,7 +6440,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "sleep-34",
+  "id": "sleep-37",
   "areas": [
    "sleep"
   ],
@@ -5757,7 +6467,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "sleep-35",
+  "id": "sleep-38",
   "areas": [
    "sleep"
   ],
@@ -5785,7 +6495,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "sleep-36",
+  "id": "sleep-39",
   "areas": [
    "sleep"
   ],
@@ -5822,6 +6532,191 @@ window.BUREAU_CARDS = [
   "fits": [
    "language"
   ],
+  "flags": [],
+  "causes": [
+   "ill",
+   "trip",
+   "work",
+   "chaos",
+   "faded",
+   "toobig",
+   "alone",
+   "dark",
+   "sofa",
+   "phone"
+  ],
+  "kind": "starts",
+  "minutes": 2,
+  "low": true,
+  "title": "One sentence in the language, on a slip folded into tomorrow's mug",
+  "steps": [
+   "Take the easiest sentence from lesson one, the app or the book. Copy it on a slip by hand.",
+   "Fold it and put it in the mug used first tomorrow.",
+   "Tomorrow, while the water heats, say it aloud three times. Then the lesson is over."
+  ],
+  "bolt": "Write what it means on the back, so nothing has to be looked up.",
+  "message": "",
+  "needs": "",
+  "why": "The slip has to come out before the drink goes in, and the lesson is one line long.",
+  "find": "",
+  "back": true
+ },
+ {
+  "id": "make-02",
+  "areas": [
+   "make"
+  ],
+  "fits": [
+   "music"
+  ],
+  "flags": [],
+  "causes": [
+   "ill",
+   "trip",
+   "work",
+   "chaos",
+   "faded",
+   "toobig",
+   "alone",
+   "dark",
+   "sofa",
+   "phone"
+  ],
+  "kind": "starts",
+  "minutes": 2,
+  "low": true,
+  "title": "The instrument out of its case, on the evening seat, for four bars tomorrow",
+  "steps": [
+   "Take it out of the case. When going to bed, lay it on the evening seat. Piano: lid up, stool out.",
+   "Put the easiest tune beside it: the page, or its name on a slip.",
+   "Tomorrow, before sitting down: the first four bars, slowly, once. Out of tune is allowed."
+  ],
+  "bolt": "Shut the case and put it under the bed, so putting it away is the longer job.",
+  "message": "",
+  "needs": "",
+  "why": "It has to be picked up before anyone sits down, and four bars take less than a minute.",
+  "find": "",
+  "back": true
+ },
+ {
+  "id": "make-03",
+  "areas": [
+   "make"
+  ],
+  "fits": [
+   "write"
+  ],
+  "flags": [],
+  "causes": [
+   "ill",
+   "trip",
+   "work",
+   "chaos",
+   "faded",
+   "toobig",
+   "alone",
+   "dark",
+   "sofa",
+   "phone"
+  ],
+  "kind": "starts",
+  "minutes": 2,
+  "low": true,
+  "title": "Half a sentence on paper now, left on tomorrow's plate to be finished",
+  "steps": [
+   "On any paper, write the first half of a sentence and stop: 'Nobody had told her that'.",
+   "Lay it on the plate or bowl used first tomorrow, the pen on top.",
+   "Tomorrow, finish that sentence before eating. One full stop, and the writing is done."
+  ],
+  "bolt": "Write the name of the thing it belongs to in the corner: the diary, the story, the letter.",
+  "message": "",
+  "needs": "",
+  "why": "The page is not blank. It is waiting for the second half of one sentence.",
+  "find": "",
+  "back": true
+ },
+ {
+  "id": "make-04",
+  "areas": [
+   "make"
+  ],
+  "fits": [
+   "draw"
+  ],
+  "flags": [],
+  "causes": [
+   "ill",
+   "trip",
+   "work",
+   "chaos",
+   "faded",
+   "toobig",
+   "alone",
+   "dark",
+   "sofa",
+   "phone"
+  ],
+  "kind": "starts",
+  "minutes": 2,
+  "low": true,
+  "title": "A pencil and an old envelope by tomorrow's cup, for one drawing of the cup",
+  "steps": [
+   "Find a pencil or any pen, and an envelope with a clean back.",
+   "Lay both where the first drink is drunk tomorrow, the cup standing on the envelope.",
+   "Tomorrow, while the drink cools, draw the cup. One line round it is enough. Then drink."
+  ],
+  "bolt": "Write 'Cup' and tomorrow's date in the corner now. The sheet has already been started.",
+  "message": "",
+  "needs": "",
+  "why": "The paper is scrap, the subject is on the table, and the drink sets the time.",
+  "find": "",
+  "back": true
+ },
+ {
+  "id": "make-05",
+  "areas": [
+   "make"
+  ],
+  "fits": [
+   "study"
+  ],
+  "flags": [],
+  "causes": [
+   "ill",
+   "trip",
+   "work",
+   "chaos",
+   "faded",
+   "toobig",
+   "alone",
+   "dark",
+   "sofa",
+   "phone"
+  ],
+  "kind": "starts",
+  "minutes": 3,
+  "low": true,
+  "title": "One question on a slip, in the textbook left open on tomorrow's chair",
+  "steps": [
+   "Open the book at the next page. Turn its heading into one question and write that on a slip.",
+   "Lay the book open on the chair used first tomorrow. Course on a screen: slip on the closed laptop.",
+   "Tomorrow, before sitting down, find the answer. Write it on the slip in one line. Close the book."
+  ],
+  "bolt": "Clip a pen to the slip, or lay it in the fold of the book.",
+  "message": "",
+  "needs": "",
+  "why": "There is one question to answer, not a chapter to catch up on.",
+  "find": "",
+  "back": true
+ },
+ {
+  "id": "make-06",
+  "areas": [
+   "make"
+  ],
+  "fits": [
+   "language"
+  ],
   "flags": [
    "cond"
   ],
@@ -5845,7 +6740,7 @@ window.BUREAU_CARDS = [
   "find": "Language, in the profile settings"
  },
  {
-  "id": "make-02",
+  "id": "make-07",
   "areas": [
    "make"
   ],
@@ -5875,7 +6770,7 @@ window.BUREAU_CARDS = [
   "find": "Add account"
  },
  {
-  "id": "make-03",
+  "id": "make-08",
   "areas": [
    "make"
   ],
@@ -5905,7 +6800,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "make-04",
+  "id": "make-09",
   "areas": [
    "make"
   ],
@@ -5938,7 +6833,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "make-05",
+  "id": "make-10",
   "areas": [
    "make"
   ],
@@ -5968,7 +6863,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "make-06",
+  "id": "make-11",
   "areas": [
    "make"
   ],
@@ -5996,11 +6891,10 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "something left half finished",
   "why": "After a gap, the eye meets three lines that say where things stopped.",
-  "find": "",
-  "best": true
+  "find": ""
  },
  {
-  "id": "make-07",
+  "id": "make-12",
   "areas": [
    "make"
   ],
@@ -6031,7 +6925,7 @@ window.BUREAU_CARDS = [
   "find": "Notifications"
  },
  {
-  "id": "make-08",
+  "id": "make-13",
   "areas": [
    "make"
   ],
@@ -6060,7 +6954,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "make-09",
+  "id": "make-14",
   "areas": [
    "make"
   ],
@@ -6091,7 +6985,7 @@ window.BUREAU_CARDS = [
   "find": "Download, in the audio app"
  },
  {
-  "id": "make-10",
+  "id": "make-15",
   "areas": [
    "make"
   ],
@@ -6123,7 +7017,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "make-11",
+  "id": "make-16",
   "areas": [
    "make"
   ],
@@ -6153,7 +7047,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "make-12",
+  "id": "make-17",
   "areas": [
    "make"
   ],
@@ -6183,7 +7077,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "make-13",
+  "id": "make-18",
   "areas": [
    "make"
   ],
@@ -6214,7 +7108,7 @@ window.BUREAU_CARDS = [
   "find": "Login Items or Startup Apps"
  },
  {
-  "id": "make-14",
+  "id": "make-19",
   "areas": [
    "make"
   ],
@@ -6243,7 +7137,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "make-15",
+  "id": "make-20",
   "areas": [
    "make"
   ],
@@ -6274,7 +7168,7 @@ window.BUREAU_CARDS = [
   "find": "Notification settings"
  },
  {
-  "id": "make-16",
+  "id": "make-21",
   "areas": [
    "make"
   ],
@@ -6302,7 +7196,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "make-17",
+  "id": "make-22",
   "areas": [
    "make"
   ],
@@ -6330,7 +7224,7 @@ window.BUREAU_CARDS = [
   "find": "Reading challenge or goal"
  },
  {
-  "id": "make-18",
+  "id": "make-23",
   "areas": [
    "make"
   ],
@@ -6360,7 +7254,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "make-19",
+  "id": "make-24",
   "areas": [
    "make"
   ],
@@ -6390,7 +7284,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "make-20",
+  "id": "make-25",
   "areas": [
    "make"
   ],
@@ -6420,7 +7314,7 @@ window.BUREAU_CARDS = [
   "best": true
  },
  {
-  "id": "make-21",
+  "id": "make-26",
   "areas": [
    "make"
   ],
@@ -6449,7 +7343,7 @@ window.BUREAU_CARDS = [
   "best": true
  },
  {
-  "id": "make-22",
+  "id": "make-27",
   "areas": [
    "make"
   ],
@@ -6477,7 +7371,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "make-23",
+  "id": "make-28",
   "areas": [
    "make"
   ],
@@ -6506,7 +7400,7 @@ window.BUREAU_CARDS = [
   "best": true
  },
  {
-  "id": "make-24",
+  "id": "make-29",
   "areas": [
    "make"
   ],
@@ -6534,7 +7428,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "make-25",
+  "id": "make-30",
   "areas": [
    "make"
   ],
@@ -6562,7 +7456,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "make-26",
+  "id": "make-31",
   "areas": [
    "make"
   ],
@@ -6595,7 +7489,7 @@ window.BUREAU_CARDS = [
   "find": "Autoplay"
  },
  {
-  "id": "make-27",
+  "id": "make-32",
   "areas": [
    "make"
   ],
@@ -6627,7 +7521,7 @@ window.BUREAU_CARDS = [
   "find": "Daily goal"
  },
  {
-  "id": "make-28",
+  "id": "make-33",
   "areas": [
    "make"
   ],
@@ -6655,7 +7549,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "make-29",
+  "id": "make-34",
   "areas": [
    "make"
   ],
@@ -6683,7 +7577,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "make-30",
+  "id": "make-35",
   "areas": [
    "make"
   ],
@@ -6711,7 +7605,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "make-31",
+  "id": "make-36",
   "areas": [
    "make"
   ],
@@ -6739,7 +7633,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "make-32",
+  "id": "make-37",
   "areas": [
    "make"
   ],
@@ -6769,7 +7663,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "make-33",
+  "id": "make-38",
   "areas": [
    "make"
   ],
@@ -6797,7 +7691,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "make-34",
+  "id": "make-39",
   "areas": [
    "make"
   ],
@@ -6828,7 +7722,7 @@ window.BUREAU_CARDS = [
   "find": "Users or Other users"
  },
  {
-  "id": "make-35",
+  "id": "make-40",
   "areas": [
    "make"
   ],
@@ -6855,7 +7749,7 @@ window.BUREAU_CARDS = [
   "find": "Proofing, or Spelling and grammar"
  },
  {
-  "id": "make-36",
+  "id": "make-41",
   "areas": [
    "make"
   ],
@@ -6883,7 +7777,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "make-37",
+  "id": "make-42",
   "areas": [
    "make"
   ],
@@ -6913,7 +7807,7 @@ window.BUREAU_CARDS = [
   "find": "Siri or Assistant language"
  },
  {
-  "id": "make-38",
+  "id": "make-43",
   "areas": [
    "make"
   ],
@@ -6939,7 +7833,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "make-39",
+  "id": "make-44",
   "areas": [
    "make"
   ],
@@ -6969,7 +7863,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "make-40",
+  "id": "make-45",
   "areas": [
    "make"
   ],
@@ -6994,7 +7888,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "make-41",
+  "id": "make-46",
   "areas": [
    "make"
   ],
@@ -7022,7 +7916,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "make-42",
+  "id": "make-47",
   "areas": [
    "make"
   ],
@@ -7051,7 +7945,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "make-43",
+  "id": "make-48",
   "areas": [
    "make"
   ],
@@ -7080,7 +7974,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "make-44",
+  "id": "make-49",
   "areas": [
    "make"
   ],
@@ -7110,7 +8004,7 @@ window.BUREAU_CARDS = [
   "find": "Add to Home Screen"
  },
  {
-  "id": "make-45",
+  "id": "make-50",
   "areas": [
    "make"
   ],
@@ -7147,6 +8041,154 @@ window.BUREAU_CARDS = [
   "fits": [
    "friends"
   ],
+  "flags": [],
+  "causes": [
+   "ill",
+   "trip",
+   "work",
+   "chaos",
+   "faded",
+   "toobig",
+   "alone",
+   "dark",
+   "sofa",
+   "phone"
+  ],
+  "kind": "starts",
+  "minutes": 2,
+  "low": true,
+  "title": "One message to one friend now, asking for ten minutes by phone tomorrow",
+  "steps": [
+   "Pick the friend who is easiest to talk to. Not the one owed the longest answer.",
+   "Put a real time in the message below and send it.",
+   "Set an alarm for that time with the friend's name. No answer by then: send one photo of the day."
+  ],
+  "bolt": "Star the friend's number, so it is at the top when the alarm sounds.",
+  "message": "You came to mind today. Are you free for ten minutes on the phone tomorrow, around [time]? I'd like to hear how you are.",
+  "needs": "",
+  "why": "The friend knows the time and the length, so the call has two people expecting it.",
+  "find": "",
+  "back": true
+ },
+ {
+  "id": "people-02",
+  "areas": [
+   "people"
+  ],
+  "fits": [
+   "family"
+  ],
+  "flags": [],
+  "causes": [
+   "ill",
+   "trip",
+   "work",
+   "chaos",
+   "faded",
+   "toobig",
+   "alone",
+   "dark",
+   "sofa",
+   "phone"
+  ],
+  "kind": "starts",
+  "minutes": 2,
+  "low": true,
+  "title": "One relative told now of a five-minute call tomorrow, on the way home",
+  "steps": [
+   "Pick one relative, the easiest one. Put a time in the message below and send it.",
+   "Set an alarm for that time, named with the relative's name and 'five minutes'.",
+   "Tomorrow, ring on the walk home or from the bus stop. Arriving at the door ends the call."
+  ],
+  "bolt": "Put one question in the alarm's name: the knee, the garden, the dog.",
+  "message": "I'll ring you tomorrow around [time], for five minutes on my way home. Nothing is wrong, I'd like to hear your voice.",
+  "needs": "",
+  "why": "The call is expected, it is short, and the front door ends it politely.",
+  "find": "",
+  "back": true
+ },
+ {
+  "id": "people-03",
+  "areas": [
+   "people"
+  ],
+  "fits": [
+   "present"
+  ],
+  "flags": [],
+  "causes": [
+   "ill",
+   "trip",
+   "work",
+   "chaos",
+   "faded",
+   "toobig",
+   "alone",
+   "dark",
+   "sofa",
+   "phone"
+  ],
+  "kind": "starts",
+  "minutes": 2,
+  "low": true,
+  "title": "One name on the lock screen, for one drink tomorrow with the phone away",
+  "steps": [
+   "Pick one person who will be seen tomorrow: a flatmate, a child, a colleague on the break.",
+   "Write in Notes: '[Name]: phone away until the cup is empty'. Make a screenshot the lock screen.",
+   "When they sit down, the phone goes in a coat or bag. It comes out when the cup is empty."
+  ],
+  "bolt": "Add one question for them under the name, for the first silence.",
+  "message": "",
+  "needs": "",
+  "why": "The hand that reaches for the phone meets the name of the person sitting there.",
+  "find": "",
+  "back": true
+ },
+ {
+  "id": "people-04",
+  "areas": [
+   "people"
+  ],
+  "fits": [
+   "newpeople"
+  ],
+  "flags": [],
+  "causes": [
+   "ill",
+   "trip",
+   "work",
+   "chaos",
+   "faded",
+   "toobig",
+   "alone",
+   "dark",
+   "sofa",
+   "phone"
+  ],
+  "kind": "starts",
+  "minutes": 2,
+  "low": true,
+  "title": "One message now to someone met once: a coffee tomorrow, at a set time",
+  "steps": [
+   "Pick someone met once or twice: work, a course, the stairwell. Fill in the message below and send it.",
+   "Choose a cafe, canteen or bench already known. Set an alarm for leaving, with its name.",
+   "Go whether or not they come. Twenty minutes with one drink there is the whole outing."
+  ],
+  "bolt": "Nobody's number: write one question for a neighbour or colleague on a slip in the coat pocket.",
+  "message": "Hello, it's [name] from [place]. I'm having a coffee at [where] tomorrow around [time]. Come along if you're free.",
+  "needs": "",
+  "why": "The place and time stand without an answer, so a no does not cancel the outing.",
+  "find": "",
+  "back": true
+ },
+ {
+  "id": "people-05",
+  "areas": [
+   "people"
+  ],
+  "fits": [
+   "friends"
+  ],
   "flags": [
    "person",
    "weekday"
@@ -7171,7 +8213,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "people-02",
+  "id": "people-06",
   "areas": [
    "people"
   ],
@@ -7202,7 +8244,7 @@ window.BUREAU_CARDS = [
   "find": "Group similar faces"
  },
  {
-  "id": "people-03",
+  "id": "people-07",
   "areas": [
    "people"
   ],
@@ -7230,7 +8272,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "people-04",
+  "id": "people-08",
   "areas": [
    "people"
   ],
@@ -7258,7 +8300,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "people-05",
+  "id": "people-09",
   "areas": [
    "people"
   ],
@@ -7287,7 +8329,7 @@ window.BUREAU_CARDS = [
   "find": "Do Not Disturb"
  },
  {
-  "id": "people-06",
+  "id": "people-10",
   "areas": [
    "people"
   ],
@@ -7316,7 +8358,7 @@ window.BUREAU_CARDS = [
   "find": "Respond with Text or Quick responses"
  },
  {
-  "id": "people-07",
+  "id": "people-11",
   "areas": [
    "people"
   ],
@@ -7345,7 +8387,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "people-08",
+  "id": "people-12",
   "areas": [
    "people"
   ],
@@ -7371,11 +8413,10 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "",
   "why": "The top of the chat list now shows two names; everything else sits below them.",
-  "find": "",
-  "best": true
+  "find": ""
  },
  {
-  "id": "people-09",
+  "id": "people-13",
   "areas": [
    "people"
   ],
@@ -7403,7 +8444,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "people-10",
+  "id": "people-14",
   "areas": [
    "people"
   ],
@@ -7433,7 +8474,7 @@ window.BUREAU_CARDS = [
   "find": "Pot, Space or New account"
  },
  {
-  "id": "people-11",
+  "id": "people-15",
   "areas": [
    "people"
   ],
@@ -7462,7 +8503,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "people-12",
+  "id": "people-16",
   "areas": [
    "people"
   ],
@@ -7491,7 +8532,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "people-13",
+  "id": "people-17",
   "areas": [
    "people"
   ],
@@ -7518,7 +8559,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "people-14",
+  "id": "people-18",
   "areas": [
    "people"
   ],
@@ -7547,7 +8588,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "people-15",
+  "id": "people-19",
   "areas": [
    "people"
   ],
@@ -7577,7 +8618,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "people-16",
+  "id": "people-20",
   "areas": [
    "people"
   ],
@@ -7608,7 +8649,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "people-17",
+  "id": "people-21",
   "areas": [
    "people"
   ],
@@ -7638,7 +8679,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "people-18",
+  "id": "people-22",
   "areas": [
    "people"
   ],
@@ -7668,7 +8709,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "people-19",
+  "id": "people-23",
   "areas": [
    "people"
   ],
@@ -7699,7 +8740,7 @@ window.BUREAU_CARDS = [
   "best": true
  },
  {
-  "id": "people-20",
+  "id": "people-24",
   "areas": [
    "people"
   ],
@@ -7728,7 +8769,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "people-21",
+  "id": "people-25",
   "areas": [
    "people"
   ],
@@ -7758,7 +8799,7 @@ window.BUREAU_CARDS = [
   "find": "Focus or Modes and Routines"
  },
  {
-  "id": "people-22",
+  "id": "people-26",
   "areas": [
    "people"
   ],
@@ -7786,7 +8827,7 @@ window.BUREAU_CARDS = [
   "find": "Lock screen notifications"
  },
  {
-  "id": "people-23",
+  "id": "people-27",
   "areas": [
    "people"
   ],
@@ -7816,7 +8857,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "people-24",
+  "id": "people-28",
   "areas": [
    "people"
   ],
@@ -7843,7 +8884,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "people-25",
+  "id": "people-29",
   "areas": [
    "people"
   ],
@@ -7874,7 +8915,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "people-26",
+  "id": "people-30",
   "areas": [
    "people"
   ],
@@ -7905,7 +8946,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "people-27",
+  "id": "people-31",
   "areas": [
    "people"
   ],
@@ -7937,7 +8978,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "people-28",
+  "id": "people-32",
   "areas": [
    "people"
   ],
@@ -7966,7 +9007,7 @@ window.BUREAU_CARDS = [
   "find": "Homepage or On startup"
  },
  {
-  "id": "people-29",
+  "id": "people-33",
   "areas": [
    "people"
   ],
@@ -7994,7 +9035,7 @@ window.BUREAU_CARDS = [
   "find": "Vibration"
  },
  {
-  "id": "people-30",
+  "id": "people-34",
   "areas": [
    "people"
   ],
@@ -8025,7 +9066,7 @@ window.BUREAU_CARDS = [
   "find": "Focus"
  },
  {
-  "id": "people-31",
+  "id": "people-35",
   "areas": [
    "people"
   ],
@@ -8054,7 +9095,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "people-32",
+  "id": "people-36",
   "areas": [
    "people"
   ],
@@ -8084,7 +9125,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "people-33",
+  "id": "people-37",
   "areas": [
    "people"
   ],
@@ -8110,10 +9151,11 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "",
   "why": "Under Favourites in the phone app there is now one name; one press on it starts the call.",
-  "find": ""
+  "find": "",
+  "best": true
  },
  {
-  "id": "people-34",
+  "id": "people-38",
   "areas": [
    "people"
   ],
@@ -8143,7 +9185,7 @@ window.BUREAU_CARDS = [
   "find": "Siri or Assistant"
  },
  {
-  "id": "people-35",
+  "id": "people-39",
   "areas": [
    "people"
   ],
@@ -8173,7 +9215,7 @@ window.BUREAU_CARDS = [
   "find": "Ringtone"
  },
  {
-  "id": "people-36",
+  "id": "people-40",
   "areas": [
    "people"
   ],
@@ -8201,7 +9243,7 @@ window.BUREAU_CARDS = [
   "find": "Raise to Wake or Lift to wake"
  },
  {
-  "id": "people-37",
+  "id": "people-41",
   "areas": [
    "people"
   ],
@@ -8229,7 +9271,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "people-38",
+  "id": "people-42",
   "areas": [
    "people"
   ],
@@ -8263,6 +9305,117 @@ window.BUREAU_CARDS = [
    "home"
   ],
   "fits": [
+   "tidy"
+  ],
+  "flags": [],
+  "causes": [
+   "ill",
+   "trip",
+   "work",
+   "chaos",
+   "faded",
+   "toobig",
+   "alone",
+   "dark",
+   "sofa",
+   "phone"
+  ],
+  "kind": "starts",
+  "minutes": 2,
+  "low": true,
+  "title": "One empty bag on the door handle, for the rubbish from one table tomorrow",
+  "steps": [
+   "Hang an empty bag on the inside handle of the front door.",
+   "Choose one surface: the bedside table, the sofa table. Lay a slip on it: 'This one only'.",
+   "Tomorrow, before going out: its rubbish into the bag, the bag out to the bin. The rest stays put."
+  ],
+  "bolt": "Put the first piece in now, whatever is within reach of the sofa.",
+  "message": "",
+  "needs": "",
+  "why": "The bag is at the exit and the job has an edge: one table, rubbish only.",
+  "find": "",
+  "back": true
+ },
+ {
+  "id": "home-02",
+  "areas": [
+   "home"
+  ],
+  "fits": [
+   "paper"
+  ],
+  "flags": [],
+  "causes": [
+   "ill",
+   "trip",
+   "work",
+   "chaos",
+   "faded",
+   "toobig",
+   "alone",
+   "dark",
+   "sofa",
+   "phone"
+  ],
+  "kind": "starts",
+  "minutes": 2,
+  "low": true,
+  "title": "One envelope from the pile on tomorrow's breakfast plate, for opening only",
+  "steps": [
+   "Take the top envelope from the pile. Leave the pile exactly where it is.",
+   "Lay it on the plate or bowl used first tomorrow, a knife beside it.",
+   "Tomorrow, open it, read the first lines, write on the front what it wants and by when. No more."
+  ],
+  "bolt": "Lay a pen next to the knife, for the two words on the front.",
+  "message": "",
+  "needs": "",
+  "why": "One envelope is in the way of breakfast; the pile is not part of the order.",
+  "find": "",
+  "back": true
+ },
+ {
+  "id": "home-03",
+  "areas": [
+   "home"
+  ],
+  "fits": [
+   "organised"
+  ],
+  "flags": [],
+  "causes": [
+   "ill",
+   "trip",
+   "work",
+   "chaos",
+   "faded",
+   "toobig",
+   "alone",
+   "dark",
+   "sofa",
+   "phone"
+  ],
+  "kind": "starts",
+  "minutes": 3,
+  "low": true,
+  "title": "One loose end given an alarm tomorrow, the number to ring in its name",
+  "steps": [
+   "Pick one thing left hanging that a single call or message would settle: the dentist, the parcel.",
+   "Look up the number now. Set an alarm for tomorrow, on a break, when they are open.",
+   "Name it with the number and the first words: '[number], any appointment this month'."
+  ],
+  "bolt": "Screenshot the customer or appointment number now, so it is the newest picture on the phone.",
+  "message": "",
+  "needs": "",
+  "why": "The alarm carries the number and the words, so the break is spent on the call.",
+  "find": "",
+  "back": true
+ },
+ {
+  "id": "home-04",
+  "areas": [
+   "home"
+  ],
+  "fits": [
    "paper"
   ],
   "flags": [],
@@ -8288,7 +9441,7 @@ window.BUREAU_CARDS = [
   "best": true
  },
  {
-  "id": "home-02",
+  "id": "home-05",
   "areas": [
    "home"
   ],
@@ -8318,7 +9471,7 @@ window.BUREAU_CARDS = [
   "find": "Payment date or Billing date"
  },
  {
-  "id": "home-03",
+  "id": "home-06",
   "areas": [
    "home"
   ],
@@ -8349,7 +9502,7 @@ window.BUREAU_CARDS = [
   "best": true
  },
  {
-  "id": "home-04",
+  "id": "home-07",
   "areas": [
    "home"
   ],
@@ -8381,7 +9534,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "home-05",
+  "id": "home-08",
   "areas": [
    "home"
   ],
@@ -8411,7 +9564,7 @@ window.BUREAU_CARDS = [
   "find": "Voicemail greeting"
  },
  {
-  "id": "home-06",
+  "id": "home-09",
   "areas": [
    "home"
   ],
@@ -8442,7 +9595,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "home-07",
+  "id": "home-10",
   "areas": [
    "home"
   ],
@@ -8473,7 +9626,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "home-08",
+  "id": "home-11",
   "areas": [
    "home"
   ],
@@ -8503,7 +9656,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "home-09",
+  "id": "home-12",
   "areas": [
    "home"
   ],
@@ -8530,7 +9683,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "home-10",
+  "id": "home-13",
   "areas": [
    "home"
   ],
@@ -8560,7 +9713,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "home-11",
+  "id": "home-14",
   "areas": [
    "home"
   ],
@@ -8588,7 +9741,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "home-12",
+  "id": "home-15",
   "areas": [
    "home"
   ],
@@ -8618,7 +9771,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "home-13",
+  "id": "home-16",
   "areas": [
    "home"
   ],
@@ -8649,7 +9802,7 @@ window.BUREAU_CARDS = [
   "best": true
  },
  {
-  "id": "home-14",
+  "id": "home-17",
   "areas": [
    "home"
   ],
@@ -8678,7 +9831,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "home-15",
+  "id": "home-18",
   "areas": [
    "home"
   ],
@@ -8710,7 +9863,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "home-16",
+  "id": "home-19",
   "areas": [
    "home"
   ],
@@ -8739,7 +9892,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "home-17",
+  "id": "home-20",
   "areas": [
    "home"
   ],
@@ -8768,7 +9921,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "home-18",
+  "id": "home-21",
   "areas": [
    "home"
   ],
@@ -8797,7 +9950,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "home-19",
+  "id": "home-22",
   "areas": [
    "home"
   ],
@@ -8825,7 +9978,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "home-20",
+  "id": "home-23",
   "areas": [
    "home"
   ],
@@ -8855,7 +10008,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "home-21",
+  "id": "home-24",
   "areas": [
    "home"
   ],
@@ -8885,7 +10038,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "home-22",
+  "id": "home-25",
   "areas": [
    "home"
   ],
@@ -8915,7 +10068,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "home-23",
+  "id": "home-26",
   "areas": [
    "home"
   ],
@@ -8943,7 +10096,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "home-24",
+  "id": "home-27",
   "areas": [
    "home"
   ],
@@ -8971,7 +10124,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "home-25",
+  "id": "home-28",
   "areas": [
    "home"
   ],
@@ -9002,7 +10155,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "home-26",
+  "id": "home-29",
   "areas": [
    "home"
   ],
@@ -9031,7 +10184,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "home-27",
+  "id": "home-30",
   "areas": [
    "home"
   ],
@@ -9061,7 +10214,7 @@ window.BUREAU_CARDS = [
   "best": true
  },
  {
-  "id": "home-28",
+  "id": "home-31",
   "areas": [
    "home"
   ],
@@ -9092,7 +10245,7 @@ window.BUREAU_CARDS = [
   "best": true
  },
  {
-  "id": "home-29",
+  "id": "home-32",
   "areas": [
    "home"
   ],
@@ -9123,7 +10276,7 @@ window.BUREAU_CARDS = [
   "best": true
  },
  {
-  "id": "home-30",
+  "id": "home-33",
   "areas": [
    "home"
   ],
@@ -9151,7 +10304,7 @@ window.BUREAU_CARDS = [
   "find": "Text replacement or Personal dictionary"
  },
  {
-  "id": "home-31",
+  "id": "home-34",
   "areas": [
    "home"
   ],
@@ -9181,7 +10334,7 @@ window.BUREAU_CARDS = [
   "find": "Calendar sync or Subscribed calendar"
  },
  {
-  "id": "home-32",
+  "id": "home-35",
   "areas": [
    "home"
   ],
@@ -9209,7 +10362,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "home-33",
+  "id": "home-36",
   "areas": [
    "home"
   ],
@@ -9240,7 +10393,7 @@ window.BUREAU_CARDS = [
   "find": "On startup or Homepage"
  },
  {
-  "id": "home-34",
+  "id": "home-37",
   "areas": [
    "home"
   ],
@@ -9271,7 +10424,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "home-35",
+  "id": "home-38",
   "areas": [
    "home"
   ],
@@ -9299,7 +10452,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "home-36",
+  "id": "home-39",
   "areas": [
    "home"
   ],
@@ -9328,7 +10481,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "home-37",
+  "id": "home-40",
   "areas": [
    "home"
   ],
@@ -9357,7 +10510,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "home-38",
+  "id": "home-41",
   "areas": [
    "home"
   ],
@@ -9385,7 +10538,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "home-39",
+  "id": "home-42",
   "areas": [
    "home"
   ],
@@ -9413,7 +10566,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "home-40",
+  "id": "home-43",
   "areas": [
    "home"
   ],
@@ -9442,7 +10595,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "home-41",
+  "id": "home-44",
   "areas": [
    "home"
   ],
@@ -9471,7 +10624,7 @@ window.BUREAU_CARDS = [
   "find": "AutoFill or Autofill service"
  },
  {
-  "id": "home-42",
+  "id": "home-45",
   "areas": [
    "home"
   ],
@@ -9500,7 +10653,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "home-43",
+  "id": "home-46",
   "areas": [
    "home"
   ],
@@ -9528,7 +10681,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "home-44",
+  "id": "home-47",
   "areas": [
    "home"
   ],
@@ -9556,7 +10709,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "home-45",
+  "id": "home-48",
   "areas": [
    "home"
   ],
@@ -9642,7 +10795,8 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "a Google account",
   "why": "Fewer alcohol adverts reach the eye between searches and videos.",
-  "find": "My Ad Centre or Ad topics"
+  "find": "My Ad Centre or Ad topics",
+  "best": true
  },
  {
   "id": "stop-06",
@@ -9950,7 +11104,17 @@ window.BUREAU_CARDS = [
   ],
   "flags": [],
   "causes": [
-   "alone"
+   "alone",
+   "reach",
+   "sofa",
+   "faded",
+   "company",
+   "work",
+   "chaos",
+   "toobig",
+   "trip",
+   "phone",
+   "dark"
   ],
   "kind": "starts",
   "minutes": 4,
@@ -9966,7 +11130,8 @@ window.BUREAU_CARDS = [
   "needs": "a GP or family doctor with a website",
   "why": "The surgery's form now opens with one press on a plain icon; nothing has been sent to anyone.",
   "find": "Add to Home Screen",
-  "best": true
+  "best": true,
+  "help": true
  },
  {
   "id": "stop-17",
@@ -9978,14 +11143,24 @@ window.BUREAU_CARDS = [
   ],
   "flags": [],
   "causes": [
-   "alone"
+   "alone",
+   "reach",
+   "sofa",
+   "faded",
+   "company",
+   "work",
+   "chaos",
+   "toobig",
+   "trip",
+   "phone",
+   "dark"
   ],
   "kind": "starts",
   "minutes": 2,
   "low": true,
   "title": "The alcohol helpline's number in contacts, under a plain surname",
   "steps": [
-   "Open the health service's own site. Find the national or local alcohol helpline number there.",
+   "In the United Kingdom: Drinkline, 0300 123 1110. Elsewhere: search the health service's site for 'alcohol helpline'.",
    "Open Contacts. Press + or New. Type the number in. Nothing is dialled.",
    "Name it as a plumber would be named: a plain surname. No company, no note. Press Save or Done."
   ],
@@ -9993,7 +11168,8 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "",
   "why": "The number is already in the phone under a plain name; no search stands before a call.",
-  "find": ""
+  "find": "",
+  "help": true
  },
  {
   "id": "stop-18",
@@ -11647,7 +12823,8 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "a cupboard shelf of one's own",
   "why": "The hand that goes for a glass in the evening finds something ready to pour.",
-  "find": ""
+  "find": "",
+  "best": true
  },
  {
   "id": "stop-74",
@@ -11713,7 +12890,9 @@ window.BUREAU_CARDS = [
   "message": "I smoke about [number] a day and want to stop. Which nicotine patches, gum or tablets would suit me, and how are they used?",
   "needs": "",
   "why": "The question is already written; the counter needs a phone held up and no speech.",
-  "find": ""
+  "find": "",
+  "best": true,
+  "help": true
  },
  {
   "id": "stop-76",
@@ -11776,7 +12955,8 @@ window.BUREAU_CARDS = [
   "message": "Small favour: could your cigarettes and lighter live in your room for a while, in this tin? Not asking you to stop. I just do better when I do not see them.",
   "needs": "a flatmate or partner who smokes",
   "why": "The pack on the shared table is behind a lid, in a room that is not entered.",
-  "find": ""
+  "find": "",
+  "best": true
  },
  {
   "id": "stop-78",
@@ -11806,7 +12986,8 @@ window.BUREAU_CARDS = [
   "message": "I am off cigarettes. Please do not offer me one, even if I ask nicely on a night out. That is the whole favour.",
   "needs": "",
   "why": "The pack that is always held out now has a reason to stay in its pocket.",
-  "find": ""
+  "find": "",
+  "best": true
  },
  {
   "id": "stop-79",
@@ -11834,7 +13015,119 @@ window.BUREAU_CARDS = [
   "message": "",
   "needs": "a workplace with a second spot for breaks",
   "why": "The break is still taken, at a door where no pack comes out.",
-  "find": ""
+  "find": "",
+  "best": true
+ },
+ {
+  "id": "stop-80",
+  "areas": [
+   "stop"
+  ],
+  "fits": [
+   "smoke"
+  ],
+  "flags": [],
+  "causes": [
+   "ill",
+   "trip",
+   "work",
+   "chaos",
+   "faded",
+   "toobig",
+   "alone",
+   "dark",
+   "sofa",
+   "phone"
+  ],
+  "kind": "starts",
+  "minutes": 2,
+  "low": true,
+  "title": "One cigarette struck off tomorrow, its place named on a slip round the pack",
+  "steps": [
+   "Pick the one easiest to miss tomorrow: the bus stop, the second break, the one after lunch.",
+   "Write 'Not the bus stop one' on a slip. Fix it round the pack with a rubber band, or in the lighter's pocket.",
+   "Tomorrow, at that moment, the pack stays shut. The other cigarettes are not part of this order."
+  ],
+  "bolt": "Put gum, a mint or a toothpick under the band, for the hand at that moment.",
+  "message": "",
+  "needs": "",
+  "why": "The band has to come off before the pack opens, and it names the one to leave.",
+  "find": "",
+  "back": true
+ },
+ {
+  "id": "stop-81",
+  "areas": [
+   "stop"
+  ],
+  "fits": [
+   "gaming"
+  ],
+  "flags": [],
+  "causes": [
+   "ill",
+   "trip",
+   "work",
+   "chaos",
+   "faded",
+   "toobig",
+   "alone",
+   "dark",
+   "sofa",
+   "phone"
+  ],
+  "kind": "starts",
+  "minutes": 2,
+  "low": true,
+  "title": "The controller in the fork drawer now, until tomorrow's dinner is eaten",
+  "steps": [
+   "Lay the controller in the drawer with the forks. On a computer, the mouse. On a phone, a slip: 'Eat first'.",
+   "Save and shut the game down fully now, so nothing is left running or waiting.",
+   "Tomorrow it stays in the drawer until dinner has been eaten at a table or a counter, off a plate."
+  ],
+  "bolt": "Take the headset off the desk as well and lay it on top of the controller.",
+  "message": "",
+  "needs": "",
+  "why": "Whoever comes for the controller finds the forks, and dinner gets its turn first.",
+  "find": "",
+  "back": true
+ },
+ {
+  "id": "stop-82",
+  "areas": [
+   "stop"
+  ],
+  "fits": [
+   "shopping"
+  ],
+  "flags": [],
+  "causes": [
+   "ill",
+   "trip",
+   "work",
+   "chaos",
+   "faded",
+   "toobig",
+   "alone",
+   "dark",
+   "sofa",
+   "phone"
+  ],
+  "kind": "starts",
+  "minutes": 2,
+  "low": true,
+  "title": "The basket's top item on a slip beside tomorrow's mug, bought by nobody yet",
+  "steps": [
+   "Open the shop used most. Copy the top item in the basket and its price on a slip.",
+   "Remove it from the basket and close the shop. Basket empty: write 'The next thing I see'.",
+   "Stand the slip by tomorrow's mug. With the drink, write yes or no on it. A yes waits for payday."
+  ],
+  "bolt": "Turn off that shop's notifications now, so it stays quiet until the slip has been read.",
+  "message": "",
+  "needs": "",
+  "why": "The thing is kept on paper, so the basket can be empty for one night.",
+  "find": "",
+  "back": true
  },
  {
   "id": "any-01",

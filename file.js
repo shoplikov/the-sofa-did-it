@@ -406,7 +406,8 @@
     ill: ['ILLNESS', 'The aircraft was grounded for repairs, correctly. No procedure existed for the first day back. That absence is the finding.'],
     trip: ['A TRIP', 'The routine was left at home and was not there on return. Routines do not travel and do not wait.'],
     phone: ['THE PHONE, IN THE HAND', 'The phone was within reach at every critical moment. Nothing else was.'],
-    alone: ['SINGLE-HANDED OPERATION', 'The flight was operated single-handed. Aircraft of this size are usually certified for two. This is a certification matter, not a personal one.'],
+    alone: ['SINGLE-HANDED OPERATION', 'The flight was operated single-handed, with nothing else on board sharing the load. That is a finding about the load, not about the pilot.'],
+    dread: ['THE FIRST STEP, TOO TALL', 'The first step was built too tall for the door it had to go through. Somebody designed it that way. It can be rebuilt lower.'],
     toobig: ['AN OVERLOADED AIRCRAFT', 'The aircraft was loaded for a different pilot: one with more hours in the day. The load is the finding.'],
     money: ['A SHORTAGE OF FUNDS', 'Funds ran short and the flight was the first cost cut. The plan depended on money the month did not contain.'],
     chaos: ['AN IRREGULAR TIMETABLE', 'The plan required a regular week. No regular week was available at this address.'],
@@ -1068,7 +1069,7 @@
   }
 
   // one: a Date. Then the file holds that single day and nothing else.
-  function ics(state, baseUrl, one) {
+  function ics(state, baseUrl, one, words) {
     var now = new Date(), y = now.getFullYear(), m = now.getMonth();
     var url = String(baseUrl == null ? '' : baseUrl).replace(/[\u0000-\u001f\u007f]/g, '').trim();
     var cur = y * 12 + m, end = 2027 * 12 + 5, days = [], k;
@@ -1080,7 +1081,7 @@
     if (one) days = [{ y: one.getFullYear(), m: one.getMonth(), d: one.getDate(), one: true }];
     var stamp = now.getUTCFullYear() + pad2(now.getUTCMonth() + 1) + pad2(now.getUTCDate()) + 'T' +
       pad2(now.getUTCHours()) + pad2(now.getUTCMinutes()) + pad2(now.getUTCSeconds()) + 'Z';
-    var desc = one ? (url ? url + ' ' : '') + 'Nothing is owed. Open it if something went down.'
+    var desc = one ? (words && words.desc ? words.desc + ' Is it still there? ' : '') + 'Open this page if it stopped, nothing is owed: ' + url
       : 'One question per modification. Any answer is acceptable. Nothing is owed.' + (url ? ' ' + url : '');
     var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//The Sofa Did It//Bureau of Fallen Resolutions//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
     days.forEach(function (e) {
@@ -1088,12 +1089,18 @@
       L.push('BEGIN:VEVENT');
       L.push('UID:' + (e.last ? 'final-report-' : e.one ? 'one-date-' : 'inspection-') + ymd(e.y, e.m, e.d) + '@thesofadidit');
       L.push('DTSTAMP:' + stamp);
-      L.push('DTSTART;VALUE=DATE:' + ymd(e.y, e.m, e.d));
-      L.push('DTEND;VALUE=DATE:' + ymd(next.getFullYear(), next.getMonth(), next.getDate()));
-      L.push('SUMMARY:' + icsText(e.one ? 'The sofa did it: is it still there?' : e.last ? 'Bureau: final report' : 'Bureau inspection (the modifications, not the pilot)'));
+      if (e.one) {   /* half past seven in the evening, wherever the phone is: an all-day entry shows no alert on many phones */
+        L.push('DTSTART:' + ymd(e.y, e.m, e.d) + 'T193000');
+        L.push('DTEND:' + ymd(e.y, e.m, e.d) + 'T194500');
+      } else {
+        L.push('DTSTART;VALUE=DATE:' + ymd(e.y, e.m, e.d));
+        L.push('DTEND;VALUE=DATE:' + ymd(next.getFullYear(), next.getMonth(), next.getDate()));
+      }
+      L.push('SUMMARY:' + icsText(e.one ? (words && words.title) || 'The sofa did it: is it still there?' : e.last ? 'Bureau: final report' : 'Bureau inspection (the modifications, not the pilot)'));
       L.push('DESCRIPTION:' + icsText(desc));
       if (/^https?:\/\/\S+$/i.test(url)) L.push('URL:' + url);
       L.push('TRANSP:TRANSPARENT');
+      if (e.one) L.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsText((words && words.title) || 'The sofa did it: is it still there?'), 'TRIGGER:PT0M', 'END:VALARM');
       L.push('END:VEVENT');
     });
     L.push('END:VCALENDAR');

@@ -17,6 +17,14 @@ stamp it INSTALLED, shut the page.
 Open the page on a phone. Tap "Open an investigation". Answer three questions with taps
 (typing is optional). Read the report. Pick one modification and do it.
 
+## Coming back
+
+The page never reminds anyone. After the first modification it offers two ways back: one
+date in the calendar, or a strip of tape with the finding on it (THE PHONE DID IT) and the
+page's address. When something goes down in February: say what got in the way, check
+whether the last modification is still there, read the finding, take one order or none.
+Nothing on the page counts days.
+
 ## What it is not
 
 - Not a habit tracker. It counts nothing: no streaks, no missed days.
@@ -43,7 +51,9 @@ from, a quote, a link and its limits. The same screen lists what is not known. N
 has tested whether this product changes anything by June.
 
 It handles sofas, not illnesses. Where a resolution involves addiction, an eating
-disorder or anyone's safety, a doctor or a helpline is the right investigator.
+disorder, a low mood that stays or anyone's safety, a doctor or a helpline is the right
+investigator. The drinking and smoking paths carry one line each from the NHS and the
+World Health Organization, with links.
 
 ## Files
 

@@ -36,7 +36,7 @@
     phone: [["scroll", "Less scrolling"], ["bedphone", "No phone in bed"], ["focus", "Focus for work or study"], ["read", "Reading instead"]],
     sleep: [["earlier", "To bed earlier"], ["wake", "Up earlier"], ["calm", "Sleeping better"]],
     make: [["language", "A language"], ["music", "An instrument"], ["write", "Writing"], ["read", "Reading"], ["draw", "Drawing or a craft"], ["study", "A course, code, an exam"]],
-    people: [["friends", "Seeing friends"], ["family", "Calling family"], ["present", "Being present at home"], ["newpeople", "Meeting new people"]],
+    people: [["friends", "Seeing friends"], ["family", "Calling family"], ["present", "Being present at home"], ["newpeople", "Meeting people, feeling less alone"]],
     home: [["tidy", "A tidier home"], ["paper", "Paperwork and bills"], ["organised", "Getting organised"]],
     stop: [["alcohol", "Drinking"], ["smoke", "Smoking or vaping"], ["gaming", "Gaming"], ["shopping", "Buying things"], ["unnamed", "I would rather not say"]],
     any: []
@@ -55,6 +55,7 @@
     ["phone", "The phone", "And then it was midnight", "THE PHONE, IN THE HAND", "The phone was within reach at every critical moment. Nothing else was."],
     ["alone", "I was doing it alone", "Single-handed", "SINGLE-HANDED OPERATION", "The flight was operated single-handed, with nothing else on board sharing the load. That is a finding about the load, not about the pilot."],
     ["toobig", "The plan was too big", "Built for someone else", "AN OVERLOADED AIRCRAFT", "The aircraft was loaded for a different pilot: one with more hours in the day. The load is the finding."],
+    ["dread", "I could not face it", "Nerves, or not knowing where to start", "THE FIRST STEP, TOO TALL", "The first step was built too tall for the door it had to go through. Somebody designed it that way. It can be rebuilt lower."],
     ["money", "Money got tight", "", "A SHORTAGE OF FUNDS", "Funds ran short and the flight was the first cost cut. The plan depended on money the month did not contain."],
     ["chaos", "No two weeks alike", "Shifts, a baby, exams", "AN IRREGULAR TIMETABLE", "The plan required a regular week. No regular week was available at this address."],
     ["reach", "It was right there", "In the house, on the way home", "PROXIMITY", "The thing was within arm's reach at the hour it is usually wanted. Distance was never part of the plan."],
@@ -63,6 +64,14 @@
     ["notmine", "It was never mine", "Someone else filed it", "FILED BY SOMEONE ELSE", "This flight was filed by someone else: a magazine, a relative, last January's mood."]
   ];
   var NEAR_AREAS = { food: 1, stop: 1, money: 1, any: 1 }; /* where "reach" and "company" are offered */
+  var PLAINLY = {
+    sofa: "evenings on the sofa took the time.", dark: "it was dark and cold at the hour it was planned for.", work: "one hard week took everything.",
+    ill: "stopping while ill was right. A small first day back was missing.", trip: "being away broke the routine, and nothing restarted it.",
+    phone: "the phone was always closer than the plan.", alone: "nobody and nothing was helping to carry it.",
+    toobig: "the plan asked for more than a normal day has.", dread: "starting felt too big. The start can be made smaller.",
+    money: "it cost money that was not there.", chaos: "the plan needed every week to be the same.", reach: "it was too close, at the wrong hour.",
+    company: "everyone around was doing it.", faded: "it stopped slowly, and nothing was there to notice."
+  };
   var AIR = [
     ["days", "A few days", "A FEW DAYS"], ["weeks", "About two weeks", "ABOUT TWO WEEKS"], ["month", "About a month", "ABOUT A MONTH"],
     ["longer", "Longer", "LONGER"], ["never", "It never took off", "IT NEVER TOOK OFF"]
@@ -77,6 +86,18 @@
   var STOP_LINE = "The Bureau handles furniture, routes and settings. Where stopping is hard in a way furniture does not explain, a doctor is the right investigator. That is not a pilot-error finding either.";
   var LIMITS = "The Bureau moves furniture. It cannot weigh a mood. If this has been heavy for weeks, a doctor is a good person to tell. That is not a finding against the pilot.";
   var HEAVY = /anxi|worr|panic|depress|lonel|alone|\bsad(ness|der|dest|ly)?\b|hopeless|empty(?! (the|my|out|a|an|that|this|our)\b)/i;   /* "empty the garage" is an errand */
+  /* A sentence about not wanting to live, or about being hurt. The Bureau does not answer it: another screen does. */
+  var CRISIS = [
+    /\b(kill(ing)?|hurt(ing)?|harm(ing)?) (my ?self|me)\b|\bcut(ting)? my ?self\b(?! (off|down|some|a|out|from|loose|short))|suicid|\bunalive|self[- ]?harm/i,
+    /\b(end|ending|take|taking) my (own )?life\b|\bend(ing)? it all\b|\bbetter off (dead|without me)\b|\bno (reason|point) (to|in) (live|living|go on|going on)\b/i,
+    /\b(want|wanted|wanting|wish|like|ready) (to die|to be dead|i was dead|i were dead)\b|\b(don'?t|dont|do not|not|no longer|never) want(ed|ing)? (to )?(be here any ?more|be alive|live|exist|wake up any ?more)\b(?! (alone|with|in|at|on|off|near|here|there|from))/i,
+    /\bstop (living|being alive|existing)\b|\bdon'?t want to be here\b(?! (at|in|for|when|by))/i,
+    /\u0441\u0443\u0438\u0446\u0438\u0434|\u0441\u0430\u043c\u043e\u0443\u0431|\u0443\u0431\u0438(\u0442\u044c|\u0432\u0430\u0442\u044c) \u0441\u0435\u0431\u044f|\u043d\u0435 \u0445\u043e\u0447\u0443 (\u0431\u043e\u043b\u044c\u0448\u0435 )?\u0436\u0438\u0442\u044c(?! (\u043e\u0434\u0438\u043d|\u043e\u0434\u043d\u0430|\u0441|\u0432) )|\u043f\u043e\u043a\u043e\u043d\u0447\S* \u0441 \u0441\u043e\u0431\u043e\u0439|\u0445\u043e\u0447\u0443 \u0443\u043c\u0435\u0440\u0435\u0442\u044c/i
+  ];
+  function crisis(text) {
+    var t = String(text || "").replace(/[\u2018\u2019\u02bc]/g, "'").replace(/\s+/g, " ");
+    return CRISIS.some(function (re) { return re.test(t); });
+  }
   var CANNOT = "It cannot make anyone open it in February. It cannot run, study or save for anyone: for moving and learning, a modification only makes starting easier. Modifications drift, and some stop being noticed. The Bureau handles sofas, not illnesses: if what went down involves addiction, an eating disorder or anyone's safety, a doctor or a helpline is the right investigator.";
   var FORM = {
     how: "FORM 0", cover: "FORM 1", q: "FORM 2", takeoff: "FORM 3", log: "FORM 4", pre: "FORM 5", crashcard: "FORM 6",
@@ -514,7 +535,7 @@
   }
   /* What the return block states. Read off the file once, when the person arrives, and not again during the visit. */
   function returnInfo() {
-    var place = inPlace(), since = 0;
+    var place = inPlace().filter(lasting), since = 0;
     place.forEach(function (m) {
       [m.installedAt, m.reinstalledAt].concat((m.checks || []).map(function (c) { return c.date; })).forEach(function (t) { if (valid(t) && t > since) since = t; });
     });
@@ -548,7 +569,7 @@
          * would drop a spare that is some other file. */
         var sp = readSpare();
         if (!covers(b, S)) other = { file: b, why: "copy" };
-        else if (sp && sp.created !== S.created) other = { file: b, why: "newer" };
+        else if (sp && (sp.created !== S.created || sp.updated !== S.updated)) other = { file: b, why: "newer" };   /* the spare may hold what neither copy has */
         else {
           keepSpare(S);
           S = b; made = {};
@@ -723,6 +744,10 @@
   function airborne() { return S ? S.flights.filter(function (f) { return f.status === "airborne"; }) : []; }
   function flightNo(f) { return "FLIGHT " + (S ? S.flights.indexOf(f) + 1 : 1); }
   function category(f) {
+    if (HEAVY.test(f.words || "") || nearLabel(f.words)) {   /* filed as a mood: the deck it was sent to is not its name */
+      if (f.res === "calm") return "A QUIETER HEAD";
+      if (f.res === "newpeople") return "FEELING LESS ALONE";
+    }
     var r = f.res && f.res !== "unnamed" ? resLabel(f.area, f.res) : "";
     return (r || areaLabel(f.area)).toUpperCase();
   }
@@ -776,6 +801,8 @@
     o = o || {}; st = st || S || newFile(); f = f || {}; causes = causes || [];
     var area = find(AREAS, f.area) ? f.area : "any", res = f.res || null, af = st.airframe || {};
     var want = o.n > 0 ? o.n : 3;
+    causes = [].concat(causes).map(function (c) { return c === "dread" ? "toobig" : c; });
+    var strangers = /\b(alone|on my own|by myself)\b/i.test(f.words || "") || causes[0] === "alone";
     var busy = {}, dealt = {}, skip = {}, own = {}, rand = rng(o.seed || "deal");
     function list(x) { return Array.isArray(x) ? x : []; }
     if (!Array.isArray(causes)) causes = [causes];
@@ -805,6 +832,9 @@
       if (causes[1] && has(cc, causes[1])) s += 2;
       if (has(flags, "cond")) s -= 4;            /* needs an app or a thing the person may not have */
       if (c.best) s += 2;                         /* testers said they would really do it */
+      if (has(flags, "cohab")) { if (strangers && !af.shared) return; s -= af.shared ? 1 : 8; }   /* needs somebody living there */
+      if (causes[0] !== "ill" && causes[0] !== "trip" && cc.every(function (x) { return x === "ill" || x === "trip"; })) s -= 6;   /* written for someone else's reason */
+      if (o.again && c.help) s += 9;              /* down again: help comes forward */
       if (af.irregular && has(cc, "chaos")) s += 3;   /* written for weeks that are never alike */
       if (dealt[c.id] && !own[c.id]) s -= 12;    /* passed over in an earlier report: behind everything unseen */
       tiers[tier].push({ c: c, s: s, t: rand(), tier: tier });
@@ -855,6 +885,14 @@
     }
     /* the card aimed at the cause is read first */
     pick.sort(function (a, b) { return (aimed(b) ? 1 : 0) - (aimed(a) ? 1 : 0); });
+    /* the finding says a first day back was missing: one order supplies it. First after a crash, third on a first investigation. */
+    if (o.back) {
+      var isBack = function (x) { return !!x.c.back; }, bk = pick.filter(isBack)[0] || pool.filter(isBack)[0];
+      if (bk) {
+        pick = pick.filter(function (x) { return !isBack(x); }).slice(0, 2);
+        if (o.back === "first") pick.unshift(bk); else pick.push(bk);
+      }
+    }
     return pick.map(function (x) { return x.c; });
   }
 
@@ -865,7 +903,9 @@
     var cs = [r.cause]; if (r.cause2) cs.push(r.cause2);
     var list = handsOf(r), at = more ? list.length : Math.max(0, handAt(r, list)), old = list[at], skip = [];
     list.forEach(function (x, i) { skip = skip.concat(i === at ? [] : x.hand, x.out, more ? x.was : []); });
-    var got = deal(f, cs, S, { exclude: skip, own: shownBy(r), seed: r.id + "/" + at });
+    var before = S.reports.some(function (x) { return x !== r && x.flight === r.flight && x.kind !== "preflight" && x.date <= r.date; });
+    var got = deal(f, cs, S, { exclude: skip, own: shownBy(r), seed: r.id + "/" + at, again: before,
+      back: r.kind === "preflight" || at > 0 ? "" : r.kind === "crash" || r.airborne === "never" || Date.now() - new Date(new Date().getFullYear(), 0, 21).getTime() > 0 && new Date().getMonth() < 10 ? "first" : "third" });
     /* "three others" made only of the general deck: nothing written for this resolution is left, and the hand is not shown */
     if (more && !got.some(function (c) { return ownCard(c, f); })) got = [];
     if (!got.length) {
@@ -1156,6 +1196,8 @@
   var PRE_WORDS = { "in place": "IN PLACE", "drifted": "DRIFTED", "no longer noticed": "IN PLACE, NO LONGER NOTICED" };
   var preDone = {};   /* report id -> the check before the finding was made or skipped in this visit */
   function flightMods(fid, status) { return S ? S.mods.filter(function (m) { return m.flight === fid && m.status === status; }) : []; }
+  /* An order for the first day back is for tomorrow only: nobody is asked weeks later whether it is still there. */
+  function lasting(m) { var c = modCard(m); return !(c && c.back); }
   function checksFor(r) {
     var out = [];
     if (!S || r.kind === "preflight") return out;
@@ -1826,8 +1868,8 @@
         h("div", null, h("dt", null, "Rule 2"), h("dd", null, "\"Try harder\" is not a legal recommendation."))),
       btn("Open an investigation", function () { go("q-area", { d: newDraft("wreck") }); }, "pri"),
       para("Start with a resolution that already failed", "plain under-plain"),
-      lnk("Nothing has gone down yet. I am about to take off.", function () { go("q-area", { d: newDraft("takeoff") }); }, "wide"),
-      para("Or: I am starting one now", "plain under-plain"),
+      btn("I am starting one now", function () { go("q-area", { d: newDraft("takeoff") }); }),
+      para("Nothing has gone down yet", "plain under-plain"),
       para("No account. Nothing leaves this phone.", "assure"),
       pasteField(t || {})
     ]);
@@ -1867,6 +1909,25 @@
   /* Words that are only a chip's own label: nobody typed them. */
   function nearLabel(words) { return NEAR.some(function (n) { return n[2] === words; }); }
 
+  /* No form, no number, no joke. Nothing that was typed is kept. The two numbers were read on nhs.uk and findahelpline.com. */
+  SCREENS.person = function () {
+    var st = h("p", { class: "status", role: "status" }, ""), msg = "Can you call me tonight? I am not doing well and I do not want to be alone with it.";
+    function out(text, sub, href) { return h("a", { class: "btn pri person-link", href: href, target: /^http/.test(href) ? "_blank" : null, rel: "noopener noreferrer" }, text, sub ? h("span", { class: "plain" }, sub) : null); }
+    return h("section", { class: "screen s-person", "data-screen": "person" },
+      h("h2", { class: "q" }, "This one needs a person, not this page."),
+      para("What you typed sounds like you may not want to be alive, or may be in danger of being hurt. That matters more than any resolution. It was not saved."),
+      para("If it could happen soon, call your emergency number now, or go to the nearest emergency department. If you can, do not stay alone.", "do"),
+      para("You can talk to someone tonight. It is free and confidential, and you do not have to know what to say."),
+      out("Find a helpline in my country", "findahelpline.com, by phone, chat or text", "https://findahelpline.com/"),
+      h("p", { class: "tel" }, "United Kingdom: Samaritans, ", h("a", { href: "tel:116123" }, "116 123")),
+      h("p", { class: "tel" }, "United States: ", h("a", { href: "tel:988" }, "988")),
+      para("Or one person who would pick up. This is enough:"),
+      h("p", { class: "msg-text" }, msg),
+      btn("Copy the message", function () { copyText(msg).then(function (ok) { st.textContent = ok ? "Copied." : "Press and hold the message to copy it."; }); }),
+      st,
+      lnk("I meant something else. Go back.", function () { go("q-area", { d: newDraft(hasFile() ? "crash" : "wreck") }); }, "wide small"));
+  };
+
   SCREENS["q-res"] = function (p) {
     var d = p.d;
     if (!d || !d.area) return bounce(home());
@@ -1875,13 +1936,14 @@
     input.value = nearLabel(d.words) ? "" : d.words || "";
     var count = h("span", { id: "words-hint", class: "count" }, "");
     var skip = btn("Skip", function () { commit(null); }, "quiet");
-    var cover = tick("cover", "Keep it covered on screen", d.touched && d.covered, function (v) { d.covered = v; d.touched = true; remember(); });
+    var cover = tick("cover", "Keep it covered on screen", d.covered, function (v) { d.covered = v; d.touched = true; remember(); });
     function refresh() {
       var n = input.value.length;
       count.textContent = n + " of 80 characters";
       skip.textContent = list.length ? (clip(input.value, 80) ? "Continue without choosing" : "Skip") : "Continue";
     }
     function commit(res) {
+      if (crisis(input.value)) { d.words = ""; input.value = ""; tabText = null; remember(); go("person", {}); return; }
       d.res = res;
       d.words = clip(input.value, 80);
       /* covered without being asked: only what a person may least want read over a shoulder */
@@ -2038,7 +2100,7 @@
     var r = report(p.r), f = r ? flight(r.flight) : null;
     if (!r || !f) return bounce(home());
     if (preDone[r.id] || r.mod) return bounce("report", { r: r.id, flow: true });
-    var list = flightMods(f.id, "installed");
+    var list = flightMods(f.id, "installed").filter(lasting);
     if (!list.length) { preDone[r.id] = true; return bounce("report", { r: r.id, flow: true }); }
     if (!p.a) p.a = {};
     function pick(id, v) { return function () { p.a[id] = p.a[id] === v ? null : v; remember(); rerender(); }; }
@@ -2097,7 +2159,7 @@
   /* An order for a flight that was in the air already: a later date than its take-off, or something on file for it before. */
   function inFlight(r) {
     var f = r && r.kind === "preflight" ? flight(r.flight) : null, i, x;
-    if (!f) return false;
+    if (!f || takesOff(f)) return false;
     if (valid(f.started) && f.started < r.date && fmtFull(f.started) !== fmtFull(r.date)) return true;
     for (i = 0; i < S.reports.length; i++) {
       x = S.reports[i];
@@ -2136,7 +2198,7 @@
   function orderCard(c, letter, fn, o) {
     o = o || {};
     var b = h("button", { type: "button", class: "order" },
-      h("span", { class: "order-top" }, h("span", null, "ORDER " + letter), h("span", null, c.minutes ? c.minutes + " MIN" : "")),
+      h("span", { class: "order-top" }, h("span", null, "ORDER " + letter + (c.back ? ": THE FIRST DAY BACK" : "")), h("span", null, c.minutes ? c.minutes + " MIN" : "")),
       h("span", { class: "order-title" }, c.title),
       c.why ? h("span", { class: "order-why" }, c.why) : null,
       h("span", { class: "order-meta" }, kindTag(c.kind), c.needs ? h("span", { class: "needs" }, "Needs: " + c.needs) : null),
@@ -2167,7 +2229,7 @@
     var typed = !!t.typed && !reducedMotion();
     var m = r.mod ? mod(r.mod) : null;
     /* a tracked flight reported down: its installed modifications are checked once, before the finding is typed */
-    if (r.kind === "crash" && p.flow && t.typed && !m && !notmine && !preDone[r.id] && !checksFor(r).length && flightMods(r.flight, "installed").length) return bounce("precheck", { r: r.id });
+    if (r.kind === "crash" && p.flow && t.typed && !m && !notmine && !preDone[r.id] && !checksFor(r).length && flightMods(r.flight, "installed").some(lasting)) return bounce("precheck", { r: r.id });
     /* "It was never mine" releases the flight, and asks for one tap before it does */
     if (notmine && flight(r.flight) && f.released !== r.id) return releaseAsk(r, p);
     var rows = h("div", { class: "rows" });
@@ -2201,6 +2263,7 @@
     if (!pre) {
       sheet.appendChild(label("Finding", true));
       sheet.appendChild(T("p", { class: "finding" }, again && again.same ? "Same finding as report " + again.same.no + ". It is still not pilot error." : c[4]));
+      if (PLAINLY[r.cause]) sheet.appendChild(P(para("In plain words: " + PLAINLY[r.cause], "plain in-plain")));
       if (notmine) sheet.appendChild(T("p", { class: "finding strong" }, "NO MODIFICATION ORDERED."));
       else { var nic = nicotineLine(f, r); if (nic) sheet.appendChild(P(nic)); }
     }
@@ -2411,7 +2474,8 @@
    * flight is landed; brief on an order sheet: one short line where there is a danger to name, otherwise nothing.
    * Returns null for any other flight, and for a covered flight until [show] is tapped: the line would name what was covered. */
   function careLine(f, brief) {
-    if (!f || f.area !== "stop" || isCovered(f)) return null;   /* covered: it travels with the orders, behind [show] */
+    if (!f || f.area !== "stop") return null;
+    if (isCovered(f)) return h("div", { class: "care" }, h("p", null, "If stopping makes the body ill (shaking, sweating, sickness), get medical help before stopping further."));   /* covered: one line that names nothing; the rest is behind [show] */
     var box = h("div", { class: "care" }), res = f.res, unsaid = !res || res === "unnamed";
     if (brief) {
       if (res === "alcohol") add(box, h("p", null, "Shaking, sweating or feeling sick when not drinking: medical help first. ", srcRef("S3")));
@@ -2573,7 +2637,9 @@
   /* A promise names an effort, not a thing. It has no way round, so what only looks like one is let through: a lazy susan, a harder chair. */
   function isPromise(s) {
     var t = String(s).toLowerCase().replace(/[\u2018\u2019\u02bc]/g, "'").replace(/\s+/g, " ").replace(/^[^a-z\u0080-\uffff]+/, "").trim();
-    return /^(i will|i'll|i promise|try|remember|stop|be|no more|less|never|quit)\b/.test(t) ||
+    var placed = /,\s*(on|in|by|under|behind|over|at|top|inside|next|beside|off|near)\b/.test(t);
+    if (/^(i will|i'll|we will|we'll|i promise|i am going to|i'm going to|going to|be|no more|quit)\b/.test(t) || /\bdaily\b/.test(t)) return true;
+    return !placed && /^(try|remember|stop|less|never)\b/.test(t) || !placed &&
       /(every day|every evening|every morning|every week|times a week|per week|minutes a day|more often|less often|discipline|motivat|harder(?! (chair|seat|mattress|pillow|cushion))|lazy(?! susan))/.test(t);
   }
   /* Letters of any script. An emoji is not one. */
@@ -2619,6 +2685,7 @@
     }
     function submit() {
       var title = clip(input.value, 80);
+      if (crisis(title)) { input.value = ""; tabText = null; go("person", {}); return; }
       if (!title) { tell("The order needs a name: a thing and a place."); input.focus(); return; }
       if (stop && cannotOrder(title)) { tell("The Bureau cannot order that. It moves things; it does not set amounts or dates."); return; }
       var how = "Name the object, then where it is now. Example: Phone charger, on the hall shelf.";
@@ -2726,7 +2793,10 @@
     });
   }
   /* The one date: 15 February when that is three to ten weeks away, otherwise 45 days from today. */
-  function oneDate() {
+  function oneDate(f) {
+    var now0 = new Date(), r = f && lastReportFor(f, ["wreck", "crash"]), n = r && r.kind === "wreck" ? { days: 10, weeks: 17, month: 35 }[r.airborne] : 0;
+    if (r && r.kind === "crash" && valid(f.started) && f.started < r.date) n = Math.max(10, Math.min(45, Math.round((r.date - f.started) / DAY)));
+    if (n) return new Date(now0.getFullYear(), now0.getMonth(), now0.getDate() + n);   /* about when it went down last time */
     var now = new Date(), d = new Date(now.getFullYear(), 1, 15), today = new Date(now.getFullYear(), now.getMonth(), now.getDate()), gap;
     if (d < today) d = new Date(now.getFullYear() + 1, 1, 15);
     gap = Math.round((d - today) / DAY);
@@ -2736,14 +2806,15 @@
     return d.getDate() + " " + ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][d.getMonth()];
   }
   function canCalendar() { var b = BF(); return !!(b && typeof b.ics === "function"); }
-  function addOneDate(status) {
-    var b = BF(), d = oneDate(), text = "", blob;
-    try { text = b.ics(S, window.location.origin + window.location.pathname, d); } catch (e) { text = ""; }
+  function addOneDate(status, f) {
+    var b = BF(), d = oneDate(f), text = "", blob, open = f && !f.covered && f.area !== "stop" && f.res, m = open ? flightMods(f.id, "installed").filter(lasting).pop() : null;
+    var words = open ? { title: resLabel(f.area, f.res) + ": did it stop again? Two minutes, no blame.", desc: m ? "Last time one thing was moved: " + modTitle(m) + "." : "" } : null;
+    try { text = b.ics(S, window.location.origin + window.location.pathname, d, words); } catch (e) { text = ""; }
     if (typeof text !== "string" || !text) { status.textContent = "The calendar file is not available on this copy of the page."; return; }
     try { blob = new Blob([text], { type: "text/calendar;charset=utf-8" }); } catch (e2) { status.textContent = "The calendar file could not be made on this phone."; return; }
     saveBlob(blob, "one-date.ics").then(function (how) {
       if (how === "cancelled") { status.textContent = ""; return; }
-      if (how) { noteBackup("calendar"); if (S && !S.calendarAdded) { S.calendarAdded = true; soft(); } status.textContent = "Done. Open the file to add " + dayInFull(d) + "."; }
+      if (how) { noteBackup("calendar"); if (S && !S.calendarAdded) { S.calendarAdded = true; soft(); } status.textContent = "Saved as one-date.ics. It is not in the calendar yet: open it (in Downloads, or the arrow at the top of the browser) and press Add. It will sit on " + dayInFull(d) + "."; }
       else status.textContent = "The calendar file could not be saved on this phone.";
     });
   }
@@ -2764,12 +2835,12 @@
   }
   /* The way back, on the first ending: one date, or a strip of tape. pm: the modification the tape is about. */
   function wayBack(pm, back) {
-    var d = oneDate(), cal = canCalendar(), on = placardAt(pm), st = h("p", { class: "status", role: "status" }, "");
+    var wf = flight(pm.flight), d = oneDate(wf), cal = canCalendar(), on = placardAt(pm), st = h("p", { class: "status", role: "status" }, "");
     return h("section", { class: "way-back", "aria-label": "How this page is found again" },
       h("h3", { class: "label" }, "How this page is found again"),
-      para("It will never remind you. If this one goes down" + (d.getMonth() === 1 ? " in February" : "") + ", the way back is " + (cal ? "one of these two." : "this.")),
+      para("It will never remind you. If this one goes down again, the way back is " + (cal ? "one of these two." : "this.")),
       stack(
-        cal ? choice("One date in the calendar", dayInFull(d) + ". One entry, nothing else.", function () { addOneDate(st); }) : null,
+        cal ? choice("One date in the calendar", dayInFull(d) + ", half past seven in the evening. One entry, one alert.", function () { addOneDate(st, wf); }) : null,
         on ? null : choice("A strip of tape", "Four words, by hand, " + (onPhone(pm) ? "where this one usually goes down." : pm.status === "ordered" ? "on the thing that is to be moved." : "on the thing that was moved."),
           function () { go("placard", { m: pm.id, then: back }); })),
       st,
@@ -2783,7 +2854,7 @@
     var st = h("p", { class: "status", role: "status" }, "");
     out.push(staleLine());
     if (!shown) {
-      if (canCalendar()) out.push(lnk("One date in the calendar: " + dayInFull(oneDate()), function () { addOneDate(st); }, "wide small"));
+      if (canCalendar()) out.push(lnk("One date in the calendar: " + dayInFull(oneDate(f)), function () { addOneDate(st, f); }, "wide small"));
       if (pm && !placardAt(pm)) out.push(lnk("A strip of tape, so this page is found again", function () { go("placard", { m: pm.id, then: back }); }, "wide small"));
     } else if (inPlace().length && canCalendar()) out.push(lnk("All inspection dates instead", function () { addCalendar(st); }, "wide small"));
     out.push(st);
@@ -2805,7 +2876,7 @@
     var m = r && r.mod ? mod(r.mod) : null, pre = !r || r.kind === "preflight";
     var released = !!(r && f.released === r.id);
     var onFile = released ? "The flight is released with honour. No modification was ordered."
-      : m && m.status === "installed" ? modNo(m) + " is on the airframe."
+      : m && m.status === "installed" ? modNo(m) + (lasting(m) ? " is on the airframe." : " is set for tomorrow.")
         : m && m.status === "ordered" ? modNo(m) + " is on file as ORDERED, not yet installed. Orders do not expire."
           : m ? modNo(m) + " is on file as " + m.status.toUpperCase() + "."
             : r ? "Report " + r.no + " is on file. No modification was ordered." : flightNo(f) + " is on file. No modification was ordered.";
@@ -2867,7 +2938,7 @@
 
   /* What the tape says: the person's own finding, four words, and never a person among them. */
   var TAPE = {
-    sofa: "SOFA", dark: "WEATHER", work: "DEADLINE", ill: "SICKBED", trip: "SUITCASE", phone: "PHONE", alone: "WORKLOAD", toobig: "PLAN",
+    sofa: "SOFA", dark: "WEATHER", work: "DEADLINE", ill: "SICKBED", trip: "SUITCASE", phone: "PHONE", alone: "WORKLOAD", dread: "DOORSTEP", toobig: "PLAN",
     money: "BILLS", chaos: "TIMETABLE", reach: "DISTANCE", company: "TRAFFIC", faded: "FOG"
   };
   function tapeWords(m) {
@@ -3085,8 +3156,9 @@
     if (n) lines.push(para(plural(n, "modification is", "modifications are") + " on file as installed." + (valid(info.since) ? " No inspection is on file since " + fmtShort(info.since) + "." : "")));
     else lines.push(para("No modification is on file as installed."));
     if (info.ord) lines.push(para(plural(info.ord, "order is", "orders are") + " on file, not yet installed. Orders do not expire."));
-    b.push(homeBtn("Something went down", "I stopped, or I slipped", startCrash));
+    b.push(homeBtn("Something went down", "It fell apart, or I slipped", startCrash));
     if (n) b.push(homeBtn(n === 1 ? "Inspect it" : "Inspect them", "Check what is still in place", function () { away = false; awayInfo = null; go("inspect", {}); }));
+    b.push(homeBtn("A new flight", "Another resolution", function () { away = false; awayInfo = null; go("new-flight", {}); }));
     b.push(homeBtn("Just looking", "Nothing to report", function () { away = false; awayInfo = null; rerender(); }, null, { "data-fk": "looking" }));
     return h("section", { class: "closed-block", "aria-label": "While this page was closed" },
       h("h2", { class: "label" }, "While this page was closed"),
@@ -3130,6 +3202,17 @@
 
     if (away) kids.push(returnBlock());
 
+    /* the three things a person comes here to do. While the return block is on show it offers them instead. */
+    if (!away) {
+      var main = [
+        ["Something went down", "It fell apart, or I slipped", startCrash],
+        ["A new flight", "Another resolution", function () { go("new-flight", {}); }],
+        ["Inspect the modifications", "Check what is still in place", function () { go("inspect", {}); }]
+      ];
+      if (inspectDay) main.unshift(main.pop());
+      kids.push(h("div", { class: "stack main" }, main.map(function (x, i) { return homeBtn(x[0], x[1], x[2], i === 0 ? "pri" : null); })));
+    }
+
     if (ord.length) {
       kids.push(label("Ordered, not yet installed"));
       ord.forEach(function (m) {
@@ -3141,17 +3224,6 @@
             btn("Install now", function () { go("mod", { id: m.id }); }),
             twoTap("Withdraw the order", "Tap again to withdraw", function () { withdraw(m); rerender(); }, "btn quiet"))));
       });
-    }
-
-    /* the three things a person comes here to do. While the return block is on show it offers them instead. */
-    if (!away) {
-      var main = [
-        ["Something went down", "I stopped, or I slipped", startCrash],
-        ["A new flight", "Another resolution", function () { go("new-flight", {}); }],
-        ["Inspect the modifications", "Check what is still in place", function () { go("inspect", {}); }]
-      ];
-      if (inspectDay) main.unshift(main.pop());
-      kids.push(h("div", { class: "stack main" }, main.map(function (x, i) { return homeBtn(x[0], x[1], x[2], i === 0 ? "pri" : null); })));
     }
 
     kids.push(label("Flights"));
@@ -3254,7 +3326,7 @@
   /* The choices of a reduced plan: a few standing ones, or the person's own words. set(text) records one. */
   function reductions(f, set) {
     var input = h("input", { type: "text", id: "plan", class: "line", maxlength: "60", autocomplete: "off", spellcheck: "false", dir: "auto", enterkeyhint: "done" });
-    function own() { var v = clip(input.value, 60); if (!v) { input.focus(); return; } set(v); }
+    function own() { var v = clip(input.value, 60); if (!v) { input.focus(); return; } if (crisis(v)) { input.value = ""; go("person", {}); return; } set(v); }
     input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); own(); } });
     var grid = h("div", { class: "chips", role: "group", "aria-label": "Which reduction" });
     /* where the flight is about stopping something, the Bureau offers no "half as often": it does not set amounts */
@@ -3332,15 +3404,15 @@
       block = h("section", { class: "end-q", "aria-label": "One optional question" },
         h("h3", { class: "ask small" }, "If it is clear already: what happens to this one now?"),
         h("div", { class: "trio four" },
-          choice("Carry on as before", "Back in the air, as it was", function () { answer("asis"); }),
-          choice("Carry on with less", "Back in the air, smaller", function () { p.small = !p.small; transient = { quiet: true }; remember(); rerender(); }, p.small ? "open" : ""),
+          choice("Try again, same plan", "Back in the air, as it was", function () { answer("asis"); }),
+          choice("Try again, smaller plan", "Back in the air, smaller", function () { answer("smaller", "Smaller, unspecified"); p.small = true; transient = { quiet: true }; remember(); rerender(); }),
           choice("Not deciding today", "On the ground for now", function () { answer("ground"); }),
           choice("Let this one go", stop ? "Landed for good" : "Landed, with honour", function () { answer("landed"); })),
-        p.small ? h("div", { class: "reduce" }, reductions(f, function (text) { answer("smaller", text); })) : null,
         para("Optional. Left alone, it stays on the ground for now.", "hint"));
     } else if (line()) {
       block = h("section", { class: "end-q", "aria-label": "Recorded" },
         h("p", { class: "note-line", role: "status" }, line()),
+        p.d === "smaller" && p.small ? h("div", { class: "reduce" }, h("h3", { class: "ask small" }, "How much smaller? (optional)"), reductions(f, function (text) { answer("smaller", text); })) : null,
         again() ? lnk("Change this answer", function () { p.d = null; transient = { quiet: true }; remember(); dispose(f, r, "ground"); rerender(); }, "small") : null);
     }
     var limits = limitsFor(f);
@@ -3350,7 +3422,7 @@
       h("div", { class: "stamp-bay" }, word),
       limits,
       block,
-      landed && stop ? (careLine(f) || h("p", { class: "note-line" }, "There is a health note with this one. ", mini("show", "Show the health note", function () { toggleCover(f); }))) : null,
+      landed && stop ? careLine(f) : null,
       landed || limits ? null : footnote("S1"),   /* the line about slipping is not said to someone who has just let it go */
       optional(f, m, { n: "closed", p: { r: p.r || null, f: p.f || null, d: p.d || null } })
     ], { row2: [r ? "Report " + r.no : "Disposition", "Closed " + fmtFull(Date.now())] });
@@ -3363,7 +3435,7 @@
   SCREENS.inspect = function (p, t) {
     if (!hasFile()) return bounce("cover");
     if (!p.q) {
-      p.q = S.mods.filter(function (m) { return m.status === "installed" || m.status === "drifted"; }).map(function (m) { return m.id; });
+      p.q = S.mods.filter(function (m) { return lasting(m) && (m.status === "installed" || m.status === "drifted"); }).map(function (m) { return m.id; });
       p.i = 0; p.step = ""; p.ok = 0; p.re = 0; p.ret = 0; p.left = 0; p.un = 0;
       remember();
     }
@@ -3380,7 +3452,7 @@
       if (p.un) parts.push(p.un + " in place and no longer noticed");
       return screen("inspect", FORM.inspect, [
         h("h2", { class: "q" }, "Inspection complete"),
-        para(total ? (parts.length ? parts.join(", ") + "." : "Nothing was changed.") : "Nothing is installed, so there was nothing to inspect.", "do"),
+        para(total ? (parts.length ? parts.join(", ") + "." : "Nothing was changed.") : "No lasting modification is on file, so there was nothing to inspect.", "do"),
         para("The inspection concerned the modifications. The pilot was not inspected.", "hint"),
         staleLine(),
         btn("Back to the log", function () { go(home()); }, "pri")
