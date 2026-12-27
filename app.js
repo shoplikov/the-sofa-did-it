@@ -101,10 +101,16 @@
     /(\u0440\u0435\u0436\u0443|\u0440\u0435\u0437\u0430\u0442\u044c) \u0441\u0435\u0431\u044f|(\u043f\u043e\u0440\u0435\u0437\u0430\u0442\u044c|\u0440\u0435\u0436\u0443|\u0432\u0441\u043a\u0440\u044b\u0442\u044c) (\u0441\u0435\u0431\u0435 )?\u0432\u0435\u043d\u044b|\u043d\u0430\u0433\u043b\u043e\u0442\S* \u0442\u0430\u0431\u043b\u0435\u0442|\u043f\u0435\u0440\u0435\u0434\u043e\u0437|\u043f\u043e\u0432\u0435\u0441(\u0438\u0442\u044c\u0441\u044f|\u044e\u0441\u044c)|(\u043d\u0430\u0434\u043e\u0435\u043b\u043e|\u043d\u0435\u0437\u0430\u0447\u0435\u043c) \u0436\u0438\u0442\u044c(?! (\u0432|\u0441) )|\u043b\u0443\u0447\u0448\u0435 \u0431\u044b (\u044f \u0443\u043c\u0435\u0440|\u043c\u0435\u043d\u044f \u043d\u0435 \u0431\u044b\u043b\u043e)|\u0432\u0441\u0435\u043c (\u0431\u0443\u0434\u0435\u0442 )?\u043b\u0443\u0447\u0448\u0435 \u0431\u0435\u0437 \u043c\u0435\u043d\u044f|\u043d\u0435 \u0445\u043e\u0447\u0443 \u043f\u0440\u043e\u0441\u044b\u043f\u0430\u0442\u044c\u0441\u044f[.!]*$/i,
     /(^| )(\u043c\u0443\u0436|\u0436\u0435\u043d\u0430|\u043f\u0430\u0440\u0435\u043d\u044c|\u043e\u0442\u0435\u0446|\u043f\u0430\u043f\u0430|\u043c\u0430\u043c\u0430|\u043e\u0442\u0447\u0438\u043c|\u043e\u043d|\u043e\u043d\u0430) \u043c\u0435\u043d\u044f (\u0438\u0437)?\u0431(\u044c|\u0438\u0432\u0430)|\u043c\u0435\u043d\u044f (\u0431\u044c\u044e\u0442|\u0438\u0437\u0431\u0438\u0432\u0430)/i
   ];
+  /* Only a sentence about stopping or cutting down one's own drinking or smoking. When in doubt: nothing is moved. */
   function substance(text) {
-    var t = String(text || "").toLowerCase();
-    if (/\b(alcohol(ic)?|wine|beers?|vodka|whisk(e)?y|gin|booze|boozing|sober|hangovers?|drunk)\b|\b(stop|quit|less|no|cut down on|cut out|give up) drinking\b(?! (water|coffee|tea|soda|cola|energy|milk|juice))|\u0430\u043b\u043a\u043e\u0433\u043e\u043b|\u0431\u0440\u043e\u0441\u0438\u0442\u044c \u043f\u0438\u0442\u044c|\u043d\u0435 \u043f\u0438\u0442\u044c( |$)/.test(t)) return "alcohol";
-    if (/\b(cigarettes?|smoking|smokes?|vap(e|es|ing)|nicotine|tobacco)\b|\u043a\u0443\u0440\u0438\u0442\u044c/.test(t)) return "smoke";
+    var t = " " + String(text || "").toLowerCase().replace(/[\u2018\u2019\u02bc]/g, "'").replace(/[^a-z\u0430-\u044f\u0451']+/g, " ").trim() + " ";
+    if (/ (help|my (dad|mum|mom|father|mother|husband|wife|partner|son|daughter|brother|sister|friend)|learn|make|bake|baking|class|course|job|volunteer) /.test(t)) return "";
+    var less = / (stop|stopping|quit|quitting|less|fewer|no|no more|cut|cutting|give up|giving up|without|off|dry|only|not) /.test(t);
+    if (/ (stay|get|be|being|staying|getting) sober | dry january | (drink|drinking) (less|alone|too much) (at |on |in |when |after |every |by |$)?/.test(t) && !/water|coffee|tea|coke|cola|soda|juice|milk|caffeine|energy/.test(t)) return "alcohol";
+    if (/ (stop|quit|give up) drinking (alone |again |so much |every |at |in |on |after |when |by |for |this |altogether |completely )?$| (stop|quit|give up) drinking (alone|every|at|in|on|after|when|by|for|this|altogether|completely) /.test(t)) return "alcohol";
+    if (less && / (alcohol|wine|beers?|vodka|whisky|whiskey|booze|pints?|cider) /.test(t) && !/ (vinegar|glass|glasses|bread|gum) /.test(t)) return "alcohol";
+    if (/ (\u0431\u0440\u043e\u0441\u0438\u0442\u044c|\u043f\u0435\u0440\u0435\u0441\u0442\u0430\u0442\u044c) \u043f\u0438\u0442\u044c $| (\u043c\u0435\u043d\u044c\u0448\u0435 \u043f\u0438\u0442\u044c|\u043f\u0438\u0442\u044c \u043c\u0435\u043d\u044c\u0448\u0435) $| \u0430\u043b\u043a\u043e\u0433\u043e\u043b/.test(t)) return "alcohol";
+    if (/ (stop|quit|give up|less|no more|cut down on) (smoking|cigarettes?|vaping|nicotine|tobacco|fags|snus) (?!(meat|fish|salmon|ribs|brisket))/.test(t) || / (\u0431\u0440\u043e\u0441\u0438\u0442\u044c|\u043f\u0435\u0440\u0435\u0441\u0442\u0430\u0442\u044c) \u043a\u0443\u0440\u0438\u0442\u044c /.test(t)) return "smoke";
     return "";
   }
   function crisis(text) {
@@ -1392,6 +1398,7 @@
   }
   function rerender() { if (halt) return; stopTimers(); render(false); }
   function render(top) {
+    if (top) window.scrollTo(0, 0);   /* before the form is replaced: WebKit can stop scrolling when a long page gives way to a short one from far down */
     var t = transient, el, y = window.scrollY, fk = null, ae, mine = ++drawn;
     transient = {};
     if (top) visitNo++;
@@ -1957,6 +1964,7 @@
   SCREENS["q-res"] = function (p) {
     var d = p.d;
     if (!d || !d.area) return bounce(home());
+    if (d.from) { d.area = d.from[0]; d.other = d.from[1]; d.from = null; d.res = null; }   /* back again: the tile that was tapped, not the one the words led to */
     var other = !!d.other || d.area === "any", area = other ? "any" : d.area, list = RES[area] || [];
     var input = h("input", { type: "text", id: "words", class: "line", maxlength: "80", autocomplete: "off", autocapitalize: "sentences", spellcheck: "false", dir: "auto", enterkeyhint: "done", "aria-describedby": "words-hint" });
     input.value = nearLabel(d.words) ? "" : d.words || "";
@@ -1971,7 +1979,7 @@
     function commit(res) {
       if (crisis(input.value)) { d.words = ""; input.value = ""; tabText = null; remember(); go("person", {}); return; }
       var other2 = d.area !== "stop" || !res ? substance(input.value) : "";
-      if (other2) { d.area = "stop"; d.other = null; res = other2; }
+      if (other2) { d.from = [d.area, d.other || null]; d.area = "stop"; d.other = null; res = other2; }
       d.res = res;
       d.words = clip(input.value, 80);
       /* covered without being asked: only what a person may least want read over a shoulder */
@@ -2462,12 +2470,6 @@
     out.push(para(kindOf(o.kind)[1], "gloss"));
     return out;
   }
-  /* "iPhone:" and "Android:" steps are alternatives: only the ones for this phone are shown, when that is known */
-  function myPhone(steps) {
-    var ua = navigator.userAgent || "", not = /iPhone|iPad/.test(ua) ? /^Android\b[^.:]*:/i : /Android/.test(ua) ? /^(iPhone|iOS)\b[^.:]*:/i : null;
-    var out = not ? steps.filter(function (s) { return !not.test(s); }) : steps;
-    return out.length ? out : steps;
-  }
   function sheetSteps(o) {
     var out = [], s = sheetOf(o), find = o.find || (s.card && s.card.find) || "";
     if (isCovered(s.flight)) {
@@ -2477,7 +2479,8 @@
     }
     if (o.steps && o.steps.length) {
       out.push(label("Procedure"));
-      out.push(h("ol", { class: "steps" }, myPhone(o.steps).map(function (s) { return h("li", null, h("span", null, s)); })));
+      if (o.steps.some(function (x) { return /^(iPhone|Android)\b/.test(x); })) out.push(para("Where a step names iPhone or Android, only the one for this phone counts.", "plain"));
+      out.push(h("ol", { class: "steps" }, o.steps.map(function (s) { return h("li", null, h("span", null, s)); })));
       if (find) out.push(h("p", { class: "find-line" }, "Menus differ between phones and apps. If this one is not where the steps say, use the search box in the settings and type: ", h("b", null, find)));
     }
     if (o.needs) out.push(h("p", { class: "needs-line" }, h("span", { class: "tagk" }, "Needs"), " " + o.needs));
@@ -2726,7 +2729,7 @@
       var title = clip(input.value, 80);
       if (crisis(title)) { input.value = ""; tabText = null; go("person", {}); return; }
       if (!title) { tell("The order needs a name: a thing and a place."); input.focus(); return; }
-      if (/^\W*(i|i'm|i\u2019m|my life|me)\b/i.test(title) || HEAVY.test(title) || /no point|feel anything|numb\b|hate my ?self|can'?t cope/i.test(title)) {
+      if (/^\W*(i['\u2019]?m|i (am|was|feel|drink|smoke|can['\u2019]?t|cannot|don['\u2019]?t|do not|just|hate|want|need|have|keep|never|only|think|always))\b|\bno point (any|in)|\bfeel (anything|nothing|empty|numb)\b|\bhate my ?self|\bcan['\u2019]?t cope\b|\b(pointless|worthless) (life|person)\b/i.test(title)) {
         tell("That is about a person, not about a thing and a place, so the Bureau will not file it. Nothing was recorded.");
         msg.appendChild(lnk("If it is heavy: talk to a person instead", function () { input.value = ""; tabText = null; go("person", { asked: true }); }, "small"));
         return;
@@ -3189,7 +3192,7 @@
     if (f.status !== "airborne" || takesOff(f)) return flightStatus(f);
     var out = [h("b", null, valid(f.started) ? "TOOK OFF " + fmtShort(f.started) + "." : "TOOK OFF.")];
     if (valid(f.resumedAt)) out.push(" Back in the air " + fmtLow(f.resumedAt) + ".");
-    out.push(valid(f.flying) ? " Still flying on " + fmtShort(f.flying) + "." : " No report since.");
+    out.push(valid(f.flying) && f.flying > Math.max(num(f.started, 0), num(f.resumedAt, 0)) ? " Still flying on " + fmtShort(f.flying) + "." : " No report since.");
     return out;
   }
   /* A modification's title as it may be shown: a bar when its flight is covered. */
