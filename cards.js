@@ -8676,7 +8676,8 @@ window.BUREAU_CARDS = [
    "newpeople"
   ],
   "flags": [
-   "weekday"
+   "weekday",
+   "person"
   ],
   "causes": [
    "alone",
@@ -8734,7 +8735,7 @@ window.BUREAU_CARDS = [
    "people"
   ],
   "fits": [
-   "newpeople"
+   "friends"
   ],
   "flags": [
    "cond"

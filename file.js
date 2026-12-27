@@ -972,7 +972,7 @@
         fl.forEach(function (f) {
           if (!f) return;
           var when = function (v, lead) { var t = fmtLow(v); return t ? lead + t : ''; };
-          var st = f.status === 'airborne' ? 'AIRBORNE.' + when(f.started, ' Took off ') + (toDate(f.started) ? '.' : '') + (toDate(f.resumedAt) ? ' Back in the air ' + fmtLow(f.resumedAt) + '.' : '')
+          var st = f.status === 'airborne' ? 'AIRBORNE.' + when(f.started, ' Took off ') + (toDate(f.started) ? '.' : '') + (toDate(f.resumedAt) ? ' Another go from ' + fmtLow(f.resumedAt) + '.' : '')
             : f.status === 'landed' ? (f.released ? 'RELEASED WITH HONOUR' : 'LANDED WITH HONOUR') + when(f.landedAt || f.downAt, ' ') + '.'
               : f.never && !toDate(f.downAt) ? 'DID NOT TAKE OFF.'
                 : toDate(f.downAt) ? 'REPORTED DOWN' + when(f.downAt, ' ') + '.'
@@ -1081,7 +1081,7 @@
     if (one) days = [{ y: one.getFullYear(), m: one.getMonth(), d: one.getDate(), one: true }];
     var stamp = now.getUTCFullYear() + pad2(now.getUTCMonth() + 1) + pad2(now.getUTCDate()) + 'T' +
       pad2(now.getUTCHours()) + pad2(now.getUTCMinutes()) + pad2(now.getUTCSeconds()) + 'Z';
-    var desc = one ? (words && words.desc ? words.desc + ' Is it still there? ' : '') + 'Stopped? Nothing is owed: ' + url + ' Still going? Move this entry six weeks on.'
+    var desc = one ? (words && words.desc ? words.desc + ' ' : '') + 'Stopped? Nothing is owed: ' + url + ' Still going? Move this entry six weeks on.'
       : 'One question per modification. Any answer is acceptable. Nothing is owed.' + (url ? ' ' + url : '');
     var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//The Sofa Did It//Bureau of Fallen Resolutions//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
     days.forEach(function (e) {
