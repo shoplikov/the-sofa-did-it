@@ -53,5 +53,5 @@
 .s-person .person-link { display: block; text-align: center; text-decoration: none; margin: 4px 0 20px; }
 .s-person .person-link .plain { color: inherit; }
 .s-person .tel { margin: 0 0 6px; }
-.s-person .tel a { color: inherit; font-weight: 700; display: inline-block; padding: 12px 4px; }
+.s-person a[href^="tel"] { color: inherit; font-weight: 700; display: inline-block; padding: 12px 4px; }
 .in-plain { margin-top: 10px; color: var(--ink); }

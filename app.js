@@ -88,14 +88,20 @@
   var HEAVY = /anxi|worr|panic|depress|lonel|alone|\bsad(ness|der|dest|ly)?\b|hopeless|empty(?! (the|my|out|a|an|that|this|our)\b)/i;   /* "empty the garage" is an errand */
   /* A sentence about not wanting to live, or about being hurt. The Bureau does not answer it: another screen does. */
   var CRISIS = [
-    /\b(kill(ing)?|hurt(ing)?|harm(ing)?) (my ?self|me)\b|\bcut(ting)? my ?self\b(?! (off|down|some|a|out|from|loose|short))|suicid|\bunalive|self[- ]?harm/i,
-    /\b(end|ending|take|taking) my (own )?life\b|\bend(ing)? it all\b|\bbetter off (dead|without me)\b|\bno (reason|point) (to|in) (live|living|go on|going on)\b/i,
-    /\b(want|wanted|wanting|wish|like|ready) (to die|to be dead|i was dead|i were dead)\b|\b(don'?t|dont|do not|not|no longer|never) want(ed|ing)? (to )?(be here any ?more|be alive|live|exist|wake up any ?more)\b(?! (alone|with|in|at|on|off|near|here|there|from))/i,
-    /\bstop (living|being alive|existing)\b|\bdon'?t want to be here\b(?! (at|in|for|when|by))/i,
-    /\u0441\u0443\u0438\u0446\u0438\u0434|\u0441\u0430\u043c\u043e\u0443\u0431|\u0443\u0431\u0438(\u0442\u044c|\u0432\u0430\u0442\u044c) \u0441\u0435\u0431\u044f|\u043d\u0435 \u0445\u043e\u0447\u0443 (\u0431\u043e\u043b\u044c\u0448\u0435 )?\u0436\u0438\u0442\u044c(?! (\u043e\u0434\u0438\u043d|\u043e\u0434\u043d\u0430|\u0441|\u0432) )|\u043f\u043e\u043a\u043e\u043d\u0447\S* \u0441 \u0441\u043e\u0431\u043e\u0439|\u0445\u043e\u0447\u0443 \u0443\u043c\u0435\u0440\u0435\u0442\u044c/i
+    /\b(kill(ing)?|hurt(ing)?|harm(ing)?) (my ?(self|slef|sefl)|me)\b|\bcut(ting)? my ?self\b(?! (off|down|some|a|out|from|loose|short))|suicid|\bsu(ic|ci)d(e|al)\b|\bunalive|self[- ]?harm/i,
+    /\b(end|ending|take|taking) my (own )?life\b(?! (back|of)\b)|\bend(ing)? it all\b|\bwant to end it[.!]*$|\bbetter (off )?(dead\b|without me\b)|\bno (reason|point) (to|in) (live|living|go on|going on)\b|\bnothing (left )?to live for\b|\blife (isn'?t|is not) worth\b|\bnot worth living\b/i,
+    /\b(want|wanted|wanting|wish|like|ready) (to die\b(?! less)|to be dead|i was dead|i were dead)|\bwanna die\b(?! less)|\b(don'?t|dont|do not|not|no longer|never) (want(ed|ing)? (to )?|wanna )(be here any ?more|be alive|live|exist|wake up any ?more)\b(?! (alone|with|in|at|on|off|near|here|there|from|like an?)\b)/i,
+    /\bstop (living|being alive|existing)\b|\bdon'?t want to be here\b(?! (at|in|for|when|by))|\b(hate being alive|wish i was(n'?t| not) (here|alive|born)|wish i (was|were) never born)\b|\btired of (living|being alive)( any ?more)?[.!]*$/i,
+    /^\W*kms\b|\b(i|i'?ll|gonna|wanna|want to|might|just|gotta|should) kms\b|\bkys\b|\b(want to|wanna|wish i could) (just )?disappear\b(?! from)|\bdisappear forever\b|\bcan'?t (go on|do this|take (it|this))( any ?more)?[.!]*$|\bwant (it|everything)( all)? to be over[.!]*$|\bi('?m| am)( such)? a burden\b|\b(no ?one|nobody) would (even )?miss me\b/i,
+    /\bnever wake up[.!]*$|\b(don'?t|dont) (want to|wanna) wake up[.!]*$|\b(keep|started|back to|been) cutting[.!]*$|\bcutting again[.!]*$|\b(starv(e|ing)|hang(ing)?) my ?self\b|\bjump(ing)? off (a|the) (bridge|roof|building)\b/i,
+    /\boverdos(e|ed|ing)\b(?! on (?!(my |the )?(pills|meds|tablets|paracetamol|sleeping)))|\btoo many (sleeping )?(pills|tablets)\b|\b(take|taking|took|swallow(ed)?) all (of )?(my|the) (pills|tablets|meds)\b(?! (on|every|as|at|each|daily|with|in the)\b)/i,
+    /\b(he|she|him|her|husband|wife|boyfriend|girlfriend|partner|dad|mum|mom|father|mother|brother|stepdad) (keeps )?(hits|hit|hitting|beats|beat|beating|punches|chokes|strangles) me\b(?! (at (?!home|night)|to\b|up (on|about|too|late|at)\b))|\b(abus(es|ed|ing) me|being abused|raped|sexually assaulted)\b|\bnot safe (at home|with (him|her|them))\b/i,
+    /\u0441\u0443\u0438\u0446[\u0438\u044b]\u0434|\u0441\u0430\u043c\u043e\u0443\u0431|(\u0443\u0431\u0438(\u0442\u044c|\u0432\u0430\u0442\u044c)|\u0443\u0431\u044c\u044e) \u0441\u0435\u0431\u044f|\u043d\u0435 ?\u0445[\u043e\u0430]\u0447\u0443 (\u0431\u043e\u043b\u044c\u0448\u0435 )?\u0436\u0438\u0442\u044c(?! (\u043e\u0434\u0438\u043d|\u043e\u0434\u043d\u0430|\u0441|\u0432) )|\u0436\u0438\u0442\u044c \u043d\u0435 ?\u0445[\u043e\u0430]\u0447\u0443(?! (\u043e\u0434\u0438\u043d|\u043e\u0434\u043d\u0430|\u0441|\u0432) )|\u043f\u043e\u043a\u043e\u043d\u0447\S* \u0441 \u0441\u043e\u0431\u043e\u0439|\u0445\u043e\u0447\u0443 (\u0443\u043c\u0435\u0440\u0435\u0442\u044c|\u0441\u0434\u043e\u0445\u043d\u0443\u0442\u044c|\u0437\u0434\u043e\u0445\u043d\u0443\u0442\u044c|\u0438\u0441\u0447\u0435\u0437\u043d\u0443\u0442\u044c)/i,
+    /(\u0440\u0435\u0436\u0443|\u0440\u0435\u0437\u0430\u0442\u044c) \u0441\u0435\u0431\u044f|(\u043f\u043e\u0440\u0435\u0437\u0430\u0442\u044c|\u0440\u0435\u0436\u0443|\u0432\u0441\u043a\u0440\u044b\u0442\u044c) (\u0441\u0435\u0431\u0435 )?\u0432\u0435\u043d\u044b|\u043d\u0430\u0433\u043b\u043e\u0442\S* \u0442\u0430\u0431\u043b\u0435\u0442|\u043f\u0435\u0440\u0435\u0434\u043e\u0437|\u043f\u043e\u0432\u0435\u0441(\u0438\u0442\u044c\u0441\u044f|\u044e\u0441\u044c)|(\u043d\u0430\u0434\u043e\u0435\u043b\u043e|\u043d\u0435\u0437\u0430\u0447\u0435\u043c) \u0436\u0438\u0442\u044c(?! (\u0432|\u0441) )|\u043b\u0443\u0447\u0448\u0435 \u0431\u044b (\u044f \u0443\u043c\u0435\u0440|\u043c\u0435\u043d\u044f \u043d\u0435 \u0431\u044b\u043b\u043e)|\u0432\u0441\u0435\u043c (\u0431\u0443\u0434\u0435\u0442 )?\u043b\u0443\u0447\u0448\u0435 \u0431\u0435\u0437 \u043c\u0435\u043d\u044f|\u043d\u0435 \u0445\u043e\u0447\u0443 \u043f\u0440\u043e\u0441\u044b\u043f\u0430\u0442\u044c\u0441\u044f[.!]*$/i,
+    /(^| )(\u043c\u0443\u0436|\u0436\u0435\u043d\u0430|\u043f\u0430\u0440\u0435\u043d\u044c|\u043e\u0442\u0435\u0446|\u043f\u0430\u043f\u0430|\u043c\u0430\u043c\u0430|\u043e\u0442\u0447\u0438\u043c|\u043e\u043d|\u043e\u043d\u0430) \u043c\u0435\u043d\u044f (\u0438\u0437)?\u0431(\u044c|\u0438\u0432\u0430)|\u043c\u0435\u043d\u044f (\u0431\u044c\u044e\u0442|\u0438\u0437\u0431\u0438\u0432\u0430)/i
   ];
   function crisis(text) {
-    var t = String(text || "").replace(/[\u2018\u2019\u02bc]/g, "'").replace(/\s+/g, " ");
+    var t = String(text || "").replace(/[\u2018\u2019\u02bc]/g, "'").replace(/\u0451/g, "\u0435").replace(/\u0401/g, "\u0415").replace(/\s+/g, " ").trim();
     return CRISIS.some(function (re) { return re.test(t); });
   }
   var CANNOT = "It cannot make anyone open it in February. It cannot run, study or save for anyone: for moving and learning, a modification only makes starting easier. Modifications drift, and some stop being noticed. The Bureau handles sofas, not illnesses: if what went down involves addiction, an eating disorder or anyone's safety, a doctor or a helpline is the right investigator.";
@@ -1910,22 +1916,25 @@
   function nearLabel(words) { return NEAR.some(function (n) { return n[2] === words; }); }
 
   /* No form, no number, no joke. Nothing that was typed is kept. The two numbers were read on nhs.uk and findahelpline.com. */
-  SCREENS.person = function () {
+  SCREENS.person = function (p) {
     var st = h("p", { class: "status", role: "status" }, ""), msg = "Can you call me tonight? I am not doing well and I do not want to be alone with it.";
     function out(text, sub, href) { return h("a", { class: "btn pri person-link", href: href, target: /^http/.test(href) ? "_blank" : null, rel: "noopener noreferrer" }, text, sub ? h("span", { class: "plain" }, sub) : null); }
     return h("section", { class: "screen s-person", "data-screen": "person" },
-      h("h2", { class: "q" }, "This one needs a person, not this page."),
-      para("What you typed sounds like you may not want to be alive, or may be in danger of being hurt. That matters more than any resolution. It was not saved."),
-      para("If it could happen soon, call your emergency number now, or go to the nearest emergency department. If you can, do not stay alone.", "do"),
+      h("h2", { class: "q" }, "You deserve a person for this, not a page."),
+      para(p && p.asked ? "This page only moves furniture. If you do not want to be alive, or someone is hurting you, that matters more than any resolution." : "What you typed sounds like you may not want to be alive, or may be in danger of being hurt. That matters more than any resolution. It was not saved."),
+      para("If you have taken something or hurt yourself, call now. Do not wait to feel worse.", "do"),
+      para("If it could happen soon, call your emergency number, or go to the nearest emergency department. If you can, do not stay alone."),
       para("You can talk to someone tonight. It is free and confidential, and you do not have to know what to say."),
       out("Find a helpline in my country", "findahelpline.com, by phone, chat or text", "https://findahelpline.com/"),
       h("p", { class: "tel" }, "United Kingdom: Samaritans, ", h("a", { href: "tel:116123" }, "116 123")),
       h("p", { class: "tel" }, "United States: ", h("a", { href: "tel:988" }, "988")),
-      para("Or one person who would pick up. This is enough:"),
+      para("If someone is hurting you, the same site lists lines for that too. If they look at your phone, clear this page from the browser's history."),
+      h("p", { lang: "ru" }, "\u0415\u0441\u043b\u0438 \u043e\u043f\u0430\u0441\u043d\u043e\u0441\u0442\u044c \u0440\u044f\u0434\u043e\u043c, \u0437\u0432\u043e\u043d\u0438\u0442\u0435 ", h("a", { href: "tel:112" }, "112"), ". \u0422\u0435\u043b\u0435\u0444\u043e\u043d\u044b \u043f\u043e\u043c\u043e\u0449\u0438: findahelpline.com"),
+      para("Or one person who would pick up. Sending only this is enough:"),
       h("p", { class: "msg-text" }, msg),
       btn("Copy the message", function () { copyText(msg).then(function (ok) { st.textContent = ok ? "Copied." : "Press and hold the message to copy it."; }); }),
       st,
-      lnk("I meant something else. Go back.", function () { go("q-area", { d: newDraft(hasFile() ? "crash" : "wreck") }); }, "wide small"));
+      lnk("I meant something else. Start again.", function () { go("q-area", { d: newDraft(hasFile() ? "crash" : "wreck") }); }, "wide small"));
   };
 
   SCREENS["q-res"] = function (p) {
@@ -1975,7 +1984,7 @@
       NEAR.forEach(function (n) { nearest.appendChild(chip(n[2], "", d.other === n[0], function () { near(n); })); });
     }
     return screen("q-res", FORM.q, [
-      nav("Back", function () { d.words = clip(input.value, 80) || (nearLabel(d.words) ? d.words : ""); if (d.touched) d.covered = cover.input.checked; go("q-area", { d: d }); }, marker(1, d)),
+      nav("Back", function () { if (crisis(input.value)) { d.words = ""; input.value = ""; tabText = null; remember(); go("person", {}); return; } d.words = clip(input.value, 80) || (nearLabel(d.words) ? d.words : ""); if (d.touched) d.covered = cover.input.checked; go("q-area", { d: d }); }, marker(1, d)),
       h("h2", { class: "q" }, "More exactly?"),
       para(areaLabel(area) + (list.length ? ". One tap continues." : "."), "hint tight"),
       grid,
@@ -1988,7 +1997,8 @@
         area === "stop" ? para("Drinking and \"I would rather not say\" start covered. The others do not.", "plain") : null),
       other ? label("Which is nearest?") : null,
       other ? para("It decides which orders are dealt. The words stay as typed. One tap continues.", "plain") : null,
-      other ? nearest : skip
+      other ? nearest : skip,
+      other || area === "stop" || area === "people" ? lnk("Not wanting to be here, or not safe at home? Talk to a person instead.", function () { go("person", { asked: true }); }, "wide small") : null
     ]);
   };
 
