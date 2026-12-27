@@ -389,7 +389,7 @@
     make: 'Learn or make something', people: 'People', home: 'Order and admin', stop: 'Stop or cut down', any: 'Something else'
   };
   var RES = {
-    run: 'Running', gym: 'The gym', homefit: 'Yoga or exercise at home', walk: 'Walking more', 'class': 'Swimming, a sport, a class',
+    run: 'Running', gym: 'The gym', homefit: 'Yoga or exercise at home', walk: 'Walking more', swim: 'Swimming', 'class': 'A sport or a class',
     cook: 'Cooking at home', takeaway: 'Less takeaway', sugar: 'Less sugar and snacking', eatwell: 'Eating better in general',
     save: 'Saving', spend: 'Spending less', debt: 'Paying something off',
     scroll: 'Less scrolling', bedphone: 'No phone in bed', focus: 'Focus for work or study', read: 'Reading',
@@ -1081,7 +1081,7 @@
     if (one) days = [{ y: one.getFullYear(), m: one.getMonth(), d: one.getDate(), one: true }];
     var stamp = now.getUTCFullYear() + pad2(now.getUTCMonth() + 1) + pad2(now.getUTCDate()) + 'T' +
       pad2(now.getUTCHours()) + pad2(now.getUTCMinutes()) + pad2(now.getUTCSeconds()) + 'Z';
-    var desc = one ? (words && words.desc ? words.desc + ' Is it still there? ' : '') + 'Open this page if it stopped, nothing is owed: ' + url
+    var desc = one ? (words && words.desc ? words.desc + ' Is it still there? ' : '') + 'Stopped? Nothing is owed: ' + url + ' Still going? Move this entry six weeks on.'
       : 'One question per modification. Any answer is acceptable. Nothing is owed.' + (url ? ' ' + url : '');
     var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//The Sofa Did It//Bureau of Fallen Resolutions//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
     days.forEach(function (e) {
@@ -1090,8 +1090,8 @@
       L.push('UID:' + (e.last ? 'final-report-' : e.one ? 'one-date-' : 'inspection-') + ymd(e.y, e.m, e.d) + '@thesofadidit');
       L.push('DTSTAMP:' + stamp);
       if (e.one) {   /* half past seven in the evening, wherever the phone is: an all-day entry shows no alert on many phones */
-        L.push('DTSTART:' + ymd(e.y, e.m, e.d) + 'T193000');
-        L.push('DTEND:' + ymd(e.y, e.m, e.d) + 'T194500');
+        L.push('DTSTART:' + ymd(e.y, e.m, e.d) + 'T' + (words && words.at || '193000'));
+        L.push('DTEND:' + ymd(e.y, e.m, e.d) + 'T' + (words && words.at ? '161500' : '194500'));
       } else {
         L.push('DTSTART;VALUE=DATE:' + ymd(e.y, e.m, e.d));
         L.push('DTEND;VALUE=DATE:' + ymd(next.getFullYear(), next.getMonth(), next.getDate()));

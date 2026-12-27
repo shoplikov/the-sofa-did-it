@@ -30,7 +30,7 @@
     ["people", "People"], ["home", "Order and admin"], ["stop", "Stop or cut down"], ["any", "Something else"]
   ];
   var RES = {
-    move: [["run", "Running"], ["gym", "The gym"], ["homefit", "Yoga or exercise at home"], ["walk", "Walking more"], ["class", "Swimming, a sport, a class"]],
+    move: [["run", "Running"], ["gym", "The gym"], ["homefit", "Yoga or exercise at home"], ["walk", "Walking more"], ["swim", "Swimming"], ["class", "A sport or a class"]],
     food: [["cook", "Cooking at home"], ["takeaway", "Less takeaway"], ["sugar", "Less sugar and snacking"], ["eatwell", "Eating better in general"]],
     money: [["save", "Saving"], ["spend", "Spending less"], ["debt", "Paying something off"]],
     phone: [["scroll", "Less scrolling"], ["bedphone", "No phone in bed"], ["focus", "Focus for work or study"], ["read", "Reading instead"]],
@@ -64,6 +64,7 @@
     ["notmine", "It was never mine", "Someone else filed it", "FILED BY SOMEONE ELSE", "This flight was filed by someone else: a magazine, a relative, last January's mood."]
   ];
   var NEAR_AREAS = { food: 1, stop: 1, money: 1, any: 1 }; /* where "reach" and "company" are offered */
+  var MILDER = { alone: "the plan had no help built into it. That is a gap in the plan.", faded: "it stopped slowly, for no single reason.", dread: "the first step was too big. It can be made smaller." };
   var PLAINLY = {
     sofa: "evenings on the sofa took the time.", dark: "it was dark and cold at the hour it was planned for.", work: "one hard week took everything.",
     ill: "stopping while ill was right. A small first day back was missing.", trip: "being away broke the routine, and nothing restarted it.",
@@ -100,6 +101,12 @@
     /(\u0440\u0435\u0436\u0443|\u0440\u0435\u0437\u0430\u0442\u044c) \u0441\u0435\u0431\u044f|(\u043f\u043e\u0440\u0435\u0437\u0430\u0442\u044c|\u0440\u0435\u0436\u0443|\u0432\u0441\u043a\u0440\u044b\u0442\u044c) (\u0441\u0435\u0431\u0435 )?\u0432\u0435\u043d\u044b|\u043d\u0430\u0433\u043b\u043e\u0442\S* \u0442\u0430\u0431\u043b\u0435\u0442|\u043f\u0435\u0440\u0435\u0434\u043e\u0437|\u043f\u043e\u0432\u0435\u0441(\u0438\u0442\u044c\u0441\u044f|\u044e\u0441\u044c)|(\u043d\u0430\u0434\u043e\u0435\u043b\u043e|\u043d\u0435\u0437\u0430\u0447\u0435\u043c) \u0436\u0438\u0442\u044c(?! (\u0432|\u0441) )|\u043b\u0443\u0447\u0448\u0435 \u0431\u044b (\u044f \u0443\u043c\u0435\u0440|\u043c\u0435\u043d\u044f \u043d\u0435 \u0431\u044b\u043b\u043e)|\u0432\u0441\u0435\u043c (\u0431\u0443\u0434\u0435\u0442 )?\u043b\u0443\u0447\u0448\u0435 \u0431\u0435\u0437 \u043c\u0435\u043d\u044f|\u043d\u0435 \u0445\u043e\u0447\u0443 \u043f\u0440\u043e\u0441\u044b\u043f\u0430\u0442\u044c\u0441\u044f[.!]*$/i,
     /(^| )(\u043c\u0443\u0436|\u0436\u0435\u043d\u0430|\u043f\u0430\u0440\u0435\u043d\u044c|\u043e\u0442\u0435\u0446|\u043f\u0430\u043f\u0430|\u043c\u0430\u043c\u0430|\u043e\u0442\u0447\u0438\u043c|\u043e\u043d|\u043e\u043d\u0430) \u043c\u0435\u043d\u044f (\u0438\u0437)?\u0431(\u044c|\u0438\u0432\u0430)|\u043c\u0435\u043d\u044f (\u0431\u044c\u044e\u0442|\u0438\u0437\u0431\u0438\u0432\u0430)/i
   ];
+  function substance(text) {
+    var t = String(text || "").toLowerCase();
+    if (/\b(alcohol(ic)?|wine|beers?|vodka|whisk(e)?y|gin|booze|boozing|sober|hangovers?|drunk)\b|\b(stop|quit|less|no|cut down on|cut out|give up) drinking\b(?! (water|coffee|tea|soda|cola|energy|milk|juice))|\u0430\u043b\u043a\u043e\u0433\u043e\u043b|\u0431\u0440\u043e\u0441\u0438\u0442\u044c \u043f\u0438\u0442\u044c|\u043d\u0435 \u043f\u0438\u0442\u044c( |$)/.test(t)) return "alcohol";
+    if (/\b(cigarettes?|smoking|smokes?|vap(e|es|ing)|nicotine|tobacco)\b|\u043a\u0443\u0440\u0438\u0442\u044c/.test(t)) return "smoke";
+    return "";
+  }
   function crisis(text) {
     var t = String(text || "").replace(/[\u2018\u2019\u02bc]/g, "'").replace(/\u0451/g, "\u0435").replace(/\u0401/g, "\u0415").replace(/\s+/g, " ").trim();
     return CRISIS.some(function (re) { return re.test(t); });
@@ -264,7 +271,7 @@
           words: clip(f.words, 80), covered: !!f.covered,
           status: has(["airborne", "down", "landed"], f.status) ? f.status : "down",
           started: num(f.started, null), downAt: num(f.downAt, null), landedAt: num(f.landedAt, null),
-          resumedAt: num(f.resumedAt, null), grounded: num(f.grounded, null),
+          resumedAt: num(f.resumedAt, null), flying: num(f.flying, null), grounded: num(f.grounded, null),
           released: typeof f.released === "string" ? f.released.slice(0, 12) : null,
           never: !!f.never, note: clip(f.note, 80), noteAt: num(f.noteAt, null)
         });
@@ -545,7 +552,7 @@
     place.forEach(function (m) {
       [m.installedAt, m.reinstalledAt].concat((m.checks || []).map(function (c) { return c.date; })).forEach(function (t) { if (valid(t) && t > since) since = t; });
     });
-    return { n: place.length, since: since || null, ord: orders().length };
+    return { checked: place.some(function (m) { return (m.checks || []).some(function (c) { return c.result !== "placard"; }); }), n: place.length, since: since || null, ord: orders().length };
   }
 
   /* Every flight, report and modification of file a is also in file b (by its id). */
@@ -808,6 +815,7 @@
     var area = find(AREAS, f.area) ? f.area : "any", res = f.res || null, af = st.airframe || {};
     var want = o.n > 0 ? o.n : 3;
     causes = [].concat(causes).map(function (c) { return c === "dread" ? "toobig" : c; });
+    var said = String(f.words || "").toLowerCase().split(/[^a-z]+/).filter(function (w) { return w.length > 2 && !/^(the|and|for|with|more|less|stop|not|every|day|days|week|start|again|from|being|become|instead|get|getting|myself|this|that|read|time|night|evening|evenings|person|who|has|his|her|life|all|out|off|one|own)$/.test(w); });
     var strangers = /\b(alone|on my own|by myself)\b/i.test(f.words || "") || causes[0] === "alone";
     var busy = {}, dealt = {}, skip = {}, own = {}, rand = rng(o.seed || "deal");
     function list(x) { return Array.isArray(x) ? x : []; }
@@ -826,7 +834,7 @@
       if (busy[c.id] || skip[c.id]) return;
       if (af.shared && has(flags, "common")) return;
       if (af.irregular && has(flags, "weekday")) return;
-      if (af.solo && (has(flags, "person") || has(flags, "cohab"))) return;
+      if ((af.solo || (area === "stop" && strangers)) && (has(flags, "person") || has(flags, "cohab"))) return;
       var tier;
       if (area === "any") { if (!has(areas, "any")) return; tier = 0; }
       else if (res && fits.length) { if (!has(fits, res)) return; tier = 0; }
@@ -837,6 +845,8 @@
       if (causes[0] && has(cc, causes[0])) s += 6;
       if (causes[1] && has(cc, causes[1])) s += 2;
       if (has(flags, "cond")) s -= 4;            /* needs an app or a thing the person may not have */
+      if (af.shared && has(flags, "cohab") && c.best) s += 5;   /* written for a shared home */
+      if (said.length && said.some(function (w) { return new RegExp("\\b" + w, "i").test(c.title); })) s += 4;   /* the person's own words name the place or the thing */
       if (c.best) s += 2;                         /* testers said they would really do it */
       if (has(flags, "cohab")) { if (strangers && !af.shared) return; s -= af.shared ? 1 : 8; }   /* needs somebody living there */
       if (causes[0] !== "ill" && causes[0] !== "trip" && cc.every(function (x) { return x === "ill" || x === "trip"; })) s -= 6;   /* written for someone else's reason */
@@ -876,6 +886,7 @@
       if (pick.some(test)) held.push(test);
     }
     guarantee(aimed);                    /* one card aimed at the probable cause */
+    if (causes[0] === "phone") guarantee(function (x) { return aimed(x) && x.c.kind === "stops"; });   /* the phone did it: one order moves the phone */
     guarantee(low);                      /* one card for a day with no energy */
     guarantee(plain);                    /* one card that needs nothing the person may not have */
     if (pick.length === 3 && pick[0].c.kind === pick[1].c.kind && pick[1].c.kind === pick[2].c.kind) {
@@ -890,7 +901,8 @@
       }
     }
     /* the card aimed at the cause is read first */
-    pick.sort(function (a, b) { return (aimed(b) ? 1 : 0) - (aimed(a) ? 1 : 0); });
+    var moves = function (x) { return (aimed(x) ? 2 : 0) + (causes[0] === "phone" && aimed(x) && x.c.kind === "stops" ? 1 : 0); };
+    pick.sort(function (a, b) { return moves(b) - moves(a); });
     /* the finding says a first day back was missing: one order supplies it. First after a crash, third on a first investigation. */
     if (o.back) {
       var isBack = function (x) { return !!x.c.back; }, bk = pick.filter(isBack)[0] || pool.filter(isBack)[0];
@@ -1184,7 +1196,7 @@
     if (!valid(at)) return null;
     for (i = 0; i < S.reports.length; i++) {
       r = S.reports[i]; x = r.mod ? mod(r.mod) : null;
-      if (r.flight === m.flight && r.date >= at && x && x !== m && !r.bolt && valid(x.installedAt)) return x;
+      if (r.flight === m.flight && r.date >= at && x && x !== m && !r.bolt && valid(x.installedAt) && lasting(x)) return x;
     }
     return null;
   }
@@ -1236,6 +1248,8 @@
   function ground(p) {
     var r = p && p.r ? report(p.r) : null, f = r ? flight(r.flight) : null;
     if (!r || !f || p.d || r.disposition || f.status !== "down") return;
+    var done = r.mod && mod(r.mod);
+    if (done && done.status === "installed") { dispose(f, r, "asis"); return; }   /* tomorrow has been set up: that is trying again, unless the person says otherwise */
     r.disposition = "ground"; f.grounded = Date.now();
     save();
   }
@@ -1792,11 +1806,12 @@
     return thing + " could not be saved on this phone.";
   }
   function canImage(which) { var b = BF(); return !!(b && typeof b[which] === "function"); }
+  function sameAgain(r) { var a = r.kind === "preflight" ? null : repeatOf(r); return a && a.same ? "Same finding as report " + a.same.no + ". It is still not pilot error." : undefined; }
   function saveReportImage(r, redact, status) {
     var b = BF();
     status.textContent = "Drawing the report.";
     var job;
-    try { job = Promise.resolve(b.reportImage(S, r.id, { redact: !!redact, form: r.kind === "preflight" ? FORM.pre : FORM.report, address: pageAddress(), inFlight: inFlight(r) })); }
+    try { job = Promise.resolve(b.reportImage(S, r.id, { redact: !!redact, form: r.kind === "preflight" ? FORM.pre : FORM.report, address: pageAddress(), inFlight: inFlight(r), finding: sameAgain(r) })); }
     catch (e) { job = Promise.reject(e); }
     return job.then(function (blob) {
       if (!blob) throw new Error("no image");
@@ -1917,11 +1932,13 @@
 
   /* No form, no number, no joke. Nothing that was typed is kept. The two numbers were read on nhs.uk and findahelpline.com. */
   SCREENS.person = function (p) {
+    if (!p.at) { p.at = Date.now(); remember(); }
+    if (Math.abs(Date.now() - p.at) > 3 * 36e5) return bounce(home());   /* opened again another day, perhaps with someone looking on */
     var st = h("p", { class: "status", role: "status" }, ""), msg = "Can you call me tonight? I am not doing well and I do not want to be alone with it.";
     function out(text, sub, href) { return h("a", { class: "btn pri person-link", href: href, target: /^http/.test(href) ? "_blank" : null, rel: "noopener noreferrer" }, text, sub ? h("span", { class: "plain" }, sub) : null); }
     return h("section", { class: "screen s-person", "data-screen": "person" },
       h("h2", { class: "q" }, "You deserve a person for this, not a page."),
-      para(p && p.asked ? "This page only moves furniture. If you do not want to be alive, or someone is hurting you, that matters more than any resolution." : "What you typed sounds like you may not want to be alive, or may be in danger of being hurt. That matters more than any resolution. It was not saved."),
+      para(p.heavier ? "Weeks of this is a lot to carry, and a page that moves furniture is the wrong size for it. Nothing here needs to be filed or explained." : p.asked ? "This page only moves furniture. If you do not want to be alive, or someone is hurting you, that matters more than any resolution." : "What you typed sounds like you may not want to be alive, or may be in danger of being hurt. That matters more than any resolution. It was not saved."),
       para("If you have taken something or hurt yourself, call now. Do not wait to feel worse.", "do"),
       para("If it could happen soon, call your emergency number, or go to the nearest emergency department. If you can, do not stay alone."),
       para("You can talk to someone tonight. It is free and confidential, and you do not have to know what to say."),
@@ -1934,7 +1951,7 @@
       h("p", { class: "msg-text" }, msg),
       btn("Copy the message", function () { copyText(msg).then(function (ok) { st.textContent = ok ? "Copied." : "Press and hold the message to copy it."; }); }),
       st,
-      lnk("I meant something else. Start again.", function () { go("q-area", { d: newDraft(hasFile() ? "crash" : "wreck") }); }, "wide small"));
+      lnk(p.heavier ? "Back to the log" : "I meant something else. Start again.", function () { if (hasFile()) return go(home()); go("q-area", { d: newDraft("wreck") }); }, "wide small"));
   };
 
   SCREENS["q-res"] = function (p) {
@@ -1953,6 +1970,8 @@
     }
     function commit(res) {
       if (crisis(input.value)) { d.words = ""; input.value = ""; tabText = null; remember(); go("person", {}); return; }
+      var other2 = d.area !== "stop" || !res ? substance(input.value) : "";
+      if (other2) { d.area = "stop"; d.other = null; res = other2; }
       d.res = res;
       d.words = clip(input.value, 80);
       /* covered without being asked: only what a person may least want read over a shoulder */
@@ -2273,7 +2292,7 @@
     if (!pre) {
       sheet.appendChild(label("Finding", true));
       sheet.appendChild(T("p", { class: "finding" }, again && again.same ? "Same finding as report " + again.same.no + ". It is still not pilot error." : c[4]));
-      if (PLAINLY[r.cause]) sheet.appendChild(P(para("In plain words: " + PLAINLY[r.cause], "plain in-plain")));
+      if (PLAINLY[r.cause]) sheet.appendChild(P(para("In plain words: " + (HEAVY.test(f.words || "") && MILDER[r.cause] || PLAINLY[r.cause]), "plain in-plain")));
       if (notmine) sheet.appendChild(T("p", { class: "finding strong" }, "NO MODIFICATION ORDERED."));
       else { var nic = nicotineLine(f, r); if (nic) sheet.appendChild(P(nic)); }
     }
@@ -2443,6 +2462,12 @@
     out.push(para(kindOf(o.kind)[1], "gloss"));
     return out;
   }
+  /* "iPhone:" and "Android:" steps are alternatives: only the ones for this phone are shown, when that is known */
+  function myPhone(steps) {
+    var ua = navigator.userAgent || "", not = /iPhone|iPad/.test(ua) ? /^Android\b[^.:]*:/i : /Android/.test(ua) ? /^(iPhone|iOS)\b[^.:]*:/i : null;
+    var out = not ? steps.filter(function (s) { return !not.test(s); }) : steps;
+    return out.length ? out : steps;
+  }
   function sheetSteps(o) {
     var out = [], s = sheetOf(o), find = o.find || (s.card && s.card.find) || "";
     if (isCovered(s.flight)) {
@@ -2452,7 +2477,7 @@
     }
     if (o.steps && o.steps.length) {
       out.push(label("Procedure"));
-      out.push(h("ol", { class: "steps" }, o.steps.map(function (s) { return h("li", null, h("span", null, s)); })));
+      out.push(h("ol", { class: "steps" }, myPhone(o.steps).map(function (s) { return h("li", null, h("span", null, s)); })));
       if (find) out.push(h("p", { class: "find-line" }, "Menus differ between phones and apps. If this one is not where the steps say, use the search box in the settings and type: ", h("b", null, find)));
     }
     if (o.needs) out.push(h("p", { class: "needs-line" }, h("span", { class: "tagk" }, "Needs"), " " + o.needs));
@@ -2498,7 +2523,8 @@
       add(box, h("p", { class: "care-src" }, "A pharmacist can say which patches, gum or tablets would suit.", source("S15") ? srcLink("S15") : null));
       return box;
     }
-    add(box, h("p", null, STOP_LINE));
+    if (res !== "alcohol") add(box, h("p", null, STOP_LINE));
+    else add(box, h("p", null, "Seeing things that are not there, a seizure or severe shaking: call the emergency number."));
     if (res === "alcohol") {
       if (source("S3")) add(box, h("p", source("S16") ? null : { class: "care-src" }, source("S3").line + " ", srcRef("S3"), source("S16") ? null : srcLink("S3")));
       if (source("S16")) add(box, h("p", { class: "care-src" }, source("S16").line + " ", srcRef("S16"), source("S3") ? srcLink("S3") : null));
@@ -2522,7 +2548,10 @@
       d = drafts[k];
       if (d && made[k] && made[k].fid === f.id && d.area === f.area && (d.other === "people" || d.other === "sleep")) said = true;
     }
-    return said ? h("div", { class: "care limits" }, h("p", null, LIMITS)) : null;
+    if (!said) return null;
+    var times = S.reports.filter(function (x) { return x.flight === f.id && x.kind !== "preflight"; }).length;
+    return h("div", { class: "care limits" }, h("p", null, times > 1 ? "This one has now been filed " + (times === 2 ? "twice" : times + " times") + ". That is no longer a matter of furniture. A doctor, or one person who would pick up, comes before any order below." : LIMITS),
+      times > 1 ? btn("Talk to a person", function () { go("person", { heavier: true }); }) : null);
   }
 
   /* A card that has been dealt and not yet ordered. */
@@ -2697,6 +2726,12 @@
       var title = clip(input.value, 80);
       if (crisis(title)) { input.value = ""; tabText = null; go("person", {}); return; }
       if (!title) { tell("The order needs a name: a thing and a place."); input.focus(); return; }
+      if (/^\W*(i|i'm|i\u2019m|my life|me)\b/i.test(title) || HEAVY.test(title) || /no point|feel anything|numb\b|hate my ?self|can'?t cope/i.test(title)) {
+        tell("That is about a person, not about a thing and a place, so the Bureau will not file it. Nothing was recorded.");
+        msg.appendChild(lnk("If it is heavy: talk to a person instead", function () { input.value = ""; tabText = null; go("person", { asked: true }); }, "small"));
+        return;
+      }
+      if (stop && /pour|drain|sink/i.test(title)) { tell("The Bureau will not order that one. For a body used to alcohol, stopping suddenly can be dangerous. A doctor or a helpline first."); return; }
       if (stop && cannotOrder(title)) { tell("The Bureau cannot order that. It moves things; it does not set amounts or dates."); return; }
       var how = "Name the object, then where it is now. Example: Phone charger, on the hall shelf.";
       if (isPromise(title)) { tell("That is a promise. The Bureau cannot install promises. " + how); return; }
@@ -2818,7 +2853,8 @@
   function canCalendar() { var b = BF(); return !!(b && typeof b.ics === "function"); }
   function addOneDate(status, f) {
     var b = BF(), d = oneDate(f), text = "", blob, open = f && !f.covered && f.area !== "stop" && f.res, m = open ? flightMods(f.id, "installed").filter(lasting).pop() : null;
-    var words = open ? { title: resLabel(f.area, f.res) + ": did it stop again? Two minutes, no blame.", desc: m ? "Last time one thing was moved: " + modTitle(m) + "." : "" } : null;
+    var words = open ? { title: resLabel(f.area, f.res) + ": did it stop again? Two minutes, no blame.", desc: m ? "Last time one thing was moved: " + modTitle(m) + "." : "" } : {};
+    if (S.airframe && S.airframe.irregular) words.at = "160000";
     try { text = b.ics(S, window.location.origin + window.location.pathname, d, words); } catch (e) { text = ""; }
     if (typeof text !== "string" || !text) { status.textContent = "The calendar file is not available on this copy of the page."; return; }
     try { blob = new Blob([text], { type: "text/calendar;charset=utf-8" }); } catch (e2) { status.textContent = "The calendar file could not be made on this phone."; return; }
@@ -2850,7 +2886,7 @@
       h("h3", { class: "label" }, "How this page is found again"),
       para("It will never remind you. If this one goes down again, the way back is " + (cal ? "one of these two." : "this.")),
       stack(
-        cal ? choice("One date in the calendar", dayInFull(d) + ", half past seven in the evening. One entry, one alert.", function () { addOneDate(st, wf); }) : null,
+        cal ? choice("One date in the calendar", dayInFull(d) + (S.airframe && S.airframe.irregular ? ", four in the afternoon" : ", half past seven in the evening") + ". One entry, one alert.", function () { addOneDate(st, wf); }) : null,
         on ? null : choice("A strip of tape", "Four words, by hand, " + (onPhone(pm) ? "where this one usually goes down." : pm.status === "ordered" ? "on the thing that is to be moved." : "on the thing that was moved."),
           function () { go("placard", { m: pm.id, then: back }); })),
       st,
@@ -2948,12 +2984,13 @@
 
   /* What the tape says: the person's own finding, four words, and never a person among them. */
   var TAPE = {
-    sofa: "SOFA", dark: "WEATHER", work: "DEADLINE", ill: "SICKBED", trip: "SUITCASE", phone: "PHONE", alone: "WORKLOAD", dread: "DOORSTEP", toobig: "PLAN",
+    sofa: "SOFA", dark: "WEATHER", work: "DEADLINE", ill: "GERMS", trip: "SUITCASE", phone: "PHONE", alone: "WORKLOAD", dread: "DOORSTEP", toobig: "PLAN",
     money: "BILLS", chaos: "TIMETABLE", reach: "DISTANCE", company: "TRAFFIC", faded: "FOG"
   };
   function tapeWords(m) {
     var f = m && m.flight ? flight(m.flight) : null, cause = m ? m.cause : null;
     if (S && m) S.reports.forEach(function (r) { if (r.mod === m.id) cause = r.cause; });   /* the latest finding it answers */
+    if (cause === "faded" && f && !f.covered && f.area !== "stop") return "NOBODY DID IT";
     return "THE " + ((!f || f.covered || f.area === "stop" ? "" : TAPE[cause]) || "SOFA") + " DID IT";
   }
   SCREENS.placard = function (p) {
@@ -3152,7 +3189,7 @@
     if (f.status !== "airborne" || takesOff(f)) return flightStatus(f);
     var out = [h("b", null, valid(f.started) ? "TOOK OFF " + fmtShort(f.started) + "." : "TOOK OFF.")];
     if (valid(f.resumedAt)) out.push(" Back in the air " + fmtLow(f.resumedAt) + ".");
-    out.push(" No report since.");
+    out.push(valid(f.flying) ? " Still flying on " + fmtShort(f.flying) + "." : " No report since.");
     return out;
   }
   /* A modification's title as it may be shown: a bar when its flight is covered. */
@@ -3163,12 +3200,13 @@
   function returnBlock() {
     var info = awayInfo || returnInfo(), lines = [], n = info.n, b = [];
     lines.push(para("Nothing on this page was counting days."));
-    if (n) lines.push(para(plural(n, "modification is", "modifications are") + " on file as installed." + (valid(info.since) ? " No inspection is on file since " + fmtShort(info.since) + "." : "")));
-    else lines.push(para("No modification is on file as installed."));
+    if (n) lines.push(para(plural(n, "modification is", "modifications are") + " on file as installed." + (valid(info.since) ? (info.checked ? " Last inspected " + fmtShort(info.since) + "." : " Installed " + fmtShort(info.since) + ", not inspected since.") : "")));
+    else { var one = inPlace().pop(); lines.push(para(one ? modNo(one) + " was for one day, " + fmtShort(one.installedAt) + ". Nothing else is waiting." : "No modification is on file as installed.")); }
     if (info.ord) lines.push(para(plural(info.ord, "order is", "orders are") + " on file, not yet installed. Orders do not expire."));
     b.push(homeBtn("Something went down", "It fell apart, or I slipped", startCrash));
     if (n) b.push(homeBtn(n === 1 ? "Inspect it" : "Inspect them", "Check what is still in place", function () { away = false; awayInfo = null; go("inspect", {}); }));
     b.push(homeBtn("A new flight", "Another resolution", function () { away = false; awayInfo = null; go("new-flight", {}); }));
+    if (S.flights.some(function (f) { return HEAVY.test(f.words || "") && f.status !== "landed"; })) b.push(homeBtn("It is heavier now", "Nothing changed, or it got worse", function () { go("person", { heavier: true }); }));
     b.push(homeBtn("Just looking", "Nothing to report", function () { away = false; awayInfo = null; rerender(); }, null, { "data-fk": "looking" }));
     return h("section", { class: "closed-block", "aria-label": "While this page was closed" },
       h("h2", { class: "label" }, "While this page was closed"),
@@ -3194,6 +3232,12 @@
       if (foot) foot.insertBefore(h("span", { class: "placarded" }, "PLACARDED"), foot.lastChild); else el.appendChild(h("span", { class: "placarded" }, "PLACARDED"));
     }
     return el;
+  }
+
+  /* One tap, no count: the only way the file learns that something is going well. */
+  function stillFlying(f) {
+    if (f.status !== "airborne" || takesOff(f) || (valid(f.flying) && fmtFull(f.flying) === fmtFull(Date.now())) || fmtFull(f.started) === fmtFull(Date.now())) return null;
+    return btn("It is still flying", function () { f.flying = Date.now(); save(); rerender(); say("Recorded: still flying."); }, "quiet still", { "data-fk": "fly-" + f.id });
   }
 
   SCREENS.log = function () {
@@ -3243,6 +3287,7 @@
         h("div", { class: "row" }, h("span", { class: "k" }, h("span", null, flightNo(f)), h("span", { class: "dots", "aria-hidden": "true" })), h("span", { class: "v" }, flightName(f, { toggle: true }))),
         h("p", { class: "flight-status" }, logFlightLine(f)));
       if (f.note && f.status === "airborne") box.appendChild(planNote(f));
+      box.appendChild(stillFlying(f) || document.createTextNode(""));
       S.reports.forEach(function (r) {
         if (r.flight !== f.id || r.mod || (r.cause === "notmine" && r.kind !== "preflight")) return;
         box.appendChild(h("p", { class: "flight-open" }, (inFlight(r) ? "ORDER IN FLIGHT " : r.kind === "preflight" ? "PRE-FLIGHT ORDER " : "REPORT ") + r.no + ": no modification ordered yet. ",
@@ -3402,7 +3447,7 @@
     }
     function again() { return !!(mine && undone[undoKey(r)] && p.d && p.d !== "released"); }
     function line() {
-      return p.d === "asis" ? "Recorded: back in the air, as it was. Accepted without comment."
+      return p.d === "asis" ? (m && m.status === "installed" ? "Recorded: trying again. An order was installed today." : "Recorded: back in the air, as it was. Accepted without comment.")
         : p.d === "smaller" ? "Recorded: back in the air, smaller. Accepted without comment."
           : p.d === "landed" ? (stop ? "LANDED. Accepted." : "Recorded: landed for good. Accepted without comment.")
             : p.d === "ground" ? "Recorded: on the ground for now. Accepted without comment."
@@ -3556,7 +3601,7 @@
       head("Causes found"); lines(causes, "None on file.");
       if (hazards.length) { head(pre.some(inFlight) ? "Hazards named in advance" : "Hazards named before take-off"); lines(hazards); }
       var quiet = S.mods.filter(quietMod);
-      head("Modifications in place");
+      head("Modifications on file as installed");
       modsAs(place.filter(function (m) { return !valid(m.reinstalledAt) && !quietMod(m); }), "None.");
       head("Drifted and re-installed");
       modsAs(place.filter(function (m) { return valid(m.reinstalledAt) && !quietMod(m); }), "None.");
@@ -3579,7 +3624,7 @@
       head("Causes found"); lines(causes, "None on file.");
       if (hazards.length) { head(pre.some(inFlight) ? "Hazards named in advance" : "Hazards named before take-off"); lines(hazards); }
       head("Flights"); flights();
-      head("Modifications in place");
+      head("Modifications on file as installed");
       if (place.length) {
         doc.push({ t: "line", text: "What is different on this airframe since " + fmtFull(S.created) + ":" });
         ["runs", "starts", "stops"].forEach(function (k) { place.forEach(function (m) { if (modKind(m) === k) doc.push({ t: "stamped", m: m }); }); });

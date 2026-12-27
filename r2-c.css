@@ -55,3 +55,7 @@
 .s-person .tel { margin: 0 0 6px; }
 .s-person a[href^="tel"] { color: inherit; font-weight: 700; display: inline-block; padding: 12px 4px; }
 .in-plain { margin-top: 10px; color: var(--ink); }
+
+/* the plain words are for the people who need them most: not the palest text on the form */
+.plain { color: #3A362F; font-size: 15px; }
+.btn.still { margin: 10px 0 4px; }

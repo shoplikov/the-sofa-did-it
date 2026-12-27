@@ -191,8 +191,46 @@ window.BUREAU_CARDS = [
    "move"
   ],
   "fits": [
+   "swim"
+  ],
+  "flags": [],
+  "causes": [
+   "ill",
+   "trip",
+   "work",
+   "chaos",
+   "faded",
+   "toobig",
+   "alone",
+   "dark",
+   "sofa",
+   "phone"
+  ],
+  "kind": "starts",
+  "minutes": 3,
+  "low": true,
+  "title": "The swimming bag on the front door handle now, for one length tomorrow",
+  "steps": [
+   "Put in the bag: swimsuit, towel, goggles, the entry card or a coin for the locker.",
+   "Look up the hour the pool opens tomorrow. Hang the bag on the front door handle.",
+   "Tomorrow it goes along. One length, slowly, then the shower and home."
+  ],
+  "bolt": "Write 'ONE, THEN HOME' on a slip and put it in the shoe or the towel, where it is found on changing.",
+  "message": "",
+  "needs": "a pool within reach",
+  "why": "The bag is in the hand before the door opens, and the visit ends after one length.",
+  "find": "",
+  "back": true
+ },
+ {
+  "id": "move-07",
+  "areas": [
+   "move"
+  ],
+  "fits": [
    "gym",
-   "class"
+   "class",
+   "swim"
   ],
   "flags": [
    "tv",
@@ -217,7 +255,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "move-07",
+  "id": "move-08",
   "areas": [
    "move"
   ],
@@ -249,7 +287,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "move-08",
+  "id": "move-09",
   "areas": [
    "move"
   ],
@@ -278,7 +316,7 @@ window.BUREAU_CARDS = [
   "best": true
  },
  {
-  "id": "move-09",
+  "id": "move-10",
   "areas": [
    "move"
   ],
@@ -308,7 +346,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "move-10",
+  "id": "move-11",
   "areas": [
    "move"
   ],
@@ -336,7 +374,7 @@ window.BUREAU_CARDS = [
   "find": "Lock screen or Wallpaper"
  },
  {
-  "id": "move-11",
+  "id": "move-12",
   "areas": [
    "move"
   ],
@@ -361,7 +399,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "move-12",
+  "id": "move-13",
   "areas": [
    "move"
   ],
@@ -394,7 +432,7 @@ window.BUREAU_CARDS = [
   "find": "Notifications"
  },
  {
-  "id": "move-13",
+  "id": "move-14",
   "areas": [
    "move"
   ],
@@ -402,7 +440,8 @@ window.BUREAU_CARDS = [
    "run",
    "gym",
    "homefit",
-   "class"
+   "class",
+   "swim"
   ],
   "flags": [
    "cond"
@@ -426,14 +465,14 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "move-14",
+  "id": "move-15",
   "areas": [
    "move"
   ],
   "fits": [
-   "class",
    "gym",
-   "walk"
+   "walk",
+   "swim"
   ],
   "flags": [
    "person",
@@ -459,7 +498,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "move-15",
+  "id": "move-16",
   "areas": [
    "move"
   ],
@@ -489,7 +528,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "move-16",
+  "id": "move-17",
   "areas": [
    "move"
   ],
@@ -522,7 +561,7 @@ window.BUREAU_CARDS = [
   "find": "Goals (in the fitness app's settings)"
  },
  {
-  "id": "move-17",
+  "id": "move-18",
   "areas": [
    "move"
   ],
@@ -550,13 +589,13 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "move-18",
+  "id": "move-19",
   "areas": [
    "move"
   ],
   "fits": [
-   "class",
-   "gym"
+   "gym",
+   "swim"
   ],
   "flags": [
    "bank"
@@ -580,7 +619,7 @@ window.BUREAU_CARDS = [
   "find": "Pots, Spaces or Standing order"
  },
  {
-  "id": "move-19",
+  "id": "move-20",
   "areas": [
    "move"
   ],
@@ -609,7 +648,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "move-20",
+  "id": "move-21",
   "areas": [
    "move"
   ],
@@ -642,7 +681,7 @@ window.BUREAU_CARDS = [
   "best": true
  },
  {
-  "id": "move-21",
+  "id": "move-22",
   "areas": [
    "move"
   ],
@@ -673,7 +712,7 @@ window.BUREAU_CARDS = [
   "best": true
  },
  {
-  "id": "move-22",
+  "id": "move-23",
   "areas": [
    "move"
   ],
@@ -701,7 +740,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "move-23",
+  "id": "move-24",
   "areas": [
    "move"
   ],
@@ -734,7 +773,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "move-24",
+  "id": "move-25",
   "areas": [
    "move"
   ],
@@ -764,7 +803,7 @@ window.BUREAU_CARDS = [
   "find": "Pick-up location (library account)"
  },
  {
-  "id": "move-25",
+  "id": "move-26",
   "areas": [
    "move"
   ],
@@ -794,7 +833,7 @@ window.BUREAU_CARDS = [
   "find": "Addresses (in the shop account)"
  },
  {
-  "id": "move-26",
+  "id": "move-27",
   "areas": [
    "move"
   ],
@@ -823,13 +862,14 @@ window.BUREAU_CARDS = [
   "find": "Preferred Type of Travel"
  },
  {
-  "id": "move-27",
+  "id": "move-28",
   "areas": [
    "move"
   ],
   "fits": [
    "gym",
-   "class"
+   "class",
+   "swim"
   ],
   "flags": [],
   "causes": [
@@ -852,7 +892,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "move-28",
+  "id": "move-29",
   "areas": [
    "move"
   ],
@@ -880,13 +920,14 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "move-29",
+  "id": "move-30",
   "areas": [
    "move"
   ],
   "fits": [
    "gym",
-   "class"
+   "class",
+   "swim"
   ],
   "flags": [],
   "causes": [
@@ -910,7 +951,7 @@ window.BUREAU_CARDS = [
   "best": true
  },
  {
-  "id": "move-30",
+  "id": "move-31",
   "areas": [
    "move"
   ],
@@ -938,7 +979,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "move-31",
+  "id": "move-32",
   "areas": [
    "move"
   ],
@@ -969,13 +1010,13 @@ window.BUREAU_CARDS = [
   "best": true
  },
  {
-  "id": "move-32",
+  "id": "move-33",
   "areas": [
    "move"
   ],
   "fits": [
-   "class",
-   "gym"
+   "gym",
+   "swim"
   ],
   "flags": [],
   "causes": [
@@ -998,13 +1039,13 @@ window.BUREAU_CARDS = [
   "find": "Wallpaper"
  },
  {
-  "id": "move-33",
+  "id": "move-34",
   "areas": [
    "move"
   ],
   "fits": [
-   "class",
-   "gym"
+   "gym",
+   "swim"
   ],
   "flags": [],
   "causes": [
@@ -1027,13 +1068,13 @@ window.BUREAU_CARDS = [
   "best": true
  },
  {
-  "id": "move-34",
+  "id": "move-35",
   "areas": [
    "move"
   ],
   "fits": [
-   "class",
-   "gym"
+   "gym",
+   "swim"
   ],
   "flags": [
    "weekday",
@@ -1059,13 +1100,14 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "move-35",
+  "id": "move-36",
   "areas": [
    "move"
   ],
   "fits": [
    "class",
-   "gym"
+   "gym",
+   "swim"
   ],
   "flags": [
    "cond"
@@ -1090,7 +1132,7 @@ window.BUREAU_CARDS = [
   "find": "Bookings (in the class app)"
  },
  {
-  "id": "move-36",
+  "id": "move-37",
   "areas": [
    "move"
   ],
@@ -1123,7 +1165,7 @@ window.BUREAU_CARDS = [
   "find": "Focus, or Modes and Routines"
  },
  {
-  "id": "move-37",
+  "id": "move-38",
   "areas": [
    "move"
   ],
@@ -1153,13 +1195,13 @@ window.BUREAU_CARDS = [
   "best": true
  },
  {
-  "id": "move-38",
+  "id": "move-39",
   "areas": [
    "move"
   ],
   "fits": [
    "gym",
-   "class"
+   "swim"
   ],
   "flags": [],
   "causes": [
@@ -1182,7 +1224,7 @@ window.BUREAU_CARDS = [
   "find": "Work address (in the maps app)"
  },
  {
-  "id": "move-39",
+  "id": "move-40",
   "areas": [
    "move"
   ],
@@ -1210,7 +1252,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "move-40",
+  "id": "move-41",
   "areas": [
    "move"
   ],
@@ -1239,7 +1281,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "move-41",
+  "id": "move-42",
   "areas": [
    "move"
   ],
@@ -1268,7 +1310,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "move-42",
+  "id": "move-43",
   "areas": [
    "move"
   ],
@@ -1295,7 +1337,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "move-43",
+  "id": "move-44",
   "areas": [
    "move"
   ],
@@ -1324,7 +1366,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "move-44",
+  "id": "move-45",
   "areas": [
    "move"
   ],
@@ -1356,7 +1398,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "move-45",
+  "id": "move-46",
   "areas": [
    "move"
   ],
@@ -1384,7 +1426,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "move-46",
+  "id": "move-47",
   "areas": [
    "move"
   ],
@@ -1414,7 +1456,7 @@ window.BUREAU_CARDS = [
   "best": true
  },
  {
-  "id": "move-47",
+  "id": "move-48",
   "areas": [
    "move"
   ],
@@ -1442,7 +1484,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "move-48",
+  "id": "move-49",
   "areas": [
    "move"
   ],
@@ -1470,7 +1512,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "move-49",
+  "id": "move-50",
   "areas": [
    "move"
   ],
@@ -1498,7 +1540,7 @@ window.BUREAU_CARDS = [
   "best": true
  },
  {
-  "id": "move-50",
+  "id": "move-51",
   "areas": [
    "move"
   ],
@@ -8152,7 +8194,9 @@ window.BUREAU_CARDS = [
   "fits": [
    "newpeople"
   ],
-  "flags": [],
+  "flags": [
+   "person"
+  ],
   "causes": [
    "ill",
    "trip",
@@ -8171,18 +8215,54 @@ window.BUREAU_CARDS = [
   "title": "One message now to someone met once: a coffee tomorrow, at a set time",
   "steps": [
    "Pick someone met once or twice: work, a course, the stairwell. Fill in the message below and send it.",
-   "Choose a cafe, canteen or bench already known. Set an alarm for leaving, with its name.",
+   "Choose a cafe, canteen or bench already known. Set a timer or a clock entry for leaving, with its name.",
    "Go whether or not they come. Twenty minutes with one drink there is the whole outing."
   ],
   "bolt": "Nobody's number: write one question for a neighbour or colleague on a slip in the coat pocket.",
   "message": "Hello, it's [name] from [place]. I'm having a coffee at [where] tomorrow around [time]. Come along if you're free.",
   "needs": "",
   "why": "The place and time stand without an answer, so a no does not cancel the outing.",
+  "find": ""
+ },
+ {
+  "id": "people-05",
+  "areas": [
+   "people"
+  ],
+  "fits": [
+   "newpeople"
+  ],
+  "flags": [],
+  "causes": [
+   "ill",
+   "trip",
+   "work",
+   "chaos",
+   "faded",
+   "toobig",
+   "alone",
+   "dark",
+   "sofa",
+   "phone"
+  ],
+  "kind": "starts",
+  "minutes": 2,
+  "low": true,
+  "title": "One hour tomorrow in a room with other people in it: the library or a cafe",
+  "steps": [
+   "Choose the nearest library, cafe or canteen with tables. Save it in the maps app.",
+   "Put one thing in the bag now: a book, a laptop, a notebook. It is the reason for sitting there.",
+   "Tomorrow: sit where people pass, for one hour or one drink. Nobody has to be spoken to."
+  ],
+  "bolt": "Ask at the counter which day is busiest. That is the only question in this order.",
+  "message": "",
+  "needs": "",
+  "why": "It needs nobody to say yes. The room is already full of people.",
   "find": "",
   "back": true
  },
  {
-  "id": "people-05",
+  "id": "people-06",
   "areas": [
    "people"
   ],
@@ -8213,7 +8293,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "people-06",
+  "id": "people-07",
   "areas": [
    "people"
   ],
@@ -8244,7 +8324,7 @@ window.BUREAU_CARDS = [
   "find": "Group similar faces"
  },
  {
-  "id": "people-07",
+  "id": "people-08",
   "areas": [
    "people"
   ],
@@ -8272,7 +8352,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "people-08",
+  "id": "people-09",
   "areas": [
    "people"
   ],
@@ -8300,7 +8380,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "people-09",
+  "id": "people-10",
   "areas": [
    "people"
   ],
@@ -8329,7 +8409,7 @@ window.BUREAU_CARDS = [
   "find": "Do Not Disturb"
  },
  {
-  "id": "people-10",
+  "id": "people-11",
   "areas": [
    "people"
   ],
@@ -8358,7 +8438,7 @@ window.BUREAU_CARDS = [
   "find": "Respond with Text or Quick responses"
  },
  {
-  "id": "people-11",
+  "id": "people-12",
   "areas": [
    "people"
   ],
@@ -8387,7 +8467,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "people-12",
+  "id": "people-13",
   "areas": [
    "people"
   ],
@@ -8416,7 +8496,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "people-13",
+  "id": "people-14",
   "areas": [
    "people"
   ],
@@ -8444,7 +8524,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "people-14",
+  "id": "people-15",
   "areas": [
    "people"
   ],
@@ -8474,7 +8554,7 @@ window.BUREAU_CARDS = [
   "find": "Pot, Space or New account"
  },
  {
-  "id": "people-15",
+  "id": "people-16",
   "areas": [
    "people"
   ],
@@ -8503,7 +8583,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "people-16",
+  "id": "people-17",
   "areas": [
    "people"
   ],
@@ -8532,7 +8612,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "people-17",
+  "id": "people-18",
   "areas": [
    "people"
   ],
@@ -8559,7 +8639,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "people-18",
+  "id": "people-19",
   "areas": [
    "people"
   ],
@@ -8588,7 +8668,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "people-19",
+  "id": "people-20",
   "areas": [
    "people"
   ],
@@ -8618,7 +8698,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "people-20",
+  "id": "people-21",
   "areas": [
    "people"
   ],
@@ -8649,7 +8729,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "people-21",
+  "id": "people-22",
   "areas": [
    "people"
   ],
@@ -8679,7 +8759,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "people-22",
+  "id": "people-23",
   "areas": [
    "people"
   ],
@@ -8709,7 +8789,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "people-23",
+  "id": "people-24",
   "areas": [
    "people"
   ],
@@ -8740,7 +8820,7 @@ window.BUREAU_CARDS = [
   "best": true
  },
  {
-  "id": "people-24",
+  "id": "people-25",
   "areas": [
    "people"
   ],
@@ -8769,7 +8849,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "people-25",
+  "id": "people-26",
   "areas": [
    "people"
   ],
@@ -8799,7 +8879,7 @@ window.BUREAU_CARDS = [
   "find": "Focus or Modes and Routines"
  },
  {
-  "id": "people-26",
+  "id": "people-27",
   "areas": [
    "people"
   ],
@@ -8827,7 +8907,7 @@ window.BUREAU_CARDS = [
   "find": "Lock screen notifications"
  },
  {
-  "id": "people-27",
+  "id": "people-28",
   "areas": [
    "people"
   ],
@@ -8857,7 +8937,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "people-28",
+  "id": "people-29",
   "areas": [
    "people"
   ],
@@ -8884,7 +8964,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "people-29",
+  "id": "people-30",
   "areas": [
    "people"
   ],
@@ -8915,7 +8995,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "people-30",
+  "id": "people-31",
   "areas": [
    "people"
   ],
@@ -8946,7 +9026,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "people-31",
+  "id": "people-32",
   "areas": [
    "people"
   ],
@@ -8978,7 +9058,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "people-32",
+  "id": "people-33",
   "areas": [
    "people"
   ],
@@ -9007,7 +9087,7 @@ window.BUREAU_CARDS = [
   "find": "Homepage or On startup"
  },
  {
-  "id": "people-33",
+  "id": "people-34",
   "areas": [
    "people"
   ],
@@ -9035,7 +9115,7 @@ window.BUREAU_CARDS = [
   "find": "Vibration"
  },
  {
-  "id": "people-34",
+  "id": "people-35",
   "areas": [
    "people"
   ],
@@ -9066,7 +9146,7 @@ window.BUREAU_CARDS = [
   "find": "Focus"
  },
  {
-  "id": "people-35",
+  "id": "people-36",
   "areas": [
    "people"
   ],
@@ -9095,7 +9175,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "people-36",
+  "id": "people-37",
   "areas": [
    "people"
   ],
@@ -9125,7 +9205,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "people-37",
+  "id": "people-38",
   "areas": [
    "people"
   ],
@@ -9155,7 +9235,7 @@ window.BUREAU_CARDS = [
   "best": true
  },
  {
-  "id": "people-38",
+  "id": "people-39",
   "areas": [
    "people"
   ],
@@ -9185,7 +9265,7 @@ window.BUREAU_CARDS = [
   "find": "Siri or Assistant"
  },
  {
-  "id": "people-39",
+  "id": "people-40",
   "areas": [
    "people"
   ],
@@ -9215,7 +9295,7 @@ window.BUREAU_CARDS = [
   "find": "Ringtone"
  },
  {
-  "id": "people-40",
+  "id": "people-41",
   "areas": [
    "people"
   ],
@@ -9243,7 +9323,7 @@ window.BUREAU_CARDS = [
   "find": "Raise to Wake or Lift to wake"
  },
  {
-  "id": "people-41",
+  "id": "people-42",
   "areas": [
    "people"
   ],
@@ -9271,7 +9351,7 @@ window.BUREAU_CARDS = [
   "find": ""
  },
  {
-  "id": "people-42",
+  "id": "people-43",
   "areas": [
    "people"
   ],
@@ -11160,7 +11240,7 @@ window.BUREAU_CARDS = [
   "low": true,
   "title": "The alcohol helpline's number in contacts, under a plain surname",
   "steps": [
-   "In the United Kingdom: Drinkline, 0300 123 1110. Elsewhere: search the health service's site for 'alcohol helpline'.",
+   "In the United Kingdom: Drinkline, 0300 123 1110, daytime only. Elsewhere: the health service's site, 'alcohol helpline'.",
    "Open Contacts. Press + or New. Type the number in. Nothing is dialled.",
    "Name it as a plumber would be named: a plain surname. No company, no note. Press Save or Done."
   ],
@@ -12813,16 +12893,16 @@ window.BUREAU_CARDS = [
   "kind": "starts",
   "minutes": 5,
   "low": false,
-  "title": "Eye-level shelf given to tea, cordial and the one good glass",
+  "title": "Eye-level shelf given to tea, cordial and the best mug",
   "steps": [
    "Clear the shelf that is met first when the cupboard opens.",
-   "Stand the tea, the cordial or fizzy water, and the best glass in the house on it.",
+   "Stand the tea, the cordial or fizzy water, and the best mug in the house on it. Wine glasses move higher.",
    "Set the kettle beside it, filled once."
   ],
   "bolt": "Put a second box of the tea behind the first, so the shelf does not empty in a week.",
   "message": "",
   "needs": "a cupboard shelf of one's own",
-  "why": "The hand that goes for a glass in the evening finds something ready to pour.",
+  "why": "The hand that goes to the cupboard in the evening finds something ready to pour.",
   "find": "",
   "best": true
  },
@@ -12905,9 +12985,7 @@ window.BUREAU_CARDS = [
   "flags": [],
   "causes": [
    "reach",
-   "company",
    "sofa",
-   "work",
    "alone"
   ],
   "kind": "stops",
@@ -12916,7 +12994,7 @@ window.BUREAU_CARDS = [
   "title": "Every lighter given away: each cigarette now begins by asking for a light",
   "steps": [
    "Collect the lighters and matches: coat, bag, kitchen, car, balcony.",
-   "Give them to a neighbour, a colleague or a flatmate. Any left over are run empty and binned.",
+   "Give them to someone who does not live here. Any left over are run empty and binned.",
    "Keep one box of matches with the candles, at the back of the highest cupboard."
   ],
   "bolt": "Check the jacket worn at weekends. One forgotten lighter undoes the whole order.",
@@ -12948,7 +13026,7 @@ window.BUREAU_CARDS = [
   "title": "The flatmate's pack and lighter given a home: one lidded tin, in their room",
   "steps": [
    "Send the message below, or say it in the kitchen.",
-   "Hand over one tin with a lid, big enough for a pack, a lighter and the ashtray.",
+   "Hand over one tin with a lid, for the pack and the lighter. The ashtray, cold and empty, goes outside.",
    "The tin lives in their room. The shared rooms then hold no smoking things at all."
   ],
   "bolt": "Take the ashtray off the shared balcony the same evening. An ashtray keeps a place open.",
